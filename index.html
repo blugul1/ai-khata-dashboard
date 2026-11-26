@@ -26,7 +26,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root{
         color-scheme: light dark;
@@ -189,17 +189,39 @@
       html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{color:#fff;text-align:center;align-items:center}
       html[data-hatch-target="tv"] .main{max-width:1500px}
       html[data-hatch-target="tv"] body{font-size:1.25rem}
-    </style>
+    
+      html[lang="en"] body{font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+      html[lang="en"] .clay .val{font-family:"Inter",sans-serif}
+      html[dir="ltr"] .navbtn{text-align:left}
+      html[dir="ltr"] th, html[dir="ltr"] td{text-align:left}
+      html[dir="ltr"] .party-card{text-align:left}
+      html[dir="ltr"] .txn .t-meta{direction:ltr}
+      .lang-toggle{display:flex;gap:.4rem;background:rgba(255,255,255,.15);border-radius:999px;padding:.25rem}
+      .lang-toggle button{flex:1;border:0;border-radius:999px;padding:.25rem .6rem;background:transparent;color:#fff;font-weight:700;line-height:1.6}
+      .lang-toggle button.on{background:#fff;color:#251b3d}
+      .lang-toggle.dark{background:var(--surface2);border:1px solid var(--line)}
+      .lang-toggle.dark button{color:var(--ink)}
+      .lang-toggle.dark button.on{background:var(--brand2);color:#fff}
+      .table-wrap{overflow-x:auto}
+      .prog{height:12px;background:var(--line);border-radius:999px;overflow:hidden}
+      .prog>i{display:block;height:100%;background:#2f9e63}
+      .prog.over>i{background:#d6506c}
+      .quote-line{display:grid;grid-template-columns:2fr .7fr 1fr auto;gap:.5rem;margin-bottom:.5rem}
+      @media(max-width:600px){.quote-line{grid-template-columns:1fr 1fr}}
+      .feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+      .expiry-expired{color:var(--bad);font-weight:700}
+      .expiry-soon{color:var(--warn);font-weight:700}
+</style>
   </head>
   <body>
     <!-- ======================= WIDGET ======================= -->
-    <section class="widget" id="widgetBox" aria-label="کھاتہ خلاصہ">
+    <section class="widget" id="widgetBox" aria-label="کھاتہ خلاصہ" data-i18n-aria="widgetLabel">
       <div class="w-title">AI کھاتہ · کل بیلنس</div>
       <div class="w-bal num" id="wBalance">Rs 0</div>
       <div class="w-row">
-        <span>وصول کرنا ہے: <b class="num" id="wRecv">Rs 0</b></span>
-        <span>دینا ہے: <b class="num" id="wPay">Rs 0</b></span>
-        <span>اس ماہ منافع: <b class="num" id="wProfit">Rs 0</b></span>
+        <span><span data-i18n="wRecvL">وصول کرنا ہے:</span> <b class="num" id="wRecv">Rs 0</b></span>
+        <span><span data-i18n="wPayL">دینا ہے:</span> <b class="num" id="wPay">Rs 0</b></span>
+        <span><span data-i18n="wProfitL">اس ماہ منافع:</span> <b class="num" id="wProfit">Rs 0</b></span>
       </div>
     </section>
 
@@ -207,14 +229,15 @@
     <div class="app">
       <aside class="sidebar">
         <div class="brandname">AI کھاتہ ڈیش بورڈ</div>
-        <div class="brandsub">مکمل اکاؤنٹنٹ کا متبادل · ذاتی، کاروبار، جائیداد</div>
+        <div class="brandsub" data-i18n="brandsub">مکمل اکاؤنٹنٹ کا متبادل · ذاتی، کاروبار، جائیداد</div>
+        <div class="lang-toggle" id="langToggle"><button data-lang="ur">اردو</button><button data-lang="en">English</button></div>
         <nav id="mainNav" aria-label="مینیو"></nav>
         <div class="spacer"></div>
         <div class="bookbox">
-          <label for="bookSelect" style="color:#fff;opacity:.85">کھاتہ (بک)</label>
+          <label for="bookSelect" style="color:#fff;opacity:.85" data-i18n="bookLabel">کھاتہ (بک)</label>
           <select id="bookSelect"></select>
           <div class="who" id="whoBox"></div>
-          <button class="btn ghost small" id="switchUserBtn" style="margin-top:.4rem;background:rgba(255,255,255,.15);color:#fff;border-color:transparent">صارف بدلیں</button>
+          <button class="btn ghost small" id="switchUserBtn" style="margin-top:.4rem;background:rgba(255,255,255,.15);color:#fff;border-color:transparent" data-i18n="switchUser">صارف بدلیں</button>
         </div>
       </aside>
 
@@ -222,12 +245,12 @@
         <div class="mobile-book card" style="padding:.8rem 1rem">
           <div class="row between">
             <div>
-              <label for="bookSelectM">کھاتہ (بک)</label>
+              <label for="bookSelectM" data-i18n="bookLabel">کھاتہ (بک)</label>
               <select id="bookSelectM"></select>
             </div>
-            <button class="btn ghost small" id="switchUserBtnM">صارف بدلیں</button>
+            <button class="btn ghost small" id="switchUserBtnM" data-i18n="switchUser">صارف بدلیں</button>
           </div>
-          <div class="kpi-note" id="whoBoxM"></div>
+          <div class="kpi-note" id="whoBoxM"></div><div class="lang-toggle dark" id="langToggleM" style="margin-top:.5rem;max-width:260px"><button data-lang="ur">اردو</button><button data-lang="en">English</button></div>
         </div>
 
         <!-- DASHBOARD -->
@@ -248,7 +271,7 @@
         <section class="view" id="view-khata">
           <div class="card">
             <div class="row between"><h2>کھاتہ: فریق وار حساب</h2><button class="btn" data-quick="udhaar">نیا ادھار لکھیں</button></div>
-            <p class="kpi-note">سبز کا مطلب ہے: اس فریق سے آپ کو رقم ملنی ہے۔ سرخ کا مطلب ہے: آپ نے اسے دینی ہے۔ کسی فریق پر ٹیپ کریں تو اس کا پورا لیجر کھل جائے گا۔ وکیل موڈ میں یہی کھاتہ کلائنٹ لیجر بن جاتا ہے، رقم صرف ریکارڈ کے طور پر رہتی ہے۔</p>
+            <p class="kpi-note" data-i18n="khataNote">سبز کا مطلب ہے: اس فریق سے آپ کو رقم ملنی ہے۔ سرخ کا مطلب ہے: آپ نے اسے دینی ہے۔ کسی فریق پر ٹیپ کریں تو اس کا پورا لیجر کھل جائے گا۔ وکیل موڈ میں یہی کھاتہ کلائنٹ لیجر بن جاتا ہے، رقم صرف ریکارڈ کے طور پر رہتی ہے۔</p>
             <div id="partyBox"></div>
           </div>
           <div class="card" id="ledgerCard" style="display:none">
@@ -279,7 +302,7 @@
 
         <!-- DECIDE -->
         <section class="view" id="view-decide">
-          <div class="card"><h2>AI مشیر</h2><p class="kpi-note">یہ مشیر آپ کے اپنے لکھے ہوئے کھاتے کا تجزیہ کر کے مشورہ دیتا ہے۔ حساب ہمیشہ کوڈ سے ہوتا ہے، مشیر صرف وضاحت دیتا ہے۔ کوئی ڈیٹا اس آلے سے باہر نہیں جاتا۔</p><div id="adviceFull"></div></div>
+          <div class="card"><h2>AI مشیر</h2><p class="kpi-note" data-i18n="advisorNote">یہ مشیر آپ کے اپنے لکھے ہوئے کھاتے کا تجزیہ کر کے مشورہ دیتا ہے۔ حساب ہمیشہ کوڈ سے ہوتا ہے، مشیر صرف وضاحت دیتا ہے۔ کوئی ڈیٹا اس آلے سے باہر نہیں جاتا۔</p><div id="adviceFull"></div></div>
           <div class="card">
             <h2>واٹ اِف کیلکولیٹر</h2>
             <label>ماہانہ خرچ میں کمی: <b class="num" id="wiCutVal">10%</b></label>
@@ -296,7 +319,7 @@
           <div class="card">
             <h2>ٹو ڈو اور یاددہانی</h2>
             <div class="row" style="margin-bottom:.6rem">
-              <input type="text" id="todoText" placeholder="کام لکھیں، مثلاً: احمد سے وصولی کرنی ہے" style="flex:2;min-width:180px" />
+              <input type="text" id="todoText" placeholder="کام لکھیں، مثلاً: احمد سے وصولی کرنی ہے" data-i18n-ph="todoPh" style="flex:2;min-width:180px" />
               <input type="date" id="todoDate" style="flex:1;min-width:150px" />
               <button class="btn" id="todoAdd">شامل کریں</button>
             </div>
@@ -308,7 +331,7 @@
         <section class="view" id="view-goals">
           <div class="card">
             <div class="row between"><h2>بچت کے ہدف</h2><button class="btn" id="addGoalBtn">نیا ہدف بنائیں</button></div>
-            <p class="kpi-note">بچوں کی بچت کے لیے ہدف بناتے وقت بچے کا نام لکھیں اور "بچوں کی بچت" منتخب کریں، پروگریس بار خود آگے بڑھے گا۔</p>
+            <p class="kpi-note" data-i18n="goalsNote">بچوں کی بچت کے لیے ہدف بناتے وقت بچے کا نام لکھیں اور "بچوں کی بچت" منتخب کریں، پروگریس بار خود آگے بڑھے گا۔</p>
             <div id="goalBox"></div>
           </div>
         </section>
@@ -323,9 +346,69 @@
           </div>
           <div class="card">
             <h2>بینک اسٹیٹمنٹ درآمد (CSV)</h2>
-            <p class="kpi-note">CSV فائل میں یہ کالم ہوں: تاریخ، تفصیل، رقم۔ منفی رقم خرچ بنے گی، مثبت رقم جمع۔ فائل منتخب کریں، درآمد آپ کے اسی کھاتے میں ہوگی۔</p>
+            <p class="kpi-note" data-i18n="csvNote">CSV فائل میں یہ کالم ہوں: تاریخ، تفصیل، رقم۔ منفی رقم خرچ بنے گی، مثبت رقم جمع۔ فائل منتخب کریں، درآمد آپ کے اسی کھاتے میں ہوگی۔</p>
             <div class="row"><input type="file" id="csvFile" accept=".csv,text/csv" /><button class="btn ghost" id="csvDemo">نمونہ شکل دیکھیں</button></div>
             <div id="csvMsg" class="kpi-note"></div>
+          </div>
+
+          <div class="card">
+            <div class="row between"><h2 data-i18n="trialTitle">ٹرائل بیلنس رپورٹ</h2><div class="row"><input type="date" id="trialDate" /><button class="btn" id="trialGo">بنائیں</button><button class="btn ghost" id="trialExcel">Excel</button><button class="btn ghost" id="trialCsv">CSV</button></div></div>
+            <p class="kpi-note" data-i18n="trialNote">تمام کھاتوں کے ڈیبٹ اور کریڈٹ کا خلاصہ۔ کیش بیلنس کو بیلنسنگ رقم کے طور پر شامل کیا گیا ہے تاکہ دونوں طرف برابر ہوں۔</p>
+            <div id="trialBox"></div>
+          </div>
+          <div class="card">
+            <h2 data-i18n="exportTitle">ایکسپورٹ: Excel اور CSV</h2>
+            <p class="kpi-note" data-i18n="exportNote">تمام لین دین، اسٹاک اور کھاتہ خلاصہ Excel (.xls، Excel میں کھلتا ہے) اور CSV دونوں میں اتاریں۔</p>
+            <div class="row">
+              <button class="btn" id="expTxnExcel">لین دین Excel</button>
+              <button class="btn ghost" id="expTxnCsv">لین دین CSV</button>
+              <button class="btn ghost" id="expStockExcel">اسٹاک Excel</button>
+              <button class="btn ghost" id="expStockCsv">اسٹاک CSV</button>
+              <button class="btn ghost" id="expPartyExcel">کھاتہ خلاصہ Excel</button>
+            </div>
+            <div id="expMsg" class="kpi-note"></div>
+          </div>
+
+        </section>
+
+
+        <!-- BANK BOOK -->
+        <section class="view" id="view-bankbook">
+          <div class="grid3" id="bankStats"></div>
+          <div class="card">
+            <div class="row between"><h2 data-i18n="bankbookTitle">بینک بک</h2>
+              <div class="row"><select id="bankMethodFilter"><option value="" data-i18n="optAllMethods">تمام بینک طریقے</option><option value="بینک" data-i18n="optBank">بینک</option><option>JazzCash</option><option>Easypaisa</option><option>Raast</option></select><input type="month" id="bankMonth" /><button class="btn" id="bankGo">دیکھیں</button></div>
+            </div>
+            <p class="kpi-note" data-i18n="bankbookNote">بینک بک میں صرف بینک، JazzCash، Easypaisa اور Raast کے اندراج آتے ہیں۔ نقد اندراج یہاں نہیں آتا۔ چلتا ہوا بیلنس ہر لائن کے ساتھ دکھایا گیا ہے۔</p>
+            <div class="table-wrap"><div id="bankBox"></div></div>
+            <div class="row" style="margin-top:.7rem"><button class="btn ghost" id="bankCsv">CSV ایکسپورٹ</button><button class="btn ghost" id="bankExcel">Excel ایکسپورٹ</button></div>
+          </div>
+        </section>
+
+        <!-- BUDGET -->
+        <section class="view" id="view-budget">
+          <div class="card">
+            <div class="row between"><h2 data-i18n="budgetTitle">ماہانہ بجٹ بمقابلہ اصل خرچ</h2><div class="row"><input type="month" id="budMonth" /><button class="btn" id="budGo">دیکھیں</button><button class="btn" id="addBudgetBtn">بجٹ لگائیں</button></div></div>
+            <p class="kpi-note" data-i18n="budgetNote">ہر کیٹیگری کے لیے مہینے کا بجٹ لگائیں، اصل خرچ خود آپ کے اندراج سے آئے گا اور باقی رقم اور فیصد خود نکلے گا۔</p>
+            <div id="budgetBox"></div>
+          </div>
+        </section>
+
+        <!-- QUOTATIONS -->
+        <section class="view" id="view-quotations">
+          <div class="card">
+            <div class="row between"><h2 data-i18n="quoteTitle">کوٹیشن</h2><button class="btn" id="addQuoteBtn">نئی کوٹیشن بنائیں</button></div>
+            <p class="kpi-note" data-i18n="quoteNote">گاہک کے لیے قیمت کی کوٹیشن بنائیں، پرنٹ یا واٹس ایپ پر بھیجیں۔ کوٹیشن فروخت نہیں ہے، اسٹاک اس سے نہیں بدلتا۔</p>
+            <div id="quoteBox"></div>
+          </div>
+        </section>
+
+        <!-- TRASH -->
+        <section class="view" id="view-trash">
+          <div class="card">
+            <div class="row between"><h2 data-i18n="trashTitle">ری سائیکل بن</h2><button class="btn danger small" id="emptyTrashBtn">بن خالی کریں</button></div>
+            <p class="kpi-note" data-i18n="trashNote">حذف شدہ اندراج یہاں 14 دن تک رہتا ہے۔ 14 دن کے اندر واپس لایا جا سکتا ہے، اس کے بعد خود ختم ہو جائے گا۔</p>
+            <div id="trashBox"></div>
           </div>
         </section>
 
@@ -335,25 +418,30 @@
             <h2>کھاتے (بکس)</h2>
             <div id="bookList"></div>
             <div class="fgrid" style="margin-top:.6rem">
-              <div><label>نئے کھاتے کا نام</label><input type="text" id="newBookName" placeholder="مثلاً: میری دکان" /></div>
-              <div><label>قسم</label><select id="newBookType"><option value="personal">ذاتی</option><option value="business">کاروباری</option><option value="property">جائیداد</option><option value="family">خاندانی</option><option value="welfare">فلاحی</option><option value="lawyer">وکیل (کلائنٹ لیجر)</option></select></div>
+              <div><label data-i18n="newBookNameL">نئے کھاتے کا نام</label><input type="text" id="newBookName" placeholder="مثلاً: میری دکان" data-i18n-ph="phBookName" /></div>
+              <div><label data-i18n="typeL">قسم</label><select id="newBookType"><option value="personal" data-i18n="optPersonal">ذاتی</option><option value="business" data-i18n="optBusiness">کاروباری</option><option value="property" data-i18n="optProperty">جائیداد</option><option value="family" data-i18n="optFamily">خاندانی</option><option value="welfare" data-i18n="optWelfare">فلاحی</option><option value="lawyer" data-i18n="optLawyer">وکیل (کلائنٹ لیجر)</option></select></div>
             </div>
             <button class="btn" id="addBookBtn" style="margin-top:.6rem">کھاتہ بنائیں</button>
           </div>
           <div class="card">
             <h2>افراد اور کردار</h2>
-            <p class="kpi-note">مالک سب کچھ دیکھتا اور بدلتا ہے۔ ملازم صرف اپنے لکھے ہوئے اندراج دیکھتا ہے، اور ہر اندراج پر لکھنے والے کا نام خود لگ جاتا ہے۔ ملازم کے لیے PIN لازمی ہے۔</p>
+            <p class="kpi-note" data-i18n="rolesNote">مالک سب کچھ دیکھتا اور بدلتا ہے۔ ملازم صرف اپنے لکھے ہوئے اندراج دیکھتا ہے، اور ہر اندراج پر لکھنے والے کا نام خود لگ جاتا ہے۔ ملازم کے لیے PIN لازمی ہے۔</p>
             <div id="memberList"></div>
             <div class="fgrid" style="margin-top:.6rem">
-              <div><label>نام</label><input type="text" id="newMemberName" placeholder="نام لکھیں" /></div>
-              <div><label>کردار</label><select id="newMemberRole"><option value="owner">مالک</option><option value="staff">ملازم</option></select></div>
-              <div><label>PIN (ملازم کے لیے لازمی)</label><input type="password" id="newMemberPin" inputmode="numeric" placeholder="4 ہندسے" /></div>
+              <div><label data-i18n="nameL">نام</label><input type="text" id="newMemberName" placeholder="نام لکھیں" data-i18n-ph="phName" /></div>
+              <div><label data-i18n="roleL">کردار</label><select id="newMemberRole"><option value="owner" data-i18n="optOwner">مالک</option><option value="staff" data-i18n="optStaff">ملازم</option></select></div>
+              <div><label data-i18n="pinL">PIN (ملازم کے لیے لازمی)</label><input type="password" id="newMemberPin" inputmode="numeric" placeholder="4 ہندسے" data-i18n-ph="phPin" /></div>
             </div>
             <button class="btn" id="addMemberBtn" style="margin-top:.6rem">فرد شامل کریں</button>
           </div>
+
+          <div class="card">
+            <h2 data-i18n="featTitle">تمام فیچرز — ڈیجی کھاتہ جیسی ایپس سے موازنہ</h2>
+            <div id="featBox"></div>
+          </div>
           <div class="card">
             <h2>بیک اپ</h2>
-            <p class="kpi-note">اس نسخے میں ہر صارف کا ڈیٹا اس کے اپنے براؤزر میں محفوظ رہتا ہے۔ براؤزر کا ڈیٹا صاف ہو جائے تو کھاتہ بھی جائے گا، اس لیے بیک اپ فائل اتار کر رکھیں اور دوسرے آلے پر وہی فائل درآمد کر لیں۔</p>
+            <p class="kpi-note" data-i18n="backupNote">اس نسخے میں ہر صارف کا ڈیٹا اس کے اپنے براؤزر میں محفوظ رہتا ہے۔ براؤزر کا ڈیٹا صاف ہو جائے تو کھاتہ بھی جائے گا، اس لیے بیک اپ فائل اتار کر رکھیں اور دوسرے آلے پر وہی فائل درآمد کر لیں۔</p>
             <div class="row">
               <button class="btn" id="backupBtn">بیک اپ ڈاؤن لوڈ کریں</button>
               <label class="btn ghost" for="restoreFile" style="cursor:pointer">بیک اپ درآمد کریں</label>
@@ -400,13 +488,13 @@
     function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
     function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
 
-    function blankDB(){ return {books:[],members:[],txns:[],items:[],plots:[],todos:[],goals:[],invoiceSeq:1001,session:{memberId:null,bookId:null}}; }
+    function blankDB(){ return {books:[],members:[],txns:[],items:[],plots:[],todos:[],goals:[],budgets:[],quotations:[],trash:[],invoiceSeq:1001,quoteSeq:1001,lang:"ur",session:{memberId:null,bookId:null}}; }
     function loadDB(){
       try{ var raw = localStorage.getItem(DB_KEY); if(!raw) return blankDB(); var d = JSON.parse(raw); if(!d || !Array.isArray(d.books)) return blankDB(); return Object.assign(blankDB(), d); }
       catch(e){ return blankDB(); }
     }
     var DB = loadDB();
-    function save(){ try{ localStorage.setItem(DB_KEY, JSON.stringify(DB)); }catch(e){ toast("ذخیرہ بھر گیا ہے، بیک اپ اتار کر پرانا ڈیٹا صاف کریں"); } }
+    function save(){ try{ localStorage.setItem(DB_KEY, JSON.stringify(DB)); }catch(e){ toast(L("ذخیرہ بھر گیا ہے، بیک اپ اتار کر پرانا ڈیٹا صاف کریں","Storage is full. Download a backup and clear old data.")); } }
 
     /* ---------- session / scope ---------- */
     function curMember(){ return DB.members.find(function(m){return m.id===DB.session.memberId;}) || null; }
@@ -420,6 +508,16 @@
     function bookPlots(){ var b = curBook(); return b ? DB.plots.filter(function(p){return p.bookId===b.id;}) : []; }
     function bookTodos(){ var b = curBook(); return b ? DB.todos.filter(function(t){return t.bookId===b.id;}) : []; }
     function bookGoals(){ var b = curBook(); return b ? DB.goals.filter(function(g){return g.bookId===b.id;}) : []; }
+    function bookBudgets(){ var b = curBook(); return b ? (DB.budgets||[]).filter(function(x){return x.bookId===b.id;}) : []; }
+    function bookQuotes(){ var b = curBook(); return b ? (DB.quotations||[]).filter(function(x){return x.bookId===b.id;}) : []; }
+    function purgeTrash(){ if(!DB.trash) DB.trash=[]; var today=todayStr(); DB.trash = DB.trash.filter(function(tr){ return daysBetween(tr.deletedAt, today) <= 14; }); }
+    function L(ur,en){ return (DB.lang==="en" ? en : ur); }
+    function catLabel(c){ if(DB.lang!=="en") return c; var m={"کھانا پینا":"Food & Drink","کرایہ":"Rent","بجلی گیس":"Utilities","سفر":"Travel","تعلیم":"Education","صحت":"Health","دکان کا خرچ":"Shop Expense","تنخواہ":"Salary","دیگر":"Other"}; return m[c]||c; }
+    function kindLabel(k){ if(DB.lang!=="en") return KIND_LABEL[k]||k; var m={income:"Deposit",expense:"Expense",udhaar_out:"Credit Given",udhaar_in:"Credit Received",loan_in:"Loan Taken",loan_out:"Loan Repaid",sale:"Sale",purchase:"Purchase",installment:"Installment"}; return m[k]||k; }
+    function methodLabel(m){ if(DB.lang!=="en") return m; var mm={"نقد":"Cash","بینک":"Bank"}; return mm[m]||m; }
+    function bookTypeLabel(t){ var m={personal:["ذاتی","Personal"],business:["کاروباری","Business"],property:["جائیداد","Property"],family:["خاندانی","Family"],welfare:["فلاحی","Welfare"],lawyer:["وکیل","Lawyer"]}; var v=m[t]; return v ? (DB.lang==="en"?v[1]:v[0]) : t; }
+    function roleLabel(r){ return r==="owner" ? L("مالک","Owner") : L("ملازم","Staff"); }
+    
 
     /* ---------- accounting (code does the math) ---------- */
     function totals(txns){
@@ -468,7 +566,7 @@
     function monthSeries(txns){
       var out = []; var now = new Date();
       for(var i=5;i>=0;i--){ var d = new Date(now.getFullYear(), now.getMonth()-i, 1); var key = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
-        out.push({key:key, label:d.toLocaleDateString("ur-PK",{month:"short"}), inc:0, exp:0}); }
+        out.push({key:key, label:d.toLocaleDateString(DB.lang==="en"?"en-US":"ur-PK",{month:"short"}), inc:0, exp:0}); }
       txns.forEach(function(x){ var s = out.find(function(o){return o.key===monthOf(x.date);}); if(!s) return;
         if(x.kind==="income"||x.kind==="sale") s.inc += Number(x.amount)||0;
         if(x.kind==="expense"||x.kind==="purchase") s.exp += Number(x.amount)||0; });
@@ -483,41 +581,43 @@
     /* ---------- AI advisor: rules over the user's own numbers ---------- */
     function adviceList(){
       var txns = allBookTxns(); var t = totals(txns); var out = []; var today = todayStr();
-      if(!txns.length){ out.push({lvl:"info", text:"ابھی اس کھاتے میں کوئی اندراج نہیں۔ پہلا اندراج لکھیں، پھر مشیر آپ کے اعداد دیکھ کر مشورہ دے گا۔"}); return out; }
+      if(!txns.length){ out.push({lvl:"info", text:L("ابھی اس کھاتے میں کوئی اندراج نہیں۔ پہلا اندراج لکھیں، پھر مشیر آپ کے اعداد دیکھ کر مشورہ دے گا۔","No entries in this book yet. Write your first entry, then the advisor will read your numbers and advise you.")}); return out; }
       if(t.monthOut > t.monthIn && t.monthIn >= 0 && (t.monthOut - t.monthIn) > 0 && txns.some(function(x){return monthOf(x.date)===curMonth();}))
-        out.push({lvl:"bad", text:"اس ماہ خرچ آمدن سے زیادہ ہے: آمدن " + fmt(t.monthIn) + "، خرچ " + fmt(t.monthOut) + "۔ غیر ضروری خرچ روکیں یا وصولیاں تیز کریں۔"});
+        out.push({lvl:"bad", text:L("اس ماہ خرچ آمدن سے زیادہ ہے: آمدن ","This month spending is more than income: income ") + fmt(t.monthIn) + L("، خرچ ",", expense ") + fmt(t.monthOut) + L("۔ غیر ضروری خرچ روکیں یا وصولیاں تیز کریں۔",". Cut unnecessary spending or speed up collections.")});
       else if(t.monthProfit > 0)
-        out.push({lvl:"good", text:"اس ماہ منافع " + fmt(t.monthProfit) + " ہے۔ کوشش کریں کہ اس کا ایک حصہ بچت ہدف میں ڈال دیں۔"});
+        out.push({lvl:"good", text:L("اس ماہ منافع ","This month's profit is ") + fmt(t.monthProfit) + L(" ہے۔ کوشش کریں کہ اس کا ایک حصہ بچت ہدف میں ڈال دیں۔",". Try to put a part of it into a savings goal.")});
       if(t.recv > 0){
         var old = txns.filter(function(x){return x.kind==="udhaar_out" && daysBetween(x.date, today) > 30;});
         var oldSum = old.reduce(function(s,x){return s+(Number(x.amount)||0);},0);
-        if(oldSum > 0) out.push({lvl:"warn", text:"30 دن سے پرانا ادھار " + fmt(Math.min(oldSum, t.recv)) + " ابھی تک وصول نہیں ہوا۔ واٹس ایپ یاددہانی بھیجیں۔"});
-        else out.push({lvl:"info", text:"کل وصول کرنا ہے: " + fmt(t.recv) + "۔ وصولی کی تاریخیں ٹو ڈو میں لکھ لیں تاکہ کوئی رقم پھنسے نہیں۔"});
+        if(oldSum > 0) out.push({lvl:"warn", text:L("30 دن سے پرانا ادھار ","Credit older than 30 days: ") + fmt(Math.min(oldSum, t.recv)) + L(" ابھی تک وصول نہیں ہوا۔ واٹس ایپ یاددہانی بھیجیں۔"," is still not collected. Send a WhatsApp reminder.")});
+        else out.push({lvl:"info", text:L("کل وصول کرنا ہے: ","Total to receive: ") + fmt(t.recv) + L("۔ وصولی کی تاریخیں ٹو ڈو میں لکھ لیں تاکہ کوئی رقم پھنسے نہیں۔",". Note collection dates in To-Do so no amount gets stuck.")});
       }
-      if(t.pay > 0) out.push({lvl:"warn", text:"آپ نے کل " + fmt(t.pay) + " دینا ہے۔ ادائیگی کی تاریخ پہلے سے طے رکھیں تاکہ ساکھ خراب نہ ہو۔"});
+      if(t.pay > 0) out.push({lvl:"warn", text:L("آپ نے کل ","You owe a total of ") + fmt(t.pay) + L(" دینا ہے۔ ادائیگی کی تاریخ پہلے سے طے رکھیں تاکہ ساکھ خراب نہ ہو۔",". Fix payment dates in advance so your credit standing stays clean.")});
       bookPlots().forEach(function(p){ var nd = plotNextDue(p); if(nd){ var dd = daysBetween(today, nd);
-        if(dd < 0) out.push({lvl:"bad", text:"پلاٹ " + p.name + " کی قسط " + Math.abs(dd) + " دن سے زائد المیعاد ہے۔ جلد جمع کریں۔"});
-        else if(dd <= 7) out.push({lvl:"warn", text:"پلاٹ " + p.name + " کی اگلی قسط " + dd + " دن بعد آنی ہے: " + fmt(p.monthly) + " تیار رکھیں۔"}); } });
-      bookItems().forEach(function(it){ if(Number(it.qty) <= 2) out.push({lvl:"warn", text:"اسٹاک ختم ہونے والا ہے: " + it.name + " صرف " + it.qty + " رہ گیا۔ خریداری لکھیں۔"}); });
-      bookTodos().forEach(function(td){ if(!td.done && td.due && td.due < today) out.push({lvl:"bad", text:"ٹو ڈو زائد المیعاد ہے: " + td.text + " (" + td.due + ")"}); });
+        if(dd < 0) out.push({lvl:"bad", text:L("پلاٹ ","Plot ") + p.name + L(" کی قسط "," installment is ") + Math.abs(dd) + L(" دن سے زائد المیعاد ہے۔ جلد جمع کریں۔"," days overdue. Pay it soon.")});
+        else if(dd <= 7) out.push({lvl:"warn", text:L("پلاٹ ","Plot ") + p.name + L(" کی اگلی قسط "," next installment is due in ") + dd + L(" دن بعد آنی ہے: "," days: ") + fmt(p.monthly) + L(" تیار رکھیں۔"," — keep it ready.")}); } });
+      bookItems().forEach(function(it){ if(Number(it.qty) <= 2) out.push({lvl:"warn", text:L("اسٹاک ختم ہونے والا ہے: ","Stock running out: ") + it.name + L(" صرف "," — only ") + it.qty + L(" رہ گیا۔ خریداری لکھیں۔"," left. Record a purchase.")}); });
+      bookTodos().forEach(function(td){ if(!td.done && td.due && td.due < today) out.push({lvl:"bad", text:L("ٹو ڈو زائد المیعاد ہے: ","Overdue to-do: ") + td.text + " (" + td.due + ")"}); });
       bookGoals().forEach(function(g){ var s = goalSaved(g); var pct = g.target ? Math.round(s/g.target*100) : 0;
-        if(pct >= 100) out.push({lvl:"good", text:"مبارک ہو، بچت ہدف مکمل ہو گیا: " + g.name + " (" + fmt(s) + ")"});
-        else if(pct >= 50) out.push({lvl:"good", text:"بچت ہدف " + g.name + " آدھے سے آگے ہے: " + pct + "% مکمل۔"}); });
-      if(t.balance < 0) out.push({lvl:"bad", text:"کل بیلنس منفی ہے: " + fmt(t.balance) + "۔ نئی خریداری روک کر پہلے وصولیاں کریں۔"});
-      if(!out.length) out.push({lvl:"good", text:"حساب متوازن ہے۔ کوئی زائد المیعاد وصولی، قسط یا کم اسٹاک نہیں ملا۔ اسی رفتار سے چلیں۔"});
+        if(pct >= 100) out.push({lvl:"good", text:L("مبارک ہو، بچت ہدف مکمل ہو گیا: ","Congratulations, savings goal complete: ") + g.name + " (" + fmt(s) + ")"});
+        else if(pct >= 50) out.push({lvl:"good", text:L("بچت ہدف ","Savings goal ") + g.name + L(" آدھے سے آگے ہے: "," is past halfway: ") + pct + L("% مکمل۔","% complete.")}); });
+      bookItems().forEach(function(it){ if(it.expiry){ var dd2=daysBetween(today,it.expiry); if(dd2<0) out.push({lvl:"bad", text:L("اسٹاک کی میعاد ختم ہو گئی: ","Stock expired: ")+it.name+" ("+it.expiry+")"}); else if(dd2<=30) out.push({lvl:"warn", text:L("اسٹاک کی میعاد قریب ہے: ","Stock expiring soon: ")+it.name+" · "+dd2+L(" دن باقی · "," days left · ")+it.expiry}); } });
+      (DB.budgets||[]).filter(function(bd){return bd.bookId===(curBook()||{}).id && bd.month===curMonth();}).forEach(function(bd){ var act=allBookTxns().filter(function(x){return x.kind==="expense" && monthOf(x.date)===bd.month && (x.category||"دیگر")===bd.category;}).reduce(function(s,x){return s+(Number(x.amount)||0);},0); if(act>Number(bd.amount)) out.push({lvl:"bad", text:L("بجٹ سے تجاوز: ","Over budget: ")+catLabel(bd.category)+" · "+L("بجٹ ","Budget ")+fmt(bd.amount)+" · "+L("اصل ","Actual ")+fmt(act)}); });
+      if(t.balance < 0) out.push({lvl:"bad", text:L("کل بیلنس منفی ہے: ","Total balance is negative: ") + fmt(t.balance) + L("۔ نئی خریداری روک کر پہلے وصولیاں کریں۔",". Pause new purchases and collect receivables first.")});
+      if(!out.length) out.push({lvl:"good", text:L("حساب متوازن ہے۔ کوئی زائد المیعاد وصولی، قسط یا کم اسٹاک نہیں ملا۔ اسی رفتار سے چلیں۔","Your accounts are balanced. No overdue receivable, installment or low stock found. Keep going at this pace.")});
       return out;
     }
     function alarmList(){
       var out = []; var today = todayStr();
       bookTodos().forEach(function(td){ if(!td.done && td.due){ var dd = daysBetween(today, td.due);
-        if(dd < 0) out.push({lvl:"bad", text:"زائد المیعاد کام: " + td.text + " · " + td.due});
-        else if(dd <= 3) out.push({lvl:"warn", text:"قریب کام: " + td.text + " · " + td.due}); } });
+        if(dd < 0) out.push({lvl:"bad", text:L("زائد المیعاد کام: ","Overdue task: ") + td.text + " · " + td.due});
+        else if(dd <= 3) out.push({lvl:"warn", text:L("قریب کام: ","Due soon: ") + td.text + " · " + td.due}); } });
       bookPlots().forEach(function(p){ var nd = plotNextDue(p); if(nd){ var dd = daysBetween(today, nd);
-        if(dd < 0) out.push({lvl:"bad", text:"قسط زائد المیعاد: " + p.name + " · " + fmt(p.monthly)});
-        else if(dd <= 7) out.push({lvl:"warn", text:"قسط قریب ہے: " + p.name + " · " + nd + " · " + fmt(p.monthly)}); } });
+        if(dd < 0) out.push({lvl:"bad", text:L("قسط زائد المیعاد: ","Installment overdue: ") + p.name + " · " + fmt(p.monthly)});
+        else if(dd <= 7) out.push({lvl:"warn", text:L("قسط قریب ہے: ","Installment due soon: ") + p.name + " · " + nd + " · " + fmt(p.monthly)}); } });
       var txns = allBookTxns();
       partyBalances(txns).forEach(function(p){ if(p.recv > 0){ var old = txns.filter(function(x){return x.party===p.name && x.kind==="udhaar_out" && daysBetween(x.date, today) > 30;});
-        if(old.length) out.push({lvl:"warn", text:"پرانی وصولی: " + p.name + " سے " + fmt(p.recv) + " لینا ہے"}); } });
+        if(old.length) out.push({lvl:"warn", text:L("پرانی وصولی: ","Old receivable: ") + p.name + L(" سے "," — ") + fmt(p.recv) + L(" لینا ہے"," to collect")}); } });
       return out;
     }
 
@@ -525,7 +625,7 @@
     var PALETTE = ["#6d3fc4","#e8833a","#2f9e63","#2f7fc4","#d6506c","#c9a227","#7a5af8","#3aa79e"];
     function donutSVG(data){
       var total = data.reduce(function(s,d){return s+d.amt;},0);
-      if(!total) return '<p class="empty">ابھی کوئی خرچ نہیں لکھا گیا</p>';
+      if(!total) return '<p class="empty">'+L("ابھی کوئی خرچ نہیں لکھا گیا","No expenses recorded yet")+'</p>';
       var cx=90, cy=90, r=74, ir=44; var a0 = -Math.PI/2; var paths = "";
       data.forEach(function(d,i){ var frac = d.amt/total; var a1 = a0 + frac*Math.PI*2;
         var large = (a1-a0) > Math.PI ? 1 : 0;
@@ -534,31 +634,31 @@
         if(frac > 0.995){ paths += '<circle cx="'+cx+'" cy="'+cy+'" r="'+((r+ir)/2)+'" fill="none" stroke="'+PALETTE[i%8]+'" stroke-width="'+(r-ir)+'"/>'; }
         else paths += '<path d="M'+x0.toFixed(1)+' '+y0.toFixed(1)+' A'+r+' '+r+' 0 '+large+' 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' L'+xi1.toFixed(1)+' '+yi1.toFixed(1)+' A'+ir+' '+ir+' 0 '+large+' 0 '+xi0.toFixed(1)+' '+yi0.toFixed(1)+' Z" fill="'+PALETTE[i%8]+'"/>';
         a0 = a1; });
-      var legend = data.map(function(d,i){ return '<div><i style="background:'+PALETTE[i%8]+'"></i>'+esc(d.cat)+' · <span class="num">'+fmt(d.amt)+'</span> ('+Math.round(d.amt/total*100)+'%)</div>'; }).join("");
-      return '<div class="chart-wrap"><svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="خرچ کی تقسیم">'+paths+'<text x="90" y="86" text-anchor="middle" font-size="12" fill="currentColor">کل خرچ</text><text x="90" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">'+fmt(total)+'</text></svg><div class="legend">'+legend+'</div></div>';
+      var legend = data.map(function(d,i){ return '<div><i style="background:'+PALETTE[i%8]+'"></i>'+esc(catLabel(d.cat))+' · <span class="num">'+fmt(d.amt)+'</span> ('+Math.round(d.amt/total*100)+'%)</div>'; }).join("");
+      return '<div class="chart-wrap"><svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="'+L("خرچ کی تقسیم","Expense breakdown")+'">'+paths+'<text x="90" y="86" text-anchor="middle" font-size="12" fill="currentColor">'+L("کل خرچ","Total")+'</text><text x="90" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">'+fmt(total)+'</text></svg><div class="legend">'+legend+'</div></div>';
     }
     function barsSVG(series){
       var max = 0; series.forEach(function(s){ max = Math.max(max, s.inc, s.exp); });
-      if(!max) return '<p class="empty">ابھی چارٹ کے لیے ڈیٹا نہیں</p>';
+      if(!max) return '<p class="empty">'+L("ابھی چارٹ کے لیے ڈیٹا نہیں","No data for the chart yet")+'</p>';
       var W=520,H=190,bw=26,gap=14,base=158; var x=30; var parts="";
       series.forEach(function(s){ var hi = s.inc/max*(base-20), he = s.exp/max*(base-20);
-        parts += '<rect x="'+x+'" y="'+(base-hi)+'" width="'+bw+'" height="'+hi+'" rx="6" fill="#2f9e63"><title>آمدن '+fmt(s.inc)+'</title></rect>';
-        parts += '<rect x="'+(x+bw+4)+'" y="'+(base-he)+'" width="'+bw+'" height="'+he+'" rx="6" fill="#d6506c"><title>خرچ '+fmt(s.exp)+'</title></rect>';
+        parts += '<rect x="'+x+'" y="'+(base-hi)+'" width="'+bw+'" height="'+hi+'" rx="6" fill="#2f9e63"><title>'+L("آمدن ","Income ")+fmt(s.inc)+'</title></rect>';
+        parts += '<rect x="'+(x+bw+4)+'" y="'+(base-he)+'" width="'+bw+'" height="'+he+'" rx="6" fill="#d6506c"><title>'+L("خرچ ","Expense ")+fmt(s.exp)+'</title></rect>';
         parts += '<text x="'+(x+bw)+'" y="'+(base+20)+'" text-anchor="middle" font-size="12" fill="currentColor">'+esc(s.label)+'</text>';
         x += bw*2+gap+16; });
-      return '<svg viewBox="0 0 '+Math.max(W,x+10)+' '+H+'" style="width:100%;height:auto" role="img" aria-label="چھ ماہ آمدن خرچ"><line x1="14" y1="'+base+'" x2="'+(x+4)+'" y2="'+base+'" stroke="currentColor" opacity=".25"/>'+parts+'</svg><div class="legend"><i style="background:#2f9e63"></i>آمدن <i style="background:#d6506c;margin-inline-start:1rem"></i>خرچ</div>';
+      return '<svg viewBox="0 0 '+Math.max(W,x+10)+' '+H+'" style="width:100%;height:auto" role="img" aria-label="'+L("چھ ماہ آمدن خرچ","Six months income and expense")+'"><line x1="14" y1="'+base+'" x2="'+(x+4)+'" y2="'+base+'" stroke="currentColor" opacity=".25"/>'+parts+'</svg><div class="legend"><i style="background:#2f9e63"></i>'+L("آمدن","Income")+' <i style="background:#d6506c;margin-inline-start:1rem"></i>'+L("خرچ","Expense")+'</div>';
     }
     function flowSVG(txns){
       var series = monthSeries(txns); var sorted = txns.slice().sort(function(a,b){return a.date<b.date?-1:1;});
       var run = 0; var byMonth = {}; sorted.forEach(function(x){ var a=Number(x.amount)||0; if(IN_KINDS[x.kind]) run+=a; if(OUT_KINDS[x.kind]) run-=a; byMonth[monthOf(x.date)] = run; });
       var last = null; var pts = series.map(function(s){ if(byMonth[s.key]!==undefined) last = byMonth[s.key]; return last; });
-      if(last===null) return '<p class="empty">ابھی کیش فلو کے لیے ڈیٹا نہیں</p>';
+      if(last===null) return '<p class="empty">'+L("ابھی کیش فلو کے لیے ڈیٹا نہیں","No data for cash flow yet")+'</p>';
       var vals = pts.map(function(v){return v==null?0:v;});
       var min = Math.min(0, Math.min.apply(null, vals)), max = Math.max.apply(null, vals); if(max===min) max = min+1;
       var W=520,H=170,pad=26; var coords = vals.map(function(v,i){ var x = pad + i*(W-2*pad)/5; var y = H-30 - (v-min)/(max-min)*(H-60); return x.toFixed(1)+","+y.toFixed(1); }).join(" ");
       var labels = series.map(function(s,i){ var x = pad + i*(W-2*pad)/5; return '<text x="'+x+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="currentColor">'+esc(s.label)+'</text>'; }).join("");
       var dots = vals.map(function(v,i){ var x = pad + i*(W-2*pad)/5; var y = H-30 - (v-min)/(max-min)*(H-60); return '<circle cx="'+x+'" cy="'+y.toFixed(1)+'" r="4.5" fill="#6d3fc4"><title>'+fmt(v)+'</title></circle>'; }).join("");
-      return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="کیش فلو"><polyline points="'+coords+'" fill="none" stroke="#6d3fc4" stroke-width="3" stroke-linejoin="round"/>'+dots+labels+'</svg><p class="kpi-note">آخری بیلنس: <span class="num">'+fmt(vals[vals.length-1])+'</span> · بلند ترین: <span class="num">'+fmt(max)+'</span> · کم ترین: <span class="num">'+fmt(min)+'</span></p>';
+      return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="'+L("کیش فلو","Cash flow")+'"><polyline points="'+coords+'" fill="none" stroke="#6d3fc4" stroke-width="3" stroke-linejoin="round"/>'+dots+labels+'</svg><p class="kpi-note">'+L("آخری بیلنس: ","Last balance: ")+'<span class="num">'+fmt(vals[vals.length-1])+'</span> · '+L("بلند ترین: ","Highest: ")+'<span class="num">'+fmt(max)+'</span> · '+L("کم ترین: ","Lowest: ")+'<span class="num">'+fmt(min)+'</span></p>';
     }
 
     /* ---------- UI helpers ---------- */
@@ -585,17 +685,19 @@
       };
       return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[name]||p.info)+'</svg>';
     }
-    var NAV = [
-      {id:"dashboard", label:"ڈیش بورڈ", ic:"dash"},
-      {id:"khata", label:"کھاتہ", ic:"khata"},
-      {id:"business", label:"کاروبار", ic:"biz"},
-      {id:"property", label:"جائیداد", ic:"prop"},
-      {id:"decide", label:"فیصلہ سازی", ic:"decide"},
-      {id:"todo", label:"ٹو ڈو", ic:"todo"},
-      {id:"goals", label:"بچت ہدف", ic:"goal"},
-      {id:"report", label:"رپورٹ", ic:"report"},
-      {id:"settings", label:"ترتیبات", ic:"gear"}
-    ];
+    function getNAV(){
+      if(DB.lang==="en") return [
+        {id:"dashboard", label:"Dashboard", ic:"dash"},{id:"khata", label:"Khata", ic:"khata"},{id:"business", label:"Business", ic:"biz"},{id:"property", label:"Property", ic:"prop"},
+        {id:"bankbook", label:"Bank Book", ic:"report"},{id:"budget", label:"Budget", ic:"goal"},{id:"quotations", label:"Quotations", ic:"report"},
+        {id:"decide", label:"Advisor", ic:"decide"},{id:"todo", label:"To-Do", ic:"todo"},{id:"goals", label:"Savings", ic:"goal"},{id:"report", label:"Reports", ic:"report"},{id:"trash", label:"Recycle Bin", ic:"warn"},{id:"settings", label:"Settings", ic:"gear"}
+      ];
+      return [
+        {id:"dashboard", label:"ڈیش بورڈ", ic:"dash"},{id:"khata", label:"کھاتہ", ic:"khata"},{id:"business", label:"کاروبار", ic:"biz"},{id:"property", label:"جائیداد", ic:"prop"},
+        {id:"bankbook", label:"بینک بک", ic:"report"},{id:"budget", label:"بجٹ", ic:"goal"},{id:"quotations", label:"کوٹیشن", ic:"report"},
+        {id:"decide", label:"فیصلہ سازی", ic:"decide"},{id:"todo", label:"ٹو ڈو", ic:"todo"},{id:"goals", label:"بچت ہدف", ic:"goal"},{id:"report", label:"رپورٹ", ic:"report"},{id:"trash", label:"ری سائیکل بن", ic:"warn"},{id:"settings", label:"ترتیبات", ic:"gear"}
+      ];
+    }
+    var NAV = getNAV();
     var curView = "dashboard";
     var ledgerParty = null;
 
@@ -608,44 +710,45 @@
 
     function txnRow(x, showActions){
       var inAmt = IN_KINDS[x.kind];
-      var title = esc(KIND_LABEL[x.kind]||x.kind) + (x.party ? " · " + esc(x.party) : "") + (x.itemName ? " · " + esc(x.itemName) + (x.qty ? " × " + x.qty : "") : "") + (x.plotName ? " · " + esc(x.plotName) : "");
-      var meta = [x.date, x.method||"", x.category||"", x.invoiceNo ? "انوائس " + x.invoiceNo : "", x.author ? "لکھا: " + x.author : "", x.note||""].filter(Boolean).join(" · ");
-      var receipt = x.receipt ? '<img class="receipt-thumb" src="'+x.receipt+'" alt="رسید کی تصویر" />' : "";
-      var del = showActions ? '<button class="btn ghost small" data-del-txn="'+x.id+'">حذف</button>' : "";
+      var title = esc(kindLabel(x.kind)) + (x.party ? " · " + esc(x.party) : "") + (x.itemName ? " · " + esc(x.itemName) + (x.qty ? " × " + x.qty : "") : "") + (x.plotName ? " · " + esc(x.plotName) : "");
+      var meta = [x.date, x.method ? methodLabel(x.method) : "", x.category ? catLabel(x.category) : "", x.invoiceNo ? L("انوائس ","Invoice ") + x.invoiceNo : "", x.author ? L("لکھا: ","by: ") + x.author : "", x.note||""].filter(Boolean).join(" · ");
+      var receipt = x.receipt ? '<img class="receipt-thumb" src="'+x.receipt+'" alt="'+L("رسید کی تصویر","Receipt photo")+'" />' : "";
+      var del = showActions ? '<button class="btn ghost small" data-del-txn="'+x.id+'">'+L("حذف","Delete")+'</button>' : "";
       return '<div class="txn"><div class="t-main"><div class="t-title">'+title+'</div><div class="t-meta">'+esc(meta)+'</div></div>'+receipt+'<div class="num '+(inAmt?"amt-in":"amt-out")+'" style="font-size:1.05rem">'+(inAmt?"+":"−")+" "+fmt(x.amount).replace("-","")+'</div>'+del+'</div>';
     }
 
     /* ---------- renders ---------- */
     function renderNav(){
+      NAV = getNAV();
       $("mainNav").innerHTML = NAV.map(function(n){ return '<button class="navbtn'+(curView===n.id?" active":"")+'" data-nav="'+n.id+'">'+icon(n.ic)+'<span>'+n.label+'</span></button>'; }).join("");
       document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-"+curView); });
     }
     function renderBookSelectors(){
       var opts = DB.books.map(function(b){ return '<option value="'+b.id+'"'+(curBook()&&b.id===curBook().id?" selected":"")+'>'+esc(b.name)+'</option>'; }).join("");
-      $("bookSelect").innerHTML = opts || '<option value="">کوئی کھاتہ نہیں</option>';
-      $("bookSelectM").innerHTML = opts || '<option value="">کوئی کھاتہ نہیں</option>';
+      $("bookSelect").innerHTML = opts || '<option value="">'+L("کوئی کھاتہ نہیں","No book")+'</option>';
+      $("bookSelectM").innerHTML = opts || '<option value="">'+L("کوئی کھاتہ نہیں","No book")+'</option>';
       var m = curMember();
-      var who = m ? ("صارف: " + esc(m.name) + " (" + (m.role==="owner"?"مالک":"ملازم") + ")") : "صارف منتخب نہیں";
+      var who = m ? (L("صارف: ","User: ") + esc(m.name) + " (" + roleLabel(m.role) + ")") : L("صارف منتخب نہیں","No user selected");
       $("whoBox").textContent = who; $("whoBoxM").textContent = who;
     }
     function renderDashboard(){
       var b = curBook();
       var ob = $("onboardBox");
       if(!b){
-        ob.innerHTML = '<div class="card" style="text-align:center;padding:2rem 1.2rem"><h2 style="font-size:1.5rem">خوش آمدید</h2><p>یہ آپ کا AI کھاتہ ڈیش بورڈ ہے۔ مکمل اکاؤنٹنٹ کا متبادل: ذاتی کھاتہ، کاروبار، جائیداد کی اقساط، بچت ہدف، فیصلہ سازی اور مفت AI مشیر، سب ایک جگہ۔</p><p class="kpi-note">شروع کرنے کے لیے پہلے اپنا کھاتہ بنائیں۔ ایپ بالکل خالی شروع ہوتی ہے، کوئی نمونہ رقم پہلے سے نہیں لکھی ہوتی۔ آپ کا ڈیٹا صرف اسی براؤزر میں محفوظ رہے گا۔</p><button class="btn" id="obCreate">اپنا کھاتہ بنائیں</button></div>';
+        ob.innerHTML = '<div class="card" style="text-align:center;padding:2rem 1.2rem"><h2 style="font-size:1.5rem">'+L("خوش آمدید","Welcome")+'</h2><p>'+L("یہ آپ کا AI کھاتہ ڈیش بورڈ ہے۔ مکمل اکاؤنٹنٹ کا متبادل: ذاتی کھاتہ، کاروبار، جائیداد کی اقساط، بچت ہدف، فیصلہ سازی اور مفت AI مشیر، سب ایک جگہ۔","This is your AI Khata Dashboard — a full accountant alternative: personal khata, business, property installments, savings goals, decision tools and a free AI advisor, all in one place.")+'</p><p class="kpi-note">'+L("شروع کرنے کے لیے پہلے اپنا کھاتہ بنائیں۔ ایپ بالکل خالی شروع ہوتی ہے، کوئی نمونہ رقم پہلے سے نہیں لکھی ہوتی۔ آپ کا ڈیٹا صرف اسی براؤزر میں محفوظ رہے گا۔","Create your book first to get started. The app starts completely empty — no sample amounts are pre-written. Your data stays only in this browser.")+'</p><button class="btn" id="obCreate">'+L("اپنا کھاتہ بنائیں","Create Your Book")+'</button></div>';
         var btn = $("obCreate"); if(btn) btn.addEventListener("click", function(){ switchView("settings"); });
       } else ob.innerHTML = "";
       var txns = bookTxns(); var t = totals(txns);
       $("heroGrid").innerHTML =
-        '<div class="clay c-peach"><div class="lbl">کل بیلنس</div><div class="val num" id="hvBal">Rs 0</div><div class="sub">تمام جمع منفی تمام خرچ</div></div>' +
-        '<div class="clay c-mint"><div class="lbl">وصول کرنا ہے</div><div class="val num" id="hvRecv">Rs 0</div><div class="sub">ادھار دیا ہوا باقی</div></div>' +
-        '<div class="clay c-sky"><div class="lbl">دینا ہے</div><div class="val num" id="hvPay">Rs 0</div><div class="sub">ادھار لیا ہوا باقی</div></div>' +
-        '<div class="clay c-lav"><div class="lbl">اس ماہ منافع</div><div class="val num" id="hvProf">Rs 0</div><div class="sub">آمدن <span class="num">'+fmt(t.monthIn)+'</span> · خرچ <span class="num">'+fmt(t.monthOut)+'</span></div></div>';
+        '<div class="clay c-peach"><div class="lbl">'+L("کل بیلنس","Total Balance")+'</div><div class="val num" id="hvBal">Rs 0</div><div class="sub">'+L("تمام جمع منفی تمام خرچ","All deposits minus all expenses")+'</div></div>' +
+        '<div class="clay c-mint"><div class="lbl">'+L("وصول کرنا ہے","Receivable")+'</div><div class="val num" id="hvRecv">Rs 0</div><div class="sub">'+L("ادھار دیا ہوا باقی","Credit given, still outstanding")+'</div></div>' +
+        '<div class="clay c-sky"><div class="lbl">'+L("دینا ہے","Payable")+'</div><div class="val num" id="hvPay">Rs 0</div><div class="sub">'+L("ادھار لیا ہوا باقی","Credit taken, still outstanding")+'</div></div>' +
+        '<div class="clay c-lav"><div class="lbl">'+L("اس ماہ منافع","This Month Profit")+'</div><div class="val num" id="hvProf">Rs 0</div><div class="sub">'+L("آمدن","Income")+' <span class="num">'+fmt(t.monthIn)+'</span> · '+L("خرچ","Expense")+' <span class="num">'+fmt(t.monthOut)+'</span></div></div>';
       countUp($("hvBal"), t.balance); countUp($("hvRecv"), t.recv); countUp($("hvPay"), t.pay); countUp($("hvProf"), t.monthProfit);
       var q = [
-        {k:"income", label:"جمع", cls:"c-mint"}, {k:"expense", label:"خرچ", cls:"c-rose"},
-        {k:"udhaar", label:"ادھار", cls:"c-sun"}, {k:"sale", label:"فروخت", cls:"c-sky"},
-        {k:"purchase", label:"خریداری", cls:"c-peach"}, {k:"installment", label:"قسط جمع", cls:"c-lav"}
+        {k:"income", label:L("جمع","Deposit"), cls:"c-mint"}, {k:"expense", label:L("خرچ","Expense"), cls:"c-rose"},
+        {k:"udhaar", label:L("ادھار","Credit"), cls:"c-sun"}, {k:"sale", label:L("فروخت","Sale"), cls:"c-sky"},
+        {k:"purchase", label:L("خریداری","Purchase"), cls:"c-peach"}, {k:"installment", label:L("قسط جمع","Installment"), cls:"c-lav"}
       ];
       $("quickBar").innerHTML = q.map(function(x){ return '<button class="qbtn" data-quick="'+x.k+'"><span class="dot '+x.cls+'">'+icon("plus")+'</span><span class="cap">'+x.label+'</span></button>'; }).join("");
       $("donutBox").innerHTML = donutSVG(expenseByCat(txns));
@@ -653,10 +756,10 @@
       $("flowBox").innerHTML = flowSVG(txns);
       $("adviceDash").innerHTML = adviceHTML(adviceList().slice(0,3));
       var recent = txns.slice().sort(function(a,b){return (b.date+b.id) < (a.date+a.id) ? -1 : 1;}).slice(0,6);
-      $("recentBox").innerHTML = recent.length ? recent.map(function(x){return txnRow(x,false);}).join("") : '<p class="empty">ابھی کوئی لین دین نہیں۔ اوپر والے بٹن سے پہلا اندراج لکھیں۔</p>';
+      $("recentBox").innerHTML = recent.length ? recent.map(function(x){return txnRow(x,false);}).join("") : '<p class="empty">'+L("ابھی کوئی لین دین نہیں۔ اوپر والے بٹن سے پہلا اندراج لکھیں۔","No transactions yet. Use the buttons above to write your first entry.")+'</p>';
     }
     function adviceHTML(list){
-      if(!list.length) return '<p class="empty">کوئی مشورہ نہیں</p>';
+      if(!list.length) return '<p class="empty">'+L("کوئی مشورہ نہیں","No advice")+'</p>';
       return list.map(function(a){ var ic = a.lvl==="good" ? "check" : (a.lvl==="bad" ? "warn" : (a.lvl==="warn" ? "bell" : "info"));
         var col = a.lvl==="good" ? "var(--good)" : (a.lvl==="bad" ? "var(--bad)" : (a.lvl==="warn" ? "var(--warn)" : "var(--brand2)"));
         return '<div class="advice"><span class="ic" style="color:'+col+'">'+icon(ic)+'</span><div>'+esc(a.text)+'</div></div>'; }).join("");
@@ -666,49 +769,49 @@
       var lawyer = b && b.type === "lawyer";
       $("partyBox").innerHTML = parties.length ? parties.map(function(p){
         var net = p.recv - p.pay;
-        var chip = net > 0 ? '<span class="chip good">ملنا ہے · <span class="num">'+fmt(net)+'</span></span>' : '<span class="chip bad">دینا ہے · <span class="num">'+fmt(-net)+'</span></span>';
-        var waText = encodeURIComponent("السلام علیکم " + p.name + "، یاددہانی: کھاتے کے مطابق " + fmt(Math.abs(net)) + (net>0 ? " وصول کرنا باقی ہے۔" : " دینا باقی ہے۔") + " شکریہ");
-        var wa = net > 0 ? '<a class="btn ghost small" href="https://wa.me/?text='+waText+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+icon("wa")+' یاددہانی</a>' : "";
-        return '<button class="party-card" data-party="'+esc(p.name)+'"><span><b>'+esc(p.name)+'</b>'+(lawyer?' <span class="chip warn">کلائنٹ لیجر</span>':"")+'<br><span class="kpi-note">آخری اندراج: '+esc(p.last||"")+'</span></span><span class="row">'+wa+chip+'</span></button>';
-      }).join("") : '<p class="empty">ابھی کوئی فریق نہیں۔ ادھار لکھیں تو فریق یہاں آ جائے گا۔</p>';
+        var chip = net > 0 ? '<span class="chip good">'+L("ملنا ہے","To receive")+' · <span class="num">'+fmt(net)+'</span></span>' : '<span class="chip bad">'+L("دینا ہے","To pay")+' · <span class="num">'+fmt(-net)+'</span></span>';
+        var waText = encodeURIComponent(L("السلام علیکم ","Assalam o Alaikum ") + p.name + L("، یاددہانی: کھاتے کے مطابق ", ", reminder: according to the khata, ") + fmt(Math.abs(net)) + (net>0 ? L(" وصول کرنا باقی ہے۔"," is still to be received.") : L(" دینا باقی ہے۔"," is still to be paid.")) + L(" شکریہ"," Thank you"));
+        var wa = net > 0 ? '<a class="btn ghost small" href="https://wa.me/?text='+waText+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+icon("wa")+' '+L("یاددہانی","Reminder")+'</a>' : "";
+        return '<button class="party-card" data-party="'+esc(p.name)+'"><span><b>'+esc(p.name)+'</b>'+(lawyer?' <span class="chip warn">'+L("کلائنٹ لیجر","Client Ledger")+'</span>':"")+'<br><span class="kpi-note">'+L("آخری اندراج: ","Last entry: ")+esc(p.last||"")+'</span></span><span class="row">'+wa+chip+'</span></button>';
+      }).join("") : '<p class="empty">'+L("ابھی کوئی فریق نہیں۔ ادھار لکھیں تو فریق یہاں آ جائے گا۔","No parties yet. Record a credit entry and the party will appear here.")+'</p>';
       if(ledgerParty){
         var rows = txns.filter(function(x){return x.party===ledgerParty;}).sort(function(a,b){return a.date<b.date?-1:1;});
-        $("ledgerCard").style.display = "block"; $("ledgerTitle").textContent = "لیجر: " + ledgerParty;
-        $("ledgerBox").innerHTML = rows.length ? rows.map(function(x){return txnRow(x, isOwner());}).join("") : '<p class="empty">اس فریق کا کوئی اندراج نہیں</p>';
+        $("ledgerCard").style.display = "block"; $("ledgerTitle").textContent = L("لیجر: ","Ledger: ") + ledgerParty;
+        $("ledgerBox").innerHTML = rows.length ? rows.map(function(x){return txnRow(x, isOwner());}).join("") : '<p class="empty">'+L("اس فریق کا کوئی اندراج نہیں","No entries for this party")+'</p>';
       } else $("ledgerCard").style.display = "none";
     }
     function renderBusiness(){
       var items = bookItems(); var txns = bookTxns(); var t = totals(txns);
       var stockVal = items.reduce(function(s,i){return s + (Number(i.qty)||0)*(Number(i.buy)||0);},0);
       $("bizStats").innerHTML =
-        '<div class="clay c-sky"><div class="lbl">اسٹاک کی مالیت (خرید قیمت پر)</div><div class="val num">'+fmt(stockVal)+'</div></div>' +
-        '<div class="clay c-mint"><div class="lbl">کل فروخت منافع</div><div class="val num">'+fmt(t.saleProfit)+'</div></div>' +
-        '<div class="clay c-peach"><div class="lbl">چیزیں</div><div class="val num">'+items.length+'</div><div class="sub">کم اسٹاک: '+items.filter(function(i){return Number(i.qty)<=2;}).length+'</div></div>';
-      $("stockBox").innerHTML = items.length ? '<table><thead><tr><th>چیز</th><th>تعداد</th><th>خرید قیمت</th><th>فروخت قیمت</th><th></th></tr></thead><tbody>' +
-        items.map(function(i){ return '<tr><td><b>'+esc(i.name)+'</b>'+(Number(i.qty)<=2?' <span class="chip warn">کم اسٹاک</span>':"")+'</td><td class="num">'+i.qty+'</td><td class="num">'+fmt(i.buy)+'</td><td class="num">'+fmt(i.sell)+'</td><td><button class="btn ghost small" data-del-item="'+i.id+'">حذف</button></td></tr>'; }).join("") + '</tbody></table>'
-        : '<p class="empty">ابھی اسٹاک خالی ہے۔ نئی چیز شامل کریں، پھر فروخت اور خریداری سے اسٹاک خود بدلتا رہے گا۔</p>';
+        '<div class="clay c-sky"><div class="lbl">'+L("اسٹاک کی مالیت (خرید قیمت پر)","Stock Value (at buy price)")+'</div><div class="val num">'+fmt(stockVal)+'</div></div>' +
+        '<div class="clay c-mint"><div class="lbl">'+L("کل فروخت منافع","Total Sales Profit")+'</div><div class="val num">'+fmt(t.saleProfit)+'</div></div>' +
+        '<div class="clay c-peach"><div class="lbl">'+L("چیزیں","Items")+'</div><div class="val num">'+items.length+'</div><div class="sub">'+L("کم اسٹاک: ","Low stock: ")+items.filter(function(i){return Number(i.qty)<=2;}).length+'</div></div>';
+      $("stockBox").innerHTML = items.length ? '<div class="table-wrap"><table><thead><tr><th>'+L("چیز","Item")+'</th><th>'+L("تعداد","Qty")+'</th><th>'+L("خرید قیمت","Buy Price")+'</th><th>'+L("فروخت قیمت","Sell Price")+'</th><th>'+L("میعاد ختم","Expiry")+'</th><th></th></tr></thead><tbody>' +
+        items.map(function(i){ var expHtml="—"; var today=todayStr(); if(i.expiry){ var dd=daysBetween(today,i.expiry); if(dd<0) expHtml='<span class="expiry-expired">'+esc(i.expiry)+' · '+L("میعاد ختم ہو گئی","Expired")+'</span>'; else if(dd<=30) expHtml='<span class="expiry-soon">'+esc(i.expiry)+' · '+dd+' '+L("دن باقی","days left")+'</span>'; else expHtml=esc(i.expiry); } return '<tr><td><b>'+esc(i.name)+'</b>'+(Number(i.qty)<=2?' <span class="chip warn">'+L("کم اسٹاک","Low stock")+'</span>':"")+'</td><td class="num">'+i.qty+'</td><td class="num">'+fmt(i.buy)+'</td><td class="num">'+fmt(i.sell)+'</td><td>'+expHtml+'</td><td><button class="btn ghost small" data-del-item="'+i.id+'">'+L("حذف","Delete")+'</button></td></tr>'; }).join("") + '</tbody></table></div>'
+        : '<p class="empty">'+L("ابھی اسٹاک خالی ہے۔ نئی چیز شامل کریں، پھر فروخت اور خریداری سے اسٹاک خود بدلتا رہے گا۔","Stock is empty. Add an item — sales and purchases will update it automatically.")+'</p>';
       var sales = txns.filter(function(x){return x.kind==="sale";}).slice().reverse();
       $("invoiceBox").innerHTML = sales.length ? sales.map(function(x){
-        return '<div class="txn"><div class="t-main"><div class="t-title">انوائس <span class="num">'+esc(x.invoiceNo||"")+'</span> · '+esc(x.itemName||"")+' × '+esc(x.qty||1)+'</div><div class="t-meta">'+esc(x.date)+' · '+esc(x.party||"نقد گاہک")+' · منافع <span class="num">'+fmt(x.profit||0)+'</span></div></div><div class="num amt-in" style="font-size:1.05rem">'+fmt(x.amount)+'</div></div>';
-      }).join("") : '<p class="empty">ابھی کوئی فروخت نہیں۔ فروخت لکھتے ہی انوائس نمبر خود لگ جائے گا۔</p>';
+        return '<div class="txn"><div class="t-main"><div class="t-title">'+L("انوائس","Invoice")+' <span class="num">'+esc(x.invoiceNo||"")+'</span> · '+esc(x.itemName||"")+' × '+esc(x.qty||1)+'</div><div class="t-meta">'+esc(x.date)+' · '+esc(x.party||L("نقد گاہک","Cash customer"))+' · '+L("منافع","Profit")+' <span class="num">'+fmt(x.profit||0)+'</span></div></div><div class="num amt-in" style="font-size:1.05rem">'+fmt(x.amount)+'</div></div>';
+      }).join("") : '<p class="empty">'+L("ابھی کوئی فروخت نہیں۔ فروخت لکھتے ہی انوائس نمبر خود لگ جائے گا۔","No sales yet. Record a sale and the invoice number is assigned automatically.")+'</p>';
     }
     function renderProperty(){
       var plots = bookPlots();
       $("plotBox").innerHTML = plots.length ? plots.map(function(p){
         var paid = plotPaid(p); var total = Number(p.total)||0; var pct = total ? Math.min(100, Math.round(paid/total*100)) : 0;
         var nd = plotNextDue(p);
-        var ndTxt = nd ? ("اگلی قسط: " + nd + " · " + fmt(p.monthly)) : "تمام اقساط مکمل";
+        var ndTxt = nd ? (L("اگلی قسط: ","Next installment: ") + nd + " · " + fmt(p.monthly)) : L("تمام اقساط مکمل","All installments complete");
         return '<div style="border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;margin-bottom:.8rem;background:var(--surface2)">' +
-          '<div class="row between"><b style="font-size:1.05rem">'+esc(p.name)+'</b><span class="chip '+(pct>=100?"good":"warn")+'">'+pct+'% ادا</span></div>' +
+          '<div class="row between"><b style="font-size:1.05rem">'+esc(p.name)+'</b><span class="chip '+(pct>=100?"good":"warn")+'">'+pct+L("% ادا","% paid")+'</span></div>' +
           '<div class="bar '+(pct>=100?"green":"")+'" style="margin:.4rem 0"><i style="width:'+pct+'%"></i></div>' +
-          '<div class="row between"><span class="kpi-note">ادا شدہ <span class="num">'+fmt(paid)+'</span> · باقی <span class="num">'+fmt(total-paid)+'</span> · کل <span class="num">'+fmt(total)+'</span></span><span class="kpi-note">'+esc(ndTxt)+'</span></div>' +
-          '<div class="row" style="margin-top:.4rem"><button class="btn small" data-plot-pay="'+p.id+'">قسط جمع کریں</button><button class="btn ghost small" data-del-plot="'+p.id+'">حذف</button></div></div>';
-      }).join("") : '<p class="empty">ابھی کوئی پلاٹ نہیں۔ نیا پلاٹ شامل کریں، قسط جمع کرتے ہی پروگریس بار آگے بڑھے گا۔</p>';
+          '<div class="row between"><span class="kpi-note">'+L("ادا شدہ","Paid")+' <span class="num">'+fmt(paid)+'</span> · '+L("باقی","Remaining")+' <span class="num">'+fmt(total-paid)+'</span> · '+L("کل","Total")+' <span class="num">'+fmt(total)+'</span></span><span class="kpi-note">'+esc(ndTxt)+'</span></div>' +
+          '<div class="row" style="margin-top:.4rem"><button class="btn small" data-plot-pay="'+p.id+'">'+L("قسط جمع کریں","Pay Installment")+'</button><button class="btn ghost small" data-del-plot="'+p.id+'">'+L("حذف","Delete")+'</button></div></div>';
+      }).join("") : '<p class="empty">'+L("ابھی کوئی پلاٹ نہیں۔ نیا پلاٹ شامل کریں، قسط جمع کرتے ہی پروگریس بار آگے بڑھے گا۔","No plots yet. Add a plot — the progress bar moves as you pay installments.")+'</p>';
     }
     function renderDecide(){
       $("adviceFull").innerHTML = adviceHTML(adviceList());
       var alarms = alarmList();
-      $("alarmBox").innerHTML = alarms.length ? adviceHTML(alarms) : '<p class="empty">کوئی الارم نہیں۔ زائد المیعاد کام، قریب قسط یا پرانی وصولی ہوگی تو یہاں آ جائے گی۔</p>';
+      $("alarmBox").innerHTML = alarms.length ? adviceHTML(alarms) : '<p class="empty">'+L("کوئی الارم نہیں۔ زائد المیعاد کام، قریب قسط یا پرانی وصولی ہوگی تو یہاں آ جائے گی۔","No alarms. An overdue task, a near installment or an old receivable will appear here.")+'</p>';
       updateWhatIf();
     }
     function updateWhatIf(){
@@ -717,18 +820,18 @@
       $("wiCutVal").textContent = cut + "%"; $("wiIncVal").textContent = fmt(inc);
       var cmExp = t.monthOut; var saving = cmExp * cut/100 + inc;
       var proj = t.balance + saving*6;
-      var verdict = proj < 0 ? '<span class="chip bad">چھ ماہ بعد بھی بیلنس منفی رہے گا، مزید کمی یا وصولی درکار ہے</span>'
-        : (saving <= 0 ? '<span class="chip warn">کوئی تبدیلی نہیں، موجودہ رفتار جاری رہے گی</span>' : '<span class="chip good">کیش محفوظ سمت میں ہے</span>');
-      $("wiOut").innerHTML = '<div class="row"><span>ماہانہ بچت: <b class="num">'+fmt(saving)+'</b></span><span>چھ ماہ بعد متوقع بیلنس: <b class="num">'+fmt(proj)+'</b></span>'+verdict+'</div>' +
-        '<p class="kpi-note">بنیاد: اس ماہ کا خرچ <span class="num">'+fmt(cmExp)+'</span> اور موجودہ بیلنس <span class="num">'+fmt(t.balance)+'</span>۔ یہ اندازہ آپ کے اپنے اعداد سے ہے۔</p>';
+      var verdict = proj < 0 ? '<span class="chip bad">'+L("چھ ماہ بعد بھی بیلنس منفی رہے گا، مزید کمی یا وصولی درکار ہے","Balance stays negative after 6 months — more cuts or collections needed")+'</span>'
+        : (saving <= 0 ? '<span class="chip warn">'+L("کوئی تبدیلی نہیں، موجودہ رفتار جاری رہے گی","No change — the current pace continues")+'</span>' : '<span class="chip good">'+L("کیش محفوظ سمت میں ہے","Cash is moving in a safe direction")+'</span>');
+      $("wiOut").innerHTML = '<div class="row"><span>'+L("ماہانہ بچت: ","Monthly saving: ")+'<b class="num">'+fmt(saving)+'</b></span><span>'+L("چھ ماہ بعد متوقع بیلنس: ","Projected balance after 6 months: ")+'<b class="num">'+fmt(proj)+'</b></span>'+verdict+'</div>' +
+        '<p class="kpi-note">'+L("بنیاد: اس ماہ کا خرچ ","Basis: this month's expense ")+'<span class="num">'+fmt(cmExp)+'</span>'+L(" اور موجودہ بیلنس "," and current balance ")+'<span class="num">'+fmt(t.balance)+'</span>'+L("۔ یہ اندازہ آپ کے اپنے اعداد سے ہے۔",". This estimate comes from your own numbers.")+'</p>';
     }
     function renderTodos(){
       var list = bookTodos().slice().sort(function(a,b){ return (a.done-b.done) || ((a.due||"9999") < (b.due||"9999") ? -1 : 1); });
       var today = todayStr();
       $("todoBox").innerHTML = list.length ? list.map(function(td){
         var overdue = !td.done && td.due && td.due < today;
-        return '<div class="todo'+(td.done?" done":"")+'"><label><input type="checkbox" data-todo-toggle="'+td.id+'"'+(td.done?" checked":"")+' /></label><span class="txt">'+esc(td.text)+(td.due?' <span class="chip '+(overdue?"bad":"warn")+'">'+td.due+'</span>':"")+'</span><button class="btn ghost small" data-del-todo="'+td.id+'">حذف</button></div>';
-      }).join("") : '<p class="empty">ابھی کوئی کام نہیں۔ اوپر لکھ کر شامل کریں۔</p>';
+        return '<div class="todo'+(td.done?" done":"")+'"><label><input type="checkbox" data-todo-toggle="'+td.id+'"'+(td.done?" checked":"")+' /></label><span class="txt">'+esc(td.text)+(td.due?' <span class="chip '+(overdue?"bad":"warn")+'">'+td.due+'</span>':"")+'</span><button class="btn ghost small" data-del-todo="'+td.id+'">'+L("حذف","Delete")+'</button></div>';
+      }).join("") : '<p class="empty">'+L("ابھی کوئی کام نہیں۔ اوپر لکھ کر شامل کریں۔","No tasks yet. Write one above and add it.")+'</p>';
     }
     function renderGoals(){
       var goals = bookGoals();
@@ -736,12 +839,12 @@
         var s = goalSaved(g); var pct = g.target ? Math.min(100, Math.round(s/g.target*100)) : 0;
         var entries = (g.entries||[]).slice().reverse().map(function(e){ return '<div class="txn"><div class="t-main"><div class="t-meta">'+esc(e.date)+'</div></div><div class="num amt-in">'+fmt(e.amount)+'</div></div>'; }).join("");
         return '<div style="border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;margin-bottom:.8rem;background:var(--surface2)">' +
-          '<div class="row between"><b>'+esc(g.name)+'</b>'+(g.kid?'<span class="chip warn">بچوں کی بچت</span>':"")+'<span class="chip '+(pct>=100?"good":"warn")+'">'+pct+'%</span></div>' +
+          '<div class="row between"><b>'+esc(g.name)+'</b>'+(g.kid?'<span class="chip warn">'+L("بچوں کی بچت","Kids Savings")+'</span>':"")+'<span class="chip '+(pct>=100?"good":"warn")+'">'+pct+'%</span></div>' +
           '<div class="bar green" style="margin:.4rem 0"><i style="width:'+pct+'%"></i></div>' +
-          '<div class="row between"><span class="kpi-note">جمع <span class="num">'+fmt(s)+'</span> · ہدف <span class="num">'+fmt(g.target)+'</span> · باقی <span class="num">'+fmt(Math.max(0,(Number(g.target)||0)-s))+'</span></span>' +
-          '<span class="row"><button class="btn small" data-goal-add="'+g.id+'">رقم جمع کریں</button><button class="btn ghost small" data-del-goal="'+g.id+'">حذف</button></span></div>' +
+          '<div class="row between"><span class="kpi-note">'+L("جمع","Saved")+' <span class="num">'+fmt(s)+'</span> · '+L("ہدف","Goal")+' <span class="num">'+fmt(g.target)+'</span> · '+L("باقی","Remaining")+' <span class="num">'+fmt(Math.max(0,(Number(g.target)||0)-s))+'</span></span>' +
+          '<span class="row"><button class="btn small" data-goal-add="'+g.id+'">'+L("رقم جمع کریں","Add Amount")+'</button><button class="btn ghost small" data-del-goal="'+g.id+'">'+L("حذف","Delete")+'</button></span></div>' +
           (entries ? '<div style="margin-top:.4rem">'+entries+'</div>' : "") + '</div>';
-      }).join("") : '<p class="empty">ابھی کوئی ہدف نہیں۔ نیا ہدف بنائیں، اپنے لیے یا بچوں کی بچت کے لیے۔</p>';
+      }).join("") : '<p class="empty">'+L("ابھی کوئی ہدف نہیں۔ نیا ہدف بنائیں، اپنے لیے یا بچوں کی بچت کے لیے۔","No goals yet. Create one — for yourself or for kids' savings.")+'</p>';
     }
     function renderReport(){
       var mv = $("repMonth").value || curMonth();
@@ -753,22 +856,168 @@
         if(x.kind==="expense"||x.kind==="purchase") mOut+=a;
         if(x.kind==="sale") mProfit+=Number(x.profit)||0; if(x.kind==="income") mProfit+=a; if(x.kind==="expense") mProfit-=a;
         if(x.kind==="expense") byCat[x.category||"دیگر"]=(byCat[x.category||"دیگر"]||0)+a; });
-      var rows = Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];}).map(function(c){ return '<tr><td>'+esc(c)+'</td><td class="num">'+fmt(byCat[c])+'</td></tr>'; }).join("");
+      var rows = Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];}).map(function(c){ return '<tr><td>'+esc(catLabel(c))+'</td><td class="num">'+fmt(byCat[c])+'</td></tr>'; }).join("");
       $("reportBox").innerHTML =
         '<div class="grid3">' +
-        '<div class="clay c-mint"><div class="lbl">آمدن</div><div class="val num">'+fmt(mIn)+'</div></div>' +
-        '<div class="clay c-rose"><div class="lbl">خرچ</div><div class="val num">'+fmt(mOut)+'</div></div>' +
-        '<div class="clay c-lav"><div class="lbl">منافع</div><div class="val num">'+fmt(mProfit)+'</div></div></div>' +
-        '<p class="kpi-note">اس ماہ کل اندراج: '+txns.length+' · مجموعی بیلنس (اب تک): <span class="num">'+fmt(t.balance)+'</span> · وصول کرنا ہے: <span class="num">'+fmt(t.recv)+'</span> · دینا ہے: <span class="num">'+fmt(t.pay)+'</span></p>' +
-        (rows ? '<h3>خرچ کی تفصیل</h3><table><tbody>'+rows+'</tbody></table>' : '<p class="empty">اس ماہ کا کوئی خرچ نہیں</p>') +
-        (txns.length ? '<h3 style="margin-top:.6rem">تمام اندراج</h3>' + txns.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(x){return txnRow(x,false);}).join("") : "");
+        '<div class="clay c-mint"><div class="lbl">'+L("آمدن","Income")+'</div><div class="val num">'+fmt(mIn)+'</div></div>' +
+        '<div class="clay c-rose"><div class="lbl">'+L("خرچ","Expense")+'</div><div class="val num">'+fmt(mOut)+'</div></div>' +
+        '<div class="clay c-lav"><div class="lbl">'+L("منافع","Profit")+'</div><div class="val num">'+fmt(mProfit)+'</div></div></div>' +
+        '<p class="kpi-note">'+L("اس ماہ کل اندراج: ","Entries this month: ")+txns.length+' · '+L("مجموعی بیلنس (اب تک): ","Total balance (to date): ")+'<span class="num">'+fmt(t.balance)+'</span> · '+L("وصول کرنا ہے: ","To receive: ")+'<span class="num">'+fmt(t.recv)+'</span> · '+L("دینا ہے: ","To pay: ")+'<span class="num">'+fmt(t.pay)+'</span></p>' +
+        (rows ? '<h3>'+L("خرچ کی تفصیل","Expense Detail")+'</h3><table><tbody>'+rows+'</tbody></table>' : '<p class="empty">'+L("اس ماہ کا کوئی خرچ نہیں","No expenses this month")+'</p>') +
+        (txns.length ? '<h3 style="margin-top:.6rem">'+L("تمام اندراج","All Entries")+'</h3>' + txns.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(x){return txnRow(x,false);}).join("") : "");
     }
     function renderSettings(){
-      $("bookList").innerHTML = DB.books.length ? DB.books.map(function(b){ return '<div class="txn"><div class="t-main"><div class="t-title">'+esc(b.name)+'</div><div class="t-meta">'+esc({personal:"ذاتی",business:"کاروباری",property:"جائیداد",family:"خاندانی",welfare:"فلاحی",lawyer:"وکیل"}[b.type]||b.type)+'</div></div><button class="btn ghost small" data-del-book="'+b.id+'">حذف</button></div>'; }).join("") : '<p class="empty">ابھی کوئی کھاتہ نہیں۔ نیچے سے پہلا کھاتہ بنائیں۔</p>';
-      $("memberList").innerHTML = DB.members.length ? DB.members.map(function(m){ return '<div class="txn"><div class="t-main"><div class="t-title">'+esc(m.name)+'</div><div class="t-meta">'+(m.role==="owner"?"مالک":"ملازم")+(m.pin?" · PIN موجود":"")+'</div></div><button class="btn ghost small" data-del-member="'+m.id+'">حذف</button></div>'; }).join("") : '<p class="empty">ابھی کوئی فرد نہیں۔ پہلا فرد مالک کے طور پر شامل کریں۔</p>';
+      var fb=$("featBox"); if(fb){ var feats = DB.lang==="en" ? ["Party Khata Ledger (You Gave / You Got)","Sales, Purchases & Invoices","Stock / Inventory with Low-Stock & Expiry Alerts","Trial Balance Report","Bank Book (Bank, JazzCash, Easypaisa, Raast)","Monthly Budget vs Actual","Quotations","Property Installments & Progress","Savings Goals & Kids Savings","To-Do, Alarms & Reminders","Free AI Advisor & What-If Calculator","WhatsApp Payment Reminders","Bank CSV Import","Excel (.xls) & CSV Export","PDF-ready Monthly Report & Print","Backup & Restore","Recycle Bin — restore within 14 days","Owner / Staff Roles with PIN","Receipt Photo with Entry","Urdu / English — RTL / LTR"] : ["فریق وار کھاتہ لیجر (دیا / لیا)","فروخت، خریداری اور انوائس","اسٹاک، کم اسٹاک اور میعاد ختم الرٹ","ٹرائل بیلنس رپورٹ","بینک بک (بینک، JazzCash، Easypaisa، Raast)","ماہانہ بجٹ بمقابلہ اصل خرچ","کوٹیشن بنانا","جائیداد اقساط اور پروگریس","بچت ہدف اور بچوں کی بچت","ٹو ڈو، الارم اور یاددہانی","مفت AI مشیر اور واٹ اِف کیلکولیٹر","واٹس ایپ ادائیگی یاددہانی","بینک CSV درآمد","Excel (.xls) اور CSV ایکسپورٹ","ماہانہ رپورٹ اور پرنٹ","بیک اپ اور بحالی","ری سائیکل بن — 14 دن میں واپسی","مالک / ملازم کردار PIN کے ساتھ","اندراج کے ساتھ رسید کی تصویر","اردو / انگریزی — RTL / LTR"];
+        fb.innerHTML='<div class="feature-grid">'+feats.map(function(f){return '<div class="advice" style="margin:0"><span class="ic" style="color:var(--good)">'+icon("check")+'</span><div style="font-size:.9rem;line-height:1.7">'+esc(f)+'</div></div>';}).join("")+'</div>'; }
+
+      $("bookList").innerHTML = DB.books.length ? DB.books.map(function(b){ return '<div class="txn"><div class="t-main"><div class="t-title">'+esc(b.name)+'</div><div class="t-meta">'+esc(bookTypeLabel(b.type))+'</div></div><button class="btn ghost small" data-del-book="'+b.id+'">'+L("حذف","Delete")+'</button></div>'; }).join("") : '<p class="empty">'+L("ابھی کوئی کھاتہ نہیں۔ نیچے سے پہلا کھاتہ بنائیں۔","No books yet. Create your first book below.")+'</p>';
+      $("memberList").innerHTML = DB.members.length ? DB.members.map(function(m){ return '<div class="txn"><div class="t-main"><div class="t-title">'+esc(m.name)+'</div><div class="t-meta">'+roleLabel(m.role)+(m.pin?L(" · PIN موجود"," · PIN set"):"")+'</div></div><button class="btn ghost small" data-del-member="'+m.id+'">'+L("حذف","Delete")+'</button></div>'; }).join("") : '<p class="empty">'+L("ابھی کوئی فرد نہیں۔ پہلا فرد مالک کے طور پر شامل کریں۔","No people yet. Add the first person as owner.")+'</p>';
     }
+
+    /* ---------- Exports (CSV + Excel .xls) ---------- */
+    function downloadBlob(name, blob){ var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},400); }
+    function csvText(rows){ return "\ufeff" + rows.map(function(r){ return r.map(function(c){ var s=String(c==null?"":c); return '"'+s.replace(/"/g,'""')+'"'; }).join(","); }).join("\r\n"); }
+    function exportCSV(rows, name){ downloadBlob(name, new Blob([csvText(rows)],{type:"text/csv;charset=utf-8"})); }
+    function exportExcel(rows, name, title){
+      var th = rows[0].map(function(c){return "<th style='background:#4b2386;color:#fff;padding:8px'>"+esc(c)+"</th>";}).join("");
+      var trs = rows.slice(1).map(function(r){ return "<tr>"+r.map(function(c){return "<td style='padding:6px;border:1px solid #ddd'>"+esc(c)+"</td>";}).join("")+"</tr>"; }).join("");
+      var h = "<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body><h3>"+esc(title||"")+"</h3><table border='1'>"+ "<tr>"+th+"</tr>"+trs+"</table></body></html>";
+      downloadBlob(name, new Blob(["\ufeff"+h],{type:"application/vnd.ms-excel;charset=utf-8"}));
+    }
+    function txnExportRows(txns){ var rows=[[L("تاریخ","Date"),L("قسم","Type"),L("فریق","Party"),L("چیز","Item"),L("رقم","Amount"),L("طریقہ","Method"),L("کیٹیگری","Category"),L("نوٹ","Note")]]; txns.slice().sort(function(a,b){return a.date<b.date?-1:1;}).forEach(function(x){ rows.push([x.date, kindLabel(x.kind), x.party||"", x.itemName||"", Number(x.amount)||0, methodLabel(x.method||""), catLabel(x.category||""), x.note||""]); }); return rows; }
+
+    /* ---------- Trial Balance ---------- */
+    function trialRows(){
+      var txns = allBookTxns(); var td = document.getElementById("trialDate"); var upto = td && td.value ? td.value : todayStr();
+      txns = txns.filter(function(x){return x.date<=upto;});
+      var t = totals(txns); var rows=[];
+      var sales=0, inc=0, pur=0, exp=0, inst=0;
+      txns.forEach(function(x){ var a=Number(x.amount)||0; if(x.kind==="sale") sales+=a; if(x.kind==="income") inc+=a; if(x.kind==="purchase") pur+=a; if(x.kind==="expense") exp+=a; if(x.kind==="installment") inst+=a; });
+      function add(name, debit, credit){ if(debit||credit) rows.push({name:name, debit:debit||0, credit:credit||0}); }
+      add(L("کیش اور بینک بیلنس","Cash & Bank Balance"), t.balance>=0?t.balance:0, t.balance<0?Math.abs(t.balance):0);
+      add(L("وصول کرنا ہے (حساب وصولی)","Accounts Receivable"), t.recv>0?t.recv:0, t.recv<0?Math.abs(t.recv):0);
+      add(L("دینا ہے (حساب ادائیگی)","Accounts Payable"), t.pay<0?Math.abs(t.pay):0, t.pay>0?t.pay:0);
+      add(L("فروخت آمدن","Sales Revenue"), 0, sales);
+      add(L("دیگر آمدن","Other Income"), 0, inc);
+      add(L("خریداری","Purchases"), pur, 0);
+      add(L("اخراجات","Expenses"), exp, 0);
+      add(L("جائیداد اقساط ادا شدہ","Property Installments Paid"), inst, 0);
+      partyBalances(txns).forEach(function(p){ /* parties already in recv/pay totals - shown in detail below */ });
+      var dTot = rows.reduce(function(s,r){return s+r.debit;},0); var cTot = rows.reduce(function(s,r){return s+r.credit;},0);
+      var diff = dTot - cTot;
+      if(Math.abs(diff)>0.5){ if(diff>0) rows.push({name:L("سرمایہ / بیلنسنگ رقم","Capital / Balancing Figure"), debit:0, credit:diff}); else rows.push({name:L("سرمایہ / بیلنسنگ رقم","Capital / Balancing Figure"), debit:Math.abs(diff), credit:0}); dTot=rows.reduce(function(s,r){return s+r.debit;},0); cTot=rows.reduce(function(s,r){return s+r.credit;},0); }
+      return {rows:rows, dTot:dTot, cTot:cTot, upto:upto};
+    }
+    function renderTrial(){
+      var box=$("trialBox"); if(!box) return; var tr=trialRows();
+      if(!tr.rows.length){ box.innerHTML='<p class="empty">'+L("ابھی کوئی اندراج نہیں","No entries yet")+'</p>'; return; }
+      box.innerHTML='<p class="kpi-note">'+L("تاریخ تک: ","As of: ")+esc(tr.upto)+'</p><div class="table-wrap"><table><thead><tr><th>'+L("کھاتہ","Account")+'</th><th>'+L("ڈیبٹ","Debit")+'</th><th>'+L("کریڈٹ","Credit")+'</th></tr></thead><tbody>'+
+        tr.rows.map(function(r){return '<tr><td>'+esc(r.name)+'</td><td class="num">'+(r.debit?fmt(r.debit):"—")+'</td><td class="num">'+(r.credit?fmt(r.credit):"—")+'</td></tr>';}).join("")+
+        '<tr style="font-weight:800;background:var(--surface2)"><td>'+L("کل","Total")+'</td><td class="num">'+fmt(tr.dTot)+'</td><td class="num">'+fmt(tr.cTot)+'</td></tr></tbody></table></div>'+
+        (Math.abs(tr.dTot-tr.cTot)<1?'<p><span class="chip good">'+L("ٹرائل بیلنس متوازن ہے","Trial balance is balanced")+'</span></p>':'<p><span class="chip bad">'+L("فرق موجود ہے","Difference exists")+'</span></p>');
+    }
+    /* ---------- Bank Book ---------- */
+    function bankTxnsFiltered(){
+      var mf = $("bankMethodFilter") ? $("bankMethodFilter").value : ""; var bm = $("bankMonth") ? $("bankMonth").value : "";
+      return allBookTxns().filter(function(x){ var m=x.method||""; var isBank = (m==="بینک"||m==="JazzCash"||m==="Easypaisa"||m==="Raast"); if(!isBank) return false; if(mf && m!==mf) return false; if(bm && monthOf(x.date)!==bm) return false; return true; }).sort(function(a,b){return a.date<b.date?-1:1;});
+    }
+    function renderBank(){
+      var list = bankTxnsFiltered(); var dep=0, wd=0, run=0;
+      list.forEach(function(x){ if(IN_KINDS[x.kind]) dep+=Number(x.amount)||0; if(OUT_KINDS[x.kind]) wd+=Number(x.amount)||0; });
+      var closing = dep-wd;
+      $("bankStats").innerHTML='<div class="clay c-mint"><div class="lbl">'+L("کل جمع (بینک)","Total Deposits (Bank)")+'</div><div class="val num">'+fmt(dep)+'</div></div><div class="clay c-rose"><div class="lbl">'+L("کل نکلوائی","Total Withdrawals")+'</div><div class="val num">'+fmt(wd)+'</div></div><div class="clay c-sky"><div class="lbl">'+L("بینک بیلنس","Bank Balance")+'</div><div class="val num">'+fmt(closing)+'</div></div>';
+      run=0;
+      $("bankBox").innerHTML = list.length ? '<table><thead><tr><th>'+L("تاریخ","Date")+'</th><th>'+L("تفصیل","Description")+'</th><th>'+L("طریقہ","Method")+'</th><th>'+L("جمع","Deposit")+'</th><th>'+L("نکلوائی","Withdrawal")+'</th><th>'+L("بیلنس","Balance")+'</th></tr></thead><tbody>'+
+        list.map(function(x){ var a=Number(x.amount)||0; var isIn=!!IN_KINDS[x.kind]; run+= isIn?a:-a; return '<tr><td>'+esc(x.date)+'</td><td>'+esc(kindLabel(x.kind))+(x.party?' · '+esc(x.party):'')+(x.note?' · '+esc(x.note):'')+'</td><td>'+esc(methodLabel(x.method||""))+'</td><td class="num amt-in">'+(isIn?fmt(a):"—")+'</td><td class="num amt-out">'+(!isIn?fmt(a):"—")+'</td><td class="num">'+fmt(run)+'</td></tr>'; }).join("")+'</tbody></table>'
+        : '<p class="empty">'+L("بینک کا کوئی اندراج نہیں۔ ادائیگی کا طریقہ بینک، JazzCash، Easypaisa یا Raast رکھ کر اندراج لکھیں تو یہاں آئے گا۔","No bank entries yet. Record an entry with method Bank, JazzCash, Easypaisa or Raast.")+'</p>';
+    }
+    /* ---------- Budget ---------- */
+    function renderBudget(){
+      var bm = $("budMonth") && $("budMonth").value ? $("budMonth").value : curMonth();
+      var budgets = bookBudgets().filter(function(b){return b.month===bm;});
+      var txns = allBookTxns().filter(function(x){return monthOf(x.date)===bm;});
+      if(!budgets.length){ $("budgetBox").innerHTML='<p class="empty">'+L("اس مہینے کا کوئی بجٹ نہیں لگا۔ بجٹ لگائیں بٹن سے کیٹیگری وار بجٹ لگائیں۔","No budget set for this month. Use Set Budget to add category budgets.")+'</p>'; return; }
+      $("budgetBox").innerHTML='<div class="table-wrap"><table><thead><tr><th>'+L("کیٹیگری","Category")+'</th><th>'+L("بجٹ","Budget")+'</th><th>'+L("اصل خرچ","Actual")+'</th><th>'+L("باقی","Remaining")+'</th><th>'+L("استعمال","Used")+'</th><th></th></tr></thead><tbody>'+
+        budgets.map(function(b){ var act=txns.filter(function(x){return x.kind==="expense" && (x.category||"دیگر")===b.category;}).reduce(function(s,x){return s+(Number(x.amount)||0);},0); var rem=Number(b.amount)-act; var pct=b.amount?Math.round(act/b.amount*100):0; return '<tr><td><b>'+esc(catLabel(b.category))+'</b><div class="prog'+(pct>100?" over":"")+'" style="margin-top:.3rem"><i style="width:'+Math.min(100,pct)+'%"></i></div></td><td class="num">'+fmt(b.amount)+'</td><td class="num">'+fmt(act)+'</td><td class="num">'+fmt(rem)+'</td><td>'+(pct>100?'<span class="chip bad">'+pct+'% · '+L("بجٹ سے زیادہ","Over budget")+'</span>':'<span class="chip '+(pct>=80?"warn":"good")+'">'+pct+'%</span>')+'</td><td><button class="btn ghost small" data-del-budget="'+b.id+'">'+L("حذف","Delete")+'</button></td></tr>'; }).join("")+'</tbody></table></div>';
+    }
+    /* ---------- Quotations ---------- */
+    function quoteTotal(q){ return (q.lines||[]).reduce(function(s,l){return s+(Number(l.qty)||0)*(Number(l.price)||0);},0); }
+    function renderQuotes(){
+      var list = bookQuotes().slice().reverse();
+      $("quoteBox").innerHTML = list.length ? list.map(function(q){ var tot=quoteTotal(q); return '<div class="txn"><div class="t-main"><div class="t-title">'+esc(q.number||"")+' · '+esc(q.customer||"")+'</div><div class="t-meta">'+esc(q.date||"")+(q.validTill?' · '+L("درست تا ","Valid till ")+esc(q.validTill):'')+' · '+(q.lines||[]).length+' '+L("آئٹم","items")+'</div></div><div class="num" style="font-size:1.05rem">'+fmt(tot)+'</div><span class="row"><button class="btn small" data-view-quote="'+q.id+'">'+L("دیکھیں","View")+'</button><button class="btn ghost small" data-del-quote="'+q.id+'">'+L("حذف","Delete")+'</button></span></div>'; }).join("")
+        : '<p class="empty">'+L("ابھی کوئی کوٹیشن نہیں۔ نئی کوٹیشن بنائیں۔","No quotations yet. Create a new quotation.")+'</p>';
+    }
+    function openQuoteView(id){ var q=bookQuotes().find(function(x){return x.id===id;}); if(!q) return; var tot=quoteTotal(q);
+      var lines=(q.lines||[]).map(function(l,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(l.name)+'</td><td class="num">'+esc(l.qty)+'</td><td class="num">'+fmt(l.price)+'</td><td class="num">'+fmt((Number(l.qty)||0)*(Number(l.price)||0))+'</td></tr>';}).join("");
+      var waText=encodeURIComponent(L("کوٹیشن ","Quotation ")+q.number+" · "+q.customer+" · "+L("کل ","Total ")+fmt(tot));
+      openSheet(L("کوٹیشن","Quotation")+" "+q.number, '<div style="border:1px solid var(--line);border-radius:14px;padding:1rem"><div class="row between"><b>'+esc((curBook()||{}).name||"")+'</b><span>'+esc(q.date)+'</span></div><p>'+L("گاہک: ","Customer: ")+'<b>'+esc(q.customer)+'</b>'+(q.phone?' · '+esc(q.phone):'')+'</p><table><thead><tr><th>#</th><th>'+L("تفصیل","Description")+'</th><th>'+L("تعداد","Qty")+'</th><th>'+L("قیمت","Price")+'</th><th>'+L("کل","Total")+'</th></tr></thead><tbody>'+lines+'</tbody></table><div class="row between" style="margin-top:.6rem"><span>'+L("کل رقم","Grand Total")+'</span><b class="num">'+fmt(tot)+'</b></div>'+(q.notes?'<p class="kpi-note">'+esc(q.notes)+'</p>':"")+(q.validTill?'<p class="kpi-note">'+L("یہ کوٹیشن درست ہے تا: ","Valid till: ")+esc(q.validTill)+'</p>':"")+'</div><div class="row" style="margin-top:.7rem"><a class="btn" href="https://wa.me/?text='+waText+'" target="_blank" rel="noopener">WhatsApp</a><button class="btn ghost" id="qPrint">'+L("پرنٹ / PDF محفوظ کریں","Print / Save PDF")+'</button></div>');
+      var pb=$("qPrint"); if(pb) pb.addEventListener("click", function(){ toast(L("پرنٹ کے لیے براؤزر مینیو استعمال کریں (Ctrl+P)","Use browser menu to print (Ctrl+P)")); });
+    }
+    /* ---------- Recycle Bin ---------- */
+    function trashLabel(tr){ return tr.label||tr.type; }
+    function renderTrash(){
+      purgeTrash();
+      var list=(DB.trash||[]).slice().reverse(); var today=todayStr();
+      $("trashBox").innerHTML = list.length ? list.map(function(tr){ var left=14-daysBetween(tr.deletedAt,today); return '<div class="txn"><div class="t-main"><div class="t-title">'+esc(trashLabel(tr))+'</div><div class="t-meta">'+esc(tr.type)+' · '+L("حذف شدہ: ","Deleted: ")+esc(tr.deletedAt)+' · <span class="chip '+(left<=3?"bad":"warn")+'">'+left+' '+L("دن باقی","days left")+'</span></div></div><span class="row"><button class="btn small" data-restore-trash="'+tr.id+'">'+L("واپس لائیں","Restore")+'</button><button class="btn ghost small" data-purge-trash="'+tr.id+'">'+L("ہمیشہ حذف","Delete forever")+'</button></span></div>'; }).join("")
+        : '<p class="empty">'+L("ری سائیکل بن خالی ہے۔","Recycle bin is empty.")+'</p>';
+    }
+    function moveToTrash(type, obj, label){ if(!DB.trash) DB.trash=[]; DB.trash.push({id:uid(), type:type, label:label||type, data:obj, deletedAt:todayStr(), bookId:obj.bookId|| (curBook()?curBook().id:null)}); }
+    function restoreTrash(id){ var tr=(DB.trash||[]).find(function(x){return x.id===id;}); if(!tr) return; var d=tr.data; var map={txn:"txns",item:"items",plot:"plots",goal:"goals",todo:"todos",budget:"budgets",quotation:"quotations",book:"books",member:"members"}; var coll=map[tr.type]; if(coll && d){ DB[coll].push(d); } DB.trash=DB.trash.filter(function(x){return x.id!==id;}); save(); renderAll(); toast(L("واپس آ گیا","Restored")); }
+
+    /* ---------- Language / i18n ---------- */
+    var I18N = {
+      brandsub:{ur:"مکمل اکاؤنٹنٹ کا متبادل · ذاتی، کاروبار، جائیداد", en:"Full accountant alternative · Personal, Business, Property"},
+      bankbookTitle:{ur:"بینک بک", en:"Bank Book"}, bankbookNote:{ur:"بینک بک میں صرف بینک، JazzCash، Easypaisa اور Raast کے اندراج آتے ہیں۔ نقد اندراج یہاں نہیں آتا۔ چلتا ہوا بیلنس ہر لائن کے ساتھ دکھایا گیا ہے۔", en:"Bank Book shows only Bank, JazzCash, Easypaisa and Raast entries. Cash entries are excluded. Running balance is shown on every line."},
+      budgetTitle:{ur:"ماہانہ بجٹ بمقابلہ اصل خرچ", en:"Monthly Budget vs Actual"}, budgetNote:{ur:"ہر کیٹیگری کے لیے مہینے کا بجٹ لگائیں، اصل خرچ خود آپ کے اندراج سے آئے گا اور باقی رقم اور فیصد خود نکلے گا۔", en:"Set a monthly budget per category. Actual spending comes from your entries; remaining and percentage are calculated automatically."},
+      quoteTitle:{ur:"کوٹیشن", en:"Quotations"}, quoteNote:{ur:"گاہک کے لیے قیمت کی کوٹیشن بنائیں، پرنٹ یا واٹس ایپ پر بھیجیں۔ کوٹیشن فروخت نہیں ہے، اسٹاک اس سے نہیں بدلتا۔", en:"Create price quotations for customers and share on WhatsApp or print. A quotation is not a sale and does not change stock."},
+      trashTitle:{ur:"ری سائیکل بن", en:"Recycle Bin"}, trashNote:{ur:"حذف شدہ اندراج یہاں 14 دن تک رہتا ہے۔ 14 دن کے اندر واپس لایا جا سکتا ہے، اس کے بعد خود ختم ہو جائے گا۔", en:"Deleted entries stay here for 14 days. Restore within 14 days; after that they are removed automatically."},
+      trialTitle:{ur:"ٹرائل بیلنس رپورٹ", en:"Trial Balance Report"}, trialNote:{ur:"تمام کھاتوں کے ڈیبٹ اور کریڈٹ کا خلاصہ۔ کیش بیلنس کو بیلنسنگ رقم کے طور پر شامل کیا گیا ہے تاکہ دونوں طرف برابر ہوں۔", en:"Summary of debits and credits for all accounts. Cash / capital is included as the balancing figure so both sides match."},
+      featTitle:{ur:"تمام فیچرز — ڈیجی کھاتہ جیسی ایپس سے موازنہ", en:"All Features — DigiKhata-style Checklist"}, exportTitle:{ur:"ایکسپورٹ: Excel اور CSV", en:"Export: Excel & CSV"}, exportNote:{ur:"تمام لین دین، اسٹاک اور کھاتہ خلاصہ Excel (.xls، Excel میں کھلتا ہے) اور CSV دونوں میں اتاریں۔", en:"Download all transactions, stock and party summary in Excel (.xls, opens in Excel) and CSV."},
+      widgetLabel:{ur:"کھاتہ خلاصہ", en:"Khata Summary"}, wRecvL:{ur:"وصول کرنا ہے:", en:"To receive:"}, wPayL:{ur:"دینا ہے:", en:"To pay:"}, wProfitL:{ur:"اس ماہ منافع:", en:"This month profit:"},
+      bookLabel:{ur:"کھاتہ (بک)", en:"Book"}, switchUser:{ur:"صارف بدلیں", en:"Switch User"},
+      khataNote:{ur:"سبز کا مطلب ہے: اس فریق سے آپ کو رقم ملنی ہے۔ سرخ کا مطلب ہے: آپ نے اسے دینی ہے۔ کسی فریق پر ٹیپ کریں تو اس کا پورا لیجر کھل جائے گا۔ وکیل موڈ میں یہی کھاتہ کلائنٹ لیجر بن جاتا ہے، رقم صرف ریکارڈ کے طور پر رہتی ہے۔", en:"Green means this party owes you money. Red means you owe them. Tap a party to open its full ledger. In lawyer mode this same khata becomes a client ledger — amounts stay as records only."},
+      advisorNote:{ur:"یہ مشیر آپ کے اپنے لکھے ہوئے کھاتے کا تجزیہ کر کے مشورہ دیتا ہے۔ حساب ہمیشہ کوڈ سے ہوتا ہے، مشیر صرف وضاحت دیتا ہے۔ کوئی ڈیٹا اس آلے سے باہر نہیں جاتا۔", en:"This advisor analyses the khata you have written yourself and gives advice. All math is always done by code; the advisor only explains. No data leaves this device."},
+      goalsNote:{ur:"بچوں کی بچت کے لیے ہدف بناتے وقت بچے کا نام لکھیں اور \"بچوں کی بچت\" منتخب کریں، پروگریس بار خود آگے بڑھے گا۔", en:"For kids' savings, write the child's name when creating the goal and select \"Kids Savings\" — the progress bar advances automatically."},
+      csvNote:{ur:"CSV فائل میں یہ کالم ہوں: تاریخ، تفصیل، رقم۔ منفی رقم خرچ بنے گی، مثبت رقم جمع۔ فائل منتخب کریں، درآمد آپ کے اسی کھاتے میں ہوگی۔", en:"The CSV file should have these columns: Date, Description, Amount. A negative amount becomes an expense, a positive one a deposit. Pick the file — the import goes into your current book."},
+      rolesNote:{ur:"مالک سب کچھ دیکھتا اور بدلتا ہے۔ ملازم صرف اپنے لکھے ہوئے اندراج دیکھتا ہے، اور ہر اندراج پر لکھنے والے کا نام خود لگ جاتا ہے۔ ملازم کے لیے PIN لازمی ہے۔", en:"The owner sees and changes everything. Staff see only the entries they wrote themselves, and every entry is automatically stamped with its writer's name. A PIN is required for staff."},
+      backupNote:{ur:"اس نسخے میں ہر صارف کا ڈیٹا اس کے اپنے براؤزر میں محفوظ رہتا ہے۔ براؤزر کا ڈیٹا صاف ہو جائے تو کھاتہ بھی جائے گا، اس لیے بیک اپ فائل اتار کر رکھیں اور دوسرے آلے پر وہی فائل درآمد کر لیں۔", en:"In this version, each user's data stays in their own browser. If the browser data is cleared, the khata goes with it — so download a backup file and import the same file on another device."},
+      newBookNameL:{ur:"نئے کھاتے کا نام", en:"New book name"}, typeL:{ur:"قسم", en:"Type"},
+      optPersonal:{ur:"ذاتی", en:"Personal"}, optBusiness:{ur:"کاروباری", en:"Business"}, optProperty:{ur:"جائیداد", en:"Property"}, optFamily:{ur:"خاندانی", en:"Family"}, optWelfare:{ur:"فلاحی", en:"Welfare"}, optLawyer:{ur:"وکیل (کلائنٹ لیجر)", en:"Lawyer (Client Ledger)"},
+      nameL:{ur:"نام", en:"Name"}, roleL:{ur:"کردار", en:"Role"}, pinL:{ur:"PIN (ملازم کے لیے لازمی)", en:"PIN (required for staff)"},
+      optOwner:{ur:"مالک", en:"Owner"}, optStaff:{ur:"ملازم", en:"Staff"},
+      optAllMethods:{ur:"تمام بینک طریقے", en:"All bank methods"}, optBank:{ur:"بینک", en:"Bank"},
+      phBookName:{ur:"مثلاً: میری دکان", en:"e.g. My Shop"}, phName:{ur:"نام لکھیں", en:"Enter name"}, phPin:{ur:"4 ہندسے", en:"4 digits"},
+      todoPh:{ur:"کام لکھیں، مثلاً: احمد سے وصولی کرنی ہے", en:"Write a task, e.g. collect payment from Ahmed"}
+    };
+    var STATIC_EN = [
+      ["خرچ کی تقسیم","Expense Breakdown"],["چھ ماہ: آمدن اور خرچ","Last 6 Months: Income & Expense"],["کیش فلو (چھ ماہ کا مجموعی بیلنس)","Cash Flow (6-month cumulative)"],["مشیر کی رائے","Advisor Insights"],["تازہ لین دین","Recent Transactions"],
+      ["کھاتہ: فریق وار حساب","Khata: Party-wise Accounts"],["نیا ادھار لکھیں","New Credit Entry"],["اسٹاک","Stock"],["نئی چیز شامل کریں","Add Item"],["فروخت لکھیں","Record Sale"],["خریداری لکھیں","Record Purchase"],["انوائس","Invoices"],
+      ["جائیداد اور اقساط","Property & Installments"],["نیا پلاٹ شامل کریں","Add Plot"],["AI مشیر","AI Advisor"],["واٹ اِف کیلکولیٹر","What-If Calculator"],["الارم اور یاددہانی","Alarms & Reminders"],
+      ["ٹو ڈو اور یاددہانی","To-Do & Reminders"],["شامل کریں","Add"],["بچت کے ہدف","Savings Goals"],["نیا ہدف بنائیں","New Goal"],["ماہانہ رپورٹ","Monthly Report"],["رپورٹ بنائیں","Generate Report"],["بینک اسٹیٹمنٹ درآمد (CSV)","Import Bank Statement (CSV)"],["نمونہ شکل دیکھیں","See Sample Format"],
+      ["کھاتے (بکس)","Books"],["افراد اور کردار","People & Roles"],["بیک اپ","Backup"],["بیک اپ ڈاؤن لوڈ کریں","Download Backup"],["بیک اپ درآمد کریں","Import Backup"],["خطرے کا حصہ","Danger Zone"],["تمام ڈیٹا ختم کریں","Delete All Data"],["کھاتہ بنائیں","Create Book"],["فرد شامل کریں","Add Person"],["صارف بدلیں","Switch User"],["کھاتہ (بک)","Book"],["بند کریں","Close"],["لیجر","Ledger"],
+      ["بنائیں","Create"],["دیکھیں","View"],["اندراج","Entry"],["نئی کوٹیشن بنائیں","Create New Quotation"],["بجٹ لگائیں","Set Budget"],["بن خالی کریں","Empty Bin"],["لین دین Excel","Transactions Excel"],["لین دین CSV","Transactions CSV"],["اسٹاک Excel","Stock Excel"],["اسٹاک CSV","Stock CSV"],["کھاتہ خلاصہ Excel","Khata Summary Excel"],["CSV ایکسپورٹ","CSV Export"],["Excel ایکسپورٹ","Excel Export"],["ماہانہ خرچ میں کمی:","Monthly expense cut:"],["اضافی ماہانہ آمدن:","Extra monthly income:"]
+    ];
+    function applyLanguage(){
+      var lang = DB.lang||"ur"; var isEn = lang==="en";
+      document.documentElement.lang = isEn?"en":"ur"; document.documentElement.dir = isEn?"ltr":"rtl";
+      document.title = isEn?"AI Khata Dashboard":"AI کھاتہ ڈیش بورڈ";
+      var bn=document.querySelector(".brandname"); if(bn) bn.textContent = isEn?"AI Khata Dashboard":"AI کھاتہ ڈیش بورڈ";
+      document.querySelectorAll("[data-i18n]").forEach(function(el){ var k=el.getAttribute("data-i18n"); if(I18N[k]) el.textContent = I18N[k][lang]; });
+      document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ var k=el.getAttribute("data-i18n-ph"); if(I18N[k]) el.setAttribute("placeholder", I18N[k][lang]); });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ var k=el.getAttribute("data-i18n-aria"); if(I18N[k]) el.setAttribute("aria-label", I18N[k][lang]); });
+      var nv=document.getElementById("mainNav"); if(nv) nv.setAttribute("aria-label", isEn?"Menu":"مینیو");
+      // static headings translation via walker for known phrases (both directions)
+      {
+        var walker=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        var nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function(n){ var txt=n.nodeValue.trim(); if(!txt) return; for(var i=0;i<STATIC_EN.length;i++){ var from=isEn?STATIC_EN[i][0]:STATIC_EN[i][1]; var to=isEn?STATIC_EN[i][1]:STATIC_EN[i][0]; if(txt===from){ n.nodeValue=n.nodeValue.replace(from, to); break; } } });
+      }
+      document.querySelectorAll("#langToggle button, #langToggleM button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-lang")===lang); });
+    }
+
     function renderWidget(){
       var t = totals(allBookTxns());
+      var wt=document.querySelector(".widget .w-title"); if(wt) wt.textContent = L("AI کھاتہ · کل بیلنس","AI Khata · Total Balance");
       $("wBalance").textContent = fmt(t.balance); $("wRecv").textContent = fmt(t.recv); $("wPay").textContent = fmt(t.pay); $("wProfit").textContent = fmt(t.monthProfit);
     }
     function renderAll(){
@@ -780,9 +1029,14 @@
       if(curView==="decide") renderDecide();
       if(curView==="todo") renderTodos();
       if(curView==="goals") renderGoals();
-      if(curView==="report") renderReport();
+      if(curView==="report"){ renderReport(); renderTrial(); }
+      if(curView==="bankbook") renderBank();
+      if(curView==="budget") renderBudget();
+      if(curView==="quotations") renderQuotes();
+      if(curView==="trash") renderTrash();
       if(curView==="settings") renderSettings();
       renderWidget();
+      applyLanguage();
     }
     function switchView(v){ curView = v; renderAll(); window.scrollTo({top:0}); }
 
@@ -790,10 +1044,10 @@
     function openSheet(title, html){ $("sheetTitle").textContent = title; $("sheetBody").innerHTML = html; $("overlay").classList.add("open"); }
     function closeSheet(){ $("overlay").classList.remove("open"); }
     function field(label, inner, full){ return '<div class="'+(full?"full":"")+'"><label>'+label+'</label>'+inner+'</div>'; }
-    function dateField(){ return field("تاریخ", '<input type="date" id="fDate" value="'+todayStr()+'" />'); }
-    function methodField(){ return field("ادائیگی کا طریقہ", '<select id="fMethod">'+METHODS.map(function(m){return '<option>'+m+'</option>';}).join("")+'</select>'); }
-    function noteField(){ return field("نوٹ (اختیاری)", '<input type="text" id="fNote" placeholder="کوئی تفصیل" />', true); }
-    function receiptField(){ return field("رسید کی تصویر (اختیاری)", '<input type="file" id="fReceipt" accept="image/*" />', true); }
+    function dateField(){ return field(L("تاریخ","Date"), '<input type="date" id="fDate" value="'+todayStr()+'" />'); }
+    function methodField(){ return field(L("ادائیگی کا طریقہ","Payment Method"), '<select id="fMethod">'+METHODS.map(function(m){return '<option value="'+m+'">'+methodLabel(m)+'</option>';}).join("")+'</select>'); }
+    function noteField(){ return field(L("نوٹ (اختیاری)","Note (optional)"), '<input type="text" id="fNote" placeholder="'+L("کوئی تفصیل","Any detail")+'" />', true); }
+    function receiptField(){ return field(L("رسید کی تصویر (اختیاری)","Receipt Photo (optional)"), '<input type="file" id="fReceipt" accept="image/*" />', true); }
     function readReceipt(cb){
       var f = $("fReceipt"); if(!f || !f.files || !f.files[0]){ cb(null); return; }
       var img = new Image(); var url = URL.createObjectURL(f.files[0]);
@@ -804,64 +1058,64 @@
       img.src = url;
     }
     function pushTxn(x){
-      var b = curBook(); if(!b){ toast("پہلے کھاتہ بنائیں"); switchView("settings"); return; }
+      var b = curBook(); if(!b){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
       var m = curMember();
-      x.id = uid(); x.bookId = b.id; x.author = m ? m.name : "مالک";
-      DB.txns.push(x); save(); closeSheet(); renderAll(); toast("اندراج محفوظ ہو گیا");
+      x.id = uid(); x.bookId = b.id; x.author = m ? m.name : L("مالک","Owner");
+      DB.txns.push(x); save(); closeSheet(); renderAll(); toast(L("اندراج محفوظ ہو گیا","Entry saved"));
     }
     function baseFromForm(){ return { date: $("fDate").value || todayStr(), method: $("fMethod") ? $("fMethod").value : "نقد", note: $("fNote") ? $("fNote").value.trim() : "" }; }
 
     function openQuick(kind){
-      if(!curBook()){ toast("پہلے ترتیبات میں اپنا کھاتہ بنائیں"); switchView("settings"); return; }
+      if(!curBook()){ toast(L("پہلے ترتیبات میں اپنا کھاتہ بنائیں","Create your book in Settings first")); switchView("settings"); return; }
       if(kind==="income" || kind==="expense"){
         var isIn = kind==="income";
-        openSheet(isIn ? "جمع لکھیں" : "خرچ لکھیں",
+        openSheet(isIn ? L("جمع لکھیں","Record Deposit") : L("خرچ لکھیں","Record Expense"),
           '<div class="fgrid">' +
-          field("رقم (روپے)", '<input type="number" id="fAmt" min="0" step="any" placeholder="0" />') +
-          (isIn ? field("ذریعہ", '<input type="text" id="fParty" placeholder="کہاں سے آئی" />') : field("کیٹیگری", '<select id="fCat">'+CATS.map(function(c){return '<option>'+c+'</option>';}).join("")+'</select>')) +
+          field(L("رقم (روپے)","Amount (Rs)"), '<input type="number" id="fAmt" min="0" step="any" placeholder="0" />') +
+          (isIn ? field(L("ذریعہ","Source"), '<input type="text" id="fParty" placeholder="'+L("کہاں سے آئی","Where from")+'" />') : field(L("کیٹیگری","Category"), '<select id="fCat">'+CATS.map(function(c){return '<option value="'+c+'">'+catLabel(c)+'</option>';}).join("")+'</select>')) +
           dateField() + methodField() + noteField() + receiptField() + '</div>' +
-          '<button class="btn" id="fSave" style="margin-top:.8rem;width:100%">محفوظ کریں</button>');
+          '<button class="btn" id="fSave" style="margin-top:.8rem;width:100%">'+L("محفوظ کریں","Save")+'</button>');
         $("fSave").addEventListener("click", function(){
-          var amt = Number($("fAmt").value); if(!(amt>0)){ toast("درست رقم لکھیں"); return; }
+          var amt = Number($("fAmt").value); if(!(amt>0)){ toast(L("درست رقم لکھیں","Enter a valid amount")); return; }
           readReceipt(function(rc){ var x = baseFromForm(); x.kind = kind; x.amount = amt; x.receipt = rc;
             if(isIn) x.party = $("fParty").value.trim(); else x.category = $("fCat").value; pushTxn(x); });
         });
       }
       if(kind==="udhaar"){
-        openSheet("ادھار لکھیں",
-          '<div class="seg" id="fDirSeg" style="margin-bottom:.7rem"><button data-dir="udhaar_out" class="on">ادھار دیا</button><button data-dir="udhaar_in">وصولی</button><button data-dir="loan_in">ادھار لیا</button><button data-dir="loan_out">واپسی</button></div>' +
+        openSheet(L("ادھار لکھیں","Record Credit"),
+          '<div class="seg" id="fDirSeg" style="margin-bottom:.7rem"><button data-dir="udhaar_out" class="on">'+L("ادھار دیا","Credit Given")+'</button><button data-dir="udhaar_in">'+L("وصولی","Received")+'</button><button data-dir="loan_in">'+L("ادھار لیا","Credit Taken")+'</button><button data-dir="loan_out">'+L("واپسی","Repaid")+'</button></div>' +
           '<div class="fgrid">' +
-          field("فریق کا نام", '<input type="text" id="fParty" placeholder="مثلاً: احمد" />') +
-          field("رقم (روپے)", '<input type="number" id="fAmt" min="0" step="any" placeholder="0" />') +
+          field(L("فریق کا نام","Party Name"), '<input type="text" id="fParty" placeholder="'+L("مثلاً: احمد","e.g. Ahmed")+'" />') +
+          field(L("رقم (روپے)","Amount (Rs)"), '<input type="number" id="fAmt" min="0" step="any" placeholder="0" />') +
           dateField() + methodField() + noteField() + receiptField() + '</div>' +
-          '<button class="btn" id="fSave" style="margin-top:.8rem;width:100%">محفوظ کریں</button>');
+          '<button class="btn" id="fSave" style="margin-top:.8rem;width:100%">'+L("محفوظ کریں","Save")+'</button>');
         var dir = "udhaar_out";
         $("fDirSeg").addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; dir = b.getAttribute("data-dir");
           $("fDirSeg").querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x===b); }); });
         $("fSave").addEventListener("click", function(){
           var amt = Number($("fAmt").value); var party = $("fParty").value.trim();
-          if(!party){ toast("فریق کا نام لکھیں"); return; } if(!(amt>0)){ toast("درست رقم لکھیں"); return; }
+          if(!party){ toast(L("فریق کا نام لکھیں","Enter the party name")); return; } if(!(amt>0)){ toast(L("درست رقم لکھیں","Enter a valid amount")); return; }
           readReceipt(function(rc){ var x = baseFromForm(); x.kind = dir; x.amount = amt; x.party = party; x.receipt = rc; pushTxn(x); });
         });
       }
       if(kind==="sale" || kind==="purchase"){
         var items = bookItems(); var isSale = kind==="sale";
-        if(!items.length){ toast("پہلے کاروبار میں اسٹاک کی چیز شامل کریں"); switchView("business"); return; }
-        openSheet(isSale ? "فروخت لکھیں" : "خریداری لکھیں",
+        if(!items.length){ toast(L("پہلے کاروبار میں اسٹاک کی چیز شامل کریں","Add a stock item in Business first")); switchView("business"); return; }
+        openSheet(isSale ? L("فروخت لکھیں","Record Sale") : L("خریداری لکھیں","Record Purchase"),
           '<div class="fgrid">' +
-          field("چیز", '<select id="fItem">'+items.map(function(i){return '<option value="'+i.id+'">'+esc(i.name)+" (اسٹاک: "+i.qty+")"+'</option>';}).join("")+'</select>') +
-          field("تعداد", '<input type="number" id="fQty" min="1" step="any" value="1" />') +
-          field(isSale ? "گاہک کا نام (اختیاری)" : "سپلائر (اختیاری)", '<input type="text" id="fParty" placeholder="نام" />') +
+          field(L("چیز","Item"), '<select id="fItem">'+items.map(function(i){return '<option value="'+i.id+'">'+esc(i.name)+L(" (اسٹاک: "," (Stock: ")+i.qty+")"+'</option>';}).join("")+'</select>') +
+          field(L("تعداد","Quantity"), '<input type="number" id="fQty" min="1" step="any" value="1" />') +
+          field(isSale ? L("گاہک کا نام (اختیاری)","Customer Name (optional)") : L("سپلائر (اختیاری)","Supplier (optional)"), '<input type="text" id="fParty" placeholder="'+L("نام","Name")+'" />') +
           dateField() + methodField() + noteField() + receiptField() + '</div>' +
           '<p class="kpi-note" id="fCalc"></p>' +
-          '<button class="btn" id="fSave" style="margin-top:.4rem;width:100%">محفوظ کریں</button>');
+          '<button class="btn" id="fSave" style="margin-top:.4rem;width:100%">'+L("محفوظ کریں","Save")+'</button>');
         function calc(){ var it = items.find(function(i){return i.id===$("fItem").value;}); var q = Number($("fQty").value)||0;
-          if(it) $("fCalc").textContent = isSale ? ("کل فروخت: " + fmt(q*Number(it.sell)) + " · متوقع منافع: " + fmt(q*(Number(it.sell)-Number(it.buy)))) : ("کل خرید: " + fmt(q*Number(it.buy))); }
+          if(it) $("fCalc").textContent = isSale ? (L("کل فروخت: ","Total sale: ") + fmt(q*Number(it.sell)) + L(" · متوقع منافع: "," · Expected profit: ") + fmt(q*(Number(it.sell)-Number(it.buy)))) : (L("کل خرید: ","Total purchase: ") + fmt(q*Number(it.buy))); }
         $("fItem").addEventListener("change", calc); $("fQty").addEventListener("input", calc); calc();
         $("fSave").addEventListener("click", function(){
           var it = items.find(function(i){return i.id===$("fItem").value;}); var q = Number($("fQty").value);
-          if(!it || !(q>0)){ toast("درست تعداد لکھیں"); return; }
-          if(isSale && q > Number(it.qty)){ toast("اسٹاک میں اتنی تعداد نہیں"); return; }
+          if(!it || !(q>0)){ toast(L("درست تعداد لکھیں","Enter a valid quantity")); return; }
+          if(isSale && q > Number(it.qty)){ toast(L("اسٹاک میں اتنی تعداد نہیں","Not enough quantity in stock")); return; }
           readReceipt(function(rc){ var x = baseFromForm(); x.kind = kind; x.itemId = it.id; x.itemName = it.name; x.qty = q; x.party = $("fParty").value.trim(); x.receipt = rc;
             if(isSale){ x.amount = q*Number(it.sell); x.profit = q*(Number(it.sell)-Number(it.buy)); x.invoiceNo = "INV-" + (DB.invoiceSeq++); it.qty = Number(it.qty)-q; }
             else { x.amount = q*Number(it.buy); it.qty = Number(it.qty)+q; }
@@ -870,26 +1124,26 @@
       }
       if(kind==="installment"){
         var plots = bookPlots();
-        if(!plots.length){ toast("پہلے جائیداد میں پلاٹ شامل کریں"); switchView("property"); return; }
+        if(!plots.length){ toast(L("پہلے جائیداد میں پلاٹ شامل کریں","Add a plot in Property first")); switchView("property"); return; }
         openPlotPay(plots[0].id);
       }
     }
     function openPlotPay(plotId){
       var plots = bookPlots(); var p = plots.find(function(x){return x.id===plotId;}); if(!p) return;
-      openSheet("قسط جمع کریں",
+      openSheet(L("قسط جمع کریں","Pay Installment"),
         '<div class="fgrid">' +
-        field("پلاٹ", '<select id="fPlot">'+plots.map(function(x){return '<option value="'+x.id+'"'+(x.id===plotId?" selected":"")+'>'+esc(x.name)+'</option>';}).join("")+'</select>') +
-        field("رقم (روپے)", '<input type="number" id="fAmt" min="0" step="any" value="'+(Number(p.monthly)||"")+'" />') +
+        field(L("پلاٹ","Plot"), '<select id="fPlot">'+plots.map(function(x){return '<option value="'+x.id+'"'+(x.id===plotId?" selected":"")+'>'+esc(x.name)+'</option>';}).join("")+'</select>') +
+        field(L("رقم (روپے)","Amount (Rs)"), '<input type="number" id="fAmt" min="0" step="any" value="'+(Number(p.monthly)||"")+'" />') +
         dateField() + methodField() + noteField() + receiptField() + '</div>' +
-        '<button class="btn" id="fSave" style="margin-top:.8rem;width:100%">محفوظ کریں</button>');
+        '<button class="btn" id="fSave" style="margin-top:.8rem;width:100%">'+L("محفوظ کریں","Save")+'</button>');
       $("fSave").addEventListener("click", function(){
         var pl = bookPlots().find(function(x){return x.id===$("fPlot").value;}); var amt = Number($("fAmt").value);
-        if(!pl || !(amt>0)){ toast("درست رقم لکھیں"); return; }
+        if(!pl || !(amt>0)){ toast(L("درست رقم لکھیں","Enter a valid amount")); return; }
         readReceipt(function(rc){ var x = baseFromForm(); x.kind = "installment"; x.amount = amt; x.plotId = pl.id; x.plotName = pl.name; x.receipt = rc; pushTxn(x); });
       });
     }
     function openSimpleForm(title, fieldsHTML, onSave){
-      openSheet(title, '<div class="fgrid">'+fieldsHTML+'</div><button class="btn" id="fSave" style="margin-top:.8rem;width:100%">محفوظ کریں</button>');
+      openSheet(title, '<div class="fgrid">'+fieldsHTML+'</div><button class="btn" id="fSave" style="margin-top:.8rem;width:100%">'+L("محفوظ کریں","Save")+'</button>');
       $("fSave").addEventListener("click", onSave);
     }
 
@@ -899,24 +1153,29 @@
       var q = e.target.closest("[data-quick]"); if(q){ openQuick(q.getAttribute("data-quick")); return; }
       var pc = e.target.closest("[data-party]"); if(pc && !e.target.closest("a")){ ledgerParty = pc.getAttribute("data-party"); renderKhata(); return; }
       var pp = e.target.closest("[data-plot-pay]"); if(pp){ openPlotPay(pp.getAttribute("data-plot-pay")); return; }
-      var dt = e.target.closest("[data-del-txn]"); if(dt){ var dtId = dt.getAttribute("data-del-txn"); confirmDo("یہ اندراج حذف کر دیں؟", function(){ DB.txns = DB.txns.filter(function(x){return x.id!==dtId;}); save(); renderAll(); }); return; }
-      var di = e.target.closest("[data-del-item]"); if(di){ var diId = di.getAttribute("data-del-item"); confirmDo("یہ چیز اسٹاک سے حذف کر دیں؟", function(){ DB.items = DB.items.filter(function(x){return x.id!==diId;}); save(); renderAll(); }); return; }
-      var dp = e.target.closest("[data-del-plot]"); if(dp){ var dpId = dp.getAttribute("data-del-plot"); confirmDo("یہ پلاٹ حذف کر دیں؟ اس کی اقساط کے اندراج باقی رہیں گے۔", function(){ DB.plots = DB.plots.filter(function(x){return x.id!==dpId;}); save(); renderAll(); }); return; }
-      var dg = e.target.closest("[data-del-goal]"); if(dg){ var dgId = dg.getAttribute("data-del-goal"); confirmDo("یہ ہدف حذف کر دیں؟", function(){ DB.goals = DB.goals.filter(function(x){return x.id!==dgId;}); save(); renderAll(); }); return; }
-      var dtd = e.target.closest("[data-del-todo]"); if(dtd){ DB.todos = DB.todos.filter(function(x){return x.id!==dtd.getAttribute("data-del-todo");}); save(); renderAll(); return; }
-      var dbk = e.target.closest("[data-del-book]"); if(dbk){ var bkId = dbk.getAttribute("data-del-book"); confirmDo("یہ کھاتہ اور اس کا تمام ڈیٹا حذف کر دیں؟ یہ واپس نہیں آئے گا۔", function(){ var id = bkId;
+      var dt = e.target.closest("[data-del-txn]"); if(dt){ var dtId = dt.getAttribute("data-del-txn"); confirmDo(L("یہ اندراج حذف کر دیں؟ یہ ری سائیکل بن میں 14 دن رہے گا۔","Delete this entry? It will stay in Recycle Bin for 14 days."), function(){ var obj=DB.txns.find(function(x){return x.id===dtId;}); if(obj) moveToTrash("txn", obj, kindLabel(obj.kind)+" · "+fmt(obj.amount)); DB.txns = DB.txns.filter(function(x){return x.id!==dtId;}); save(); renderAll(); toast(L("ری سائیکل بن میں چلا گیا","Moved to Recycle Bin")); }); return; }
+      var di = e.target.closest("[data-del-item]"); if(di){ var diId = di.getAttribute("data-del-item"); confirmDo(L("یہ چیز اسٹاک سے حذف کر دیں؟ یہ ری سائیکل بن میں 14 دن رہے گی۔","Delete this stock item? It will stay in Recycle Bin for 14 days."), function(){ var obj=DB.items.find(function(x){return x.id===diId;}); if(obj) moveToTrash("item", obj, obj.name); DB.items = DB.items.filter(function(x){return x.id!==diId;}); save(); renderAll(); }); return; }
+      var dp = e.target.closest("[data-del-plot]"); if(dp){ var dpId = dp.getAttribute("data-del-plot"); confirmDo(L("یہ پلاٹ حذف کر دیں؟ یہ ری سائیکل بن میں 14 دن رہے گا۔","Delete this plot? It will stay in Recycle Bin for 14 days."), function(){ var obj=DB.plots.find(function(x){return x.id===dpId;}); if(obj) moveToTrash("plot", obj, obj.name); DB.plots = DB.plots.filter(function(x){return x.id!==dpId;}); save(); renderAll(); }); return; }
+      var dg = e.target.closest("[data-del-goal]"); if(dg){ var dgId = dg.getAttribute("data-del-goal"); confirmDo(L("یہ ہدف حذف کر دیں؟ یہ ری سائیکل بن میں 14 دن رہے گا۔","Delete this goal? It will stay in Recycle Bin for 14 days."), function(){ var obj=DB.goals.find(function(x){return x.id===dgId;}); if(obj) moveToTrash("goal", obj, obj.name); DB.goals = DB.goals.filter(function(x){return x.id!==dgId;}); save(); renderAll(); }); return; }
+      var dtd = e.target.closest("[data-del-todo]"); if(dtd){ var _tid=dtd.getAttribute("data-del-todo"); var _to=DB.todos.find(function(x){return x.id===_tid;}); if(_to) moveToTrash("todo", _to, _to.text); DB.todos = DB.todos.filter(function(x){return x.id!==_tid;}); save(); renderAll(); return; }
+      var dbk = e.target.closest("[data-del-book]"); if(dbk){ var bkId = dbk.getAttribute("data-del-book"); confirmDo(L("یہ کھاتہ اور اس کا تمام ڈیٹا حذف کر دیں؟ یہ واپس نہیں آئے گا۔","Delete this book and all its data? This cannot be undone."), function(){ var id = bkId;
         DB.books = DB.books.filter(function(x){return x.id!==id;}); DB.txns = DB.txns.filter(function(x){return x.bookId!==id;}); DB.items = DB.items.filter(function(x){return x.bookId!==id;}); DB.plots = DB.plots.filter(function(x){return x.bookId!==id;}); DB.todos = DB.todos.filter(function(x){return x.bookId!==id;}); DB.goals = DB.goals.filter(function(x){return x.bookId!==id;});
         if(DB.session.bookId===id) DB.session.bookId = DB.books.length ? DB.books[0].id : null; save(); renderAll(); }); return; }
-      var dm = e.target.closest("[data-del-member]"); if(dm){ var dmId = dm.getAttribute("data-del-member"); confirmDo("یہ فرد حذف کر دیں؟", function(){ DB.members = DB.members.filter(function(x){return x.id!==dmId;}); if(DB.session.memberId===dmId) DB.session.memberId = null; save(); renderAll(); }); return; }
+      var dm = e.target.closest("[data-del-member]"); if(dm){ var dmId = dm.getAttribute("data-del-member"); confirmDo(L("یہ فرد حذف کر دیں؟","Delete this person?"), function(){ DB.members = DB.members.filter(function(x){return x.id!==dmId;}); if(DB.session.memberId===dmId) DB.session.memberId = null; save(); renderAll(); }); return; }
+      var dbud = e.target.closest("[data-del-budget]"); if(dbud){ var bid=dbud.getAttribute("data-del-budget"); var bo=(DB.budgets||[]).find(function(x){return x.id===bid;}); if(bo) moveToTrash("budget", bo, catLabel(bo.category)+" · "+bo.month); DB.budgets=DB.budgets.filter(function(x){return x.id!==bid;}); save(); renderAll(); return; }
+      var dq = e.target.closest("[data-del-quote]"); if(dq){ var qid=dq.getAttribute("data-del-quote"); var qo=(DB.quotations||[]).find(function(x){return x.id===qid;}); if(qo) moveToTrash("quotation", qo, qo.number+" · "+qo.customer); DB.quotations=DB.quotations.filter(function(x){return x.id!==qid;}); save(); renderAll(); return; }
+      var vq = e.target.closest("[data-view-quote]"); if(vq){ openQuoteView(vq.getAttribute("data-view-quote")); return; }
+      var rt = e.target.closest("[data-restore-trash]"); if(rt){ restoreTrash(rt.getAttribute("data-restore-trash")); return; }
+      var pt = e.target.closest("[data-purge-trash]"); if(pt){ var pid=pt.getAttribute("data-purge-trash"); DB.trash=DB.trash.filter(function(x){return x.id!==pid;}); save(); renderAll(); return; }
       var ga = e.target.closest("[data-goal-add]"); if(ga){ var gid = ga.getAttribute("data-goal-add");
-        openSimpleForm("بچت میں رقم جمع کریں",
-          field("رقم (روپے)", '<input type="number" id="gAmt" min="0" step="any" placeholder="0" />') + field("تاریخ", '<input type="date" id="gDate" value="'+todayStr()+'" />'),
-          function(){ var amt = Number($("gAmt").value); if(!(amt>0)){ toast("درست رقم لکھیں"); return; }
-            var g = DB.goals.find(function(x){return x.id===gid;}); if(g){ g.entries = g.entries||[]; g.entries.push({amount:amt, date:$("gDate").value||todayStr()}); save(); closeSheet(); renderAll(); toast("بچت جمع ہو گئی"); } });
+        openSimpleForm(L("بچت میں رقم جمع کریں","Add to Savings"),
+          field(L("رقم (روپے)","Amount (Rs)"), '<input type="number" id="gAmt" min="0" step="any" placeholder="0" />') + field(L("تاریخ","Date"), '<input type="date" id="gDate" value="'+todayStr()+'" />'),
+          function(){ var amt = Number($("gAmt").value); if(!(amt>0)){ toast(L("درست رقم لکھیں","Enter a valid amount")); return; }
+            var g = DB.goals.find(function(x){return x.id===gid;}); if(g){ g.entries = g.entries||[]; g.entries.push({amount:amt, date:$("gDate").value||todayStr()}); save(); closeSheet(); renderAll(); toast(L("بچت جمع ہو گئی","Saving added")); } });
         return; }
     });
     function confirmDo(msg, cb){
-      openSheet("تصدیق", '<p>'+esc(msg)+'</p><div class="row"><button class="btn danger" id="cfYes">جی ہاں، حذف کریں</button><button class="btn ghost" id="cfNo">نہیں</button></div>');
+      openSheet(L("تصدیق","Confirm"), '<p>'+esc(msg)+'</p><div class="row"><button class="btn danger" id="cfYes">'+L("جی ہاں، حذف کریں","Yes, Delete")+'</button><button class="btn ghost" id="cfNo">'+L("نہیں","No")+'</button></div>');
       $("cfYes").addEventListener("click", function(){ closeSheet(); cb(); });
       $("cfNo").addEventListener("click", closeSheet);
     }
@@ -933,58 +1192,59 @@
     $("ledgerClose").addEventListener("click", function(){ ledgerParty = null; renderKhata(); });
 
     function askUser(){
-      if(!DB.members.length){ toast("پہلے ترتیبات میں فرد شامل کریں"); switchView("settings"); return; }
-      openSheet("صارف منتخب کریں",
-        '<div class="fgrid">' + field("فرد", '<select id="uSel">'+DB.members.map(function(m){return '<option value="'+m.id+'">'+esc(m.name)+" ("+(m.role==="owner"?"مالک":"ملازم")+")"+'</option>';}).join("")+'</select>', true) +
-        field("PIN (اگر لگا ہو)", '<input type="password" id="uPin" inputmode="numeric" placeholder="PIN" />', true) + '</div>' +
-        '<button class="btn" id="uGo" style="margin-top:.8rem;width:100%">داخل ہوں</button>');
+      if(!DB.members.length){ toast(L("پہلے ترتیبات میں فرد شامل کریں","Add a person in Settings first")); switchView("settings"); return; }
+      openSheet(L("صارف منتخب کریں","Select User"),
+        '<div class="fgrid">' + field(L("فرد","Person"), '<select id="uSel">'+DB.members.map(function(m){return '<option value="'+m.id+'">'+esc(m.name)+" ("+roleLabel(m.role)+")"+'</option>';}).join("")+'</select>', true) +
+        field(L("PIN (اگر لگا ہو)","PIN (if set)"), '<input type="password" id="uPin" inputmode="numeric" placeholder="PIN" />', true) + '</div>' +
+        '<button class="btn" id="uGo" style="margin-top:.8rem;width:100%">'+L("داخل ہوں","Enter")+'</button>');
       $("uGo").addEventListener("click", function(){
         var m = DB.members.find(function(x){return x.id===$("uSel").value;}); if(!m) return;
-        if(m.pin && m.pin !== $("uPin").value){ toast("PIN غلط ہے"); return; }
-        DB.session.memberId = m.id; save(); closeSheet(); renderAll(); toast("خوش آمدید، " + m.name);
+        if(m.pin && m.pin !== $("uPin").value){ toast(L("PIN غلط ہے","Wrong PIN")); return; }
+        DB.session.memberId = m.id; save(); closeSheet(); renderAll(); toast(L("خوش آمدید، ","Welcome, ") + m.name);
       });
     }
     $("switchUserBtn").addEventListener("click", askUser);
     $("switchUserBtnM").addEventListener("click", askUser);
 
     $("addItemBtn").addEventListener("click", function(){
-      if(!curBook()){ toast("پہلے کھاتہ بنائیں"); switchView("settings"); return; }
-      openSimpleForm("نئی چیز شامل کریں",
-        field("چیز کا نام", '<input type="text" id="iName" placeholder="مثلاً: چینی 1 کلو" />') +
-        field("ابتدائی تعداد", '<input type="number" id="iQty" min="0" step="any" value="0" />') +
-        field("خرید قیمت (فی عدد)", '<input type="number" id="iBuy" min="0" step="any" placeholder="0" />') +
-        field("فروخت قیمت (فی عدد)", '<input type="number" id="iSell" min="0" step="any" placeholder="0" />'),
-        function(){ var name = $("iName").value.trim(); if(!name){ toast("نام لکھیں"); return; }
-          DB.items.push({id:uid(), bookId:curBook().id, name:name, qty:Number($("iQty").value)||0, buy:Number($("iBuy").value)||0, sell:Number($("iSell").value)||0});
-          save(); closeSheet(); renderAll(); toast("چیز شامل ہو گئی"); });
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      openSimpleForm(L("نئی چیز شامل کریں","Add New Item"),
+        field(L("چیز کا نام","Item Name"), '<input type="text" id="iName" placeholder="'+L("مثلاً: چینی 1 کلو","e.g. Sugar 1 kg")+'" />') +
+        field(L("ابتدائی تعداد","Opening Quantity"), '<input type="number" id="iQty" min="0" step="any" value="0" />') +
+        field(L("خرید قیمت (فی عدد)","Buy Price (per unit)"), '<input type="number" id="iBuy" min="0" step="any" placeholder="0" />') +
+        field(L("فروخت قیمت (فی عدد)","Sell Price (per unit)"), '<input type="number" id="iSell" min="0" step="any" placeholder="0" />') +
+        field(L("میعاد ختم ہونے کی تاریخ (اختیاری)","Expiry Date (optional)"), '<input type="date" id="iExpiry" />'),
+        function(){ var name = $("iName").value.trim(); if(!name){ toast(L("نام لکھیں","Enter a name")); return; }
+          DB.items.push({id:uid(), bookId:curBook().id, name:name, qty:Number($("iQty").value)||0, buy:Number($("iBuy").value)||0, sell:Number($("iSell").value)||0, expiry:($("iExpiry")?$("iExpiry").value:"")||""});
+          save(); closeSheet(); renderAll(); toast(L("چیز شامل ہو گئی","Item added")); });
     });
     $("addPlotBtn").addEventListener("click", function(){
-      if(!curBook()){ toast("پہلے کھاتہ بنائیں"); switchView("settings"); return; }
-      openSimpleForm("نیا پلاٹ شامل کریں",
-        field("پلاٹ کا نام", '<input type="text" id="pName" placeholder="مثلاً: پلاٹ 12، گلبرگ" />') +
-        field("کل قیمت (روپے)", '<input type="number" id="pTotal" min="0" step="any" placeholder="0" />') +
-        field("ماہانہ قسط (روپے)", '<input type="number" id="pMonthly" min="0" step="any" placeholder="0" />') +
-        field("کل اقساط (تعداد)", '<input type="number" id="pMonths" min="1" step="1" placeholder="مثلاً: 36" />') +
-        field("پہلی قسط کی تاریخ", '<input type="date" id="pStart" value="'+todayStr()+'" />'),
-        function(){ var name = $("pName").value.trim(); if(!name){ toast("نام لکھیں"); return; }
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      openSimpleForm(L("نیا پلاٹ شامل کریں","Add New Plot"),
+        field(L("پلاٹ کا نام","Plot Name"), '<input type="text" id="pName" placeholder="'+L("مثلاً: پلاٹ 12، گلبرگ","e.g. Plot 12, Gulberg")+'" />') +
+        field(L("کل قیمت (روپے)","Total Price (Rs)"), '<input type="number" id="pTotal" min="0" step="any" placeholder="0" />') +
+        field(L("ماہانہ قسط (روپے)","Monthly Installment (Rs)"), '<input type="number" id="pMonthly" min="0" step="any" placeholder="0" />') +
+        field(L("کل اقساط (تعداد)","Total Installments (count)"), '<input type="number" id="pMonths" min="1" step="1" placeholder="'+L("مثلاً: 36","e.g. 36")+'" />') +
+        field(L("پہلی قسط کی تاریخ","First Installment Date"), '<input type="date" id="pStart" value="'+todayStr()+'" />'),
+        function(){ var name = $("pName").value.trim(); if(!name){ toast(L("نام لکھیں","Enter a name")); return; }
           DB.plots.push({id:uid(), bookId:curBook().id, name:name, total:Number($("pTotal").value)||0, monthly:Number($("pMonthly").value)||0, months:Number($("pMonths").value)||0, startDate:$("pStart").value||todayStr()});
-          save(); closeSheet(); renderAll(); toast("پلاٹ شامل ہو گیا"); });
+          save(); closeSheet(); renderAll(); toast(L("پلاٹ شامل ہو گیا","Plot added")); });
     });
     $("addGoalBtn").addEventListener("click", function(){
-      if(!curBook()){ toast("پہلے کھاتہ بنائیں"); switchView("settings"); return; }
-      openSimpleForm("نیا بچت ہدف",
-        field("ہدف کا نام", '<input type="text" id="gName" placeholder="مثلاً: عمرہ، یا بچے کا نام" />') +
-        field("ہدف رقم (روپے)", '<input type="number" id="gTarget" min="0" step="any" placeholder="0" />') +
-        field("قسم", '<select id="gKid"><option value="0">عام بچت</option><option value="1">بچوں کی بچت</option></select>'),
-        function(){ var name = $("gName").value.trim(); if(!name){ toast("نام لکھیں"); return; }
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      openSimpleForm(L("نیا بچت ہدف","New Savings Goal"),
+        field(L("ہدف کا نام","Goal Name"), '<input type="text" id="gName" placeholder="'+L("مثلاً: عمرہ، یا بچے کا نام","e.g. Umrah, or a child's name")+'" />') +
+        field(L("ہدف رقم (روپے)","Goal Amount (Rs)"), '<input type="number" id="gTarget" min="0" step="any" placeholder="0" />') +
+        field(L("قسم","Type"), '<select id="gKid"><option value="0">'+L("عام بچت","General Savings")+'</option><option value="1">'+L("بچوں کی بچت","Kids Savings")+'</option></select>'),
+        function(){ var name = $("gName").value.trim(); if(!name){ toast(L("نام لکھیں","Enter a name")); return; }
           DB.goals.push({id:uid(), bookId:curBook().id, name:name, target:Number($("gTarget").value)||0, kid:$("gKid").value==="1", entries:[]});
-          save(); closeSheet(); renderAll(); toast("ہدف بن گیا"); });
+          save(); closeSheet(); renderAll(); toast(L("ہدف بن گیا","Goal created")); });
     });
     $("todoAdd").addEventListener("click", function(){
-      if(!curBook()){ toast("پہلے کھاتہ بنائیں"); switchView("settings"); return; }
-      var txt = $("todoText").value.trim(); if(!txt){ toast("کام لکھیں"); return; }
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      var txt = $("todoText").value.trim(); if(!txt){ toast(L("کام لکھیں","Write a task")); return; }
       DB.todos.push({id:uid(), bookId:curBook().id, text:txt, due:$("todoDate").value||"", done:false});
-      $("todoText").value = ""; save(); renderAll(); toast("کام شامل ہو گیا");
+      $("todoText").value = ""; save(); renderAll(); toast(L("کام شامل ہو گیا","Task added"));
     });
     $("wiCut").addEventListener("input", updateWhatIf);
     $("wiInc").addEventListener("input", updateWhatIf);
@@ -992,26 +1252,72 @@
     $("repMonth").value = curMonth();
 
     $("addBookBtn").addEventListener("click", function(){
-      var name = $("newBookName").value.trim(); if(!name){ toast("کھاتے کا نام لکھیں"); return; }
+      var name = $("newBookName").value.trim(); if(!name){ toast(L("کھاتے کا نام لکھیں","Enter the book name")); return; }
       var b = {id:uid(), name:name, type:$("newBookType").value};
       DB.books.push(b); DB.session.bookId = b.id; $("newBookName").value = "";
-      save(); renderAll(); toast("کھاتہ بن گیا: " + name);
+      save(); renderAll(); toast(L("کھاتہ بن گیا: ","Book created: ") + name);
     });
     $("addMemberBtn").addEventListener("click", function(){
       var name = $("newMemberName").value.trim(); var role = $("newMemberRole").value; var pin = $("newMemberPin").value.trim();
-      if(!name){ toast("نام لکھیں"); return; }
-      if(role==="staff" && !pin){ toast("ملازم کے لیے PIN لازمی ہے"); return; }
+      if(!name){ toast(L("نام لکھیں","Enter a name")); return; }
+      if(role==="staff" && !pin){ toast(L("ملازم کے لیے PIN لازمی ہے","A PIN is required for staff")); return; }
       var m = {id:uid(), name:name, role:role, pin:pin};
       DB.members.push(m); if(!DB.session.memberId) DB.session.memberId = m.id;
       $("newMemberName").value = ""; $("newMemberPin").value = "";
-      save(); renderAll(); toast("فرد شامل ہو گیا: " + name);
+      save(); renderAll(); toast(L("فرد شامل ہو گیا: ","Person added: ") + name);
+    });
+
+
+    /* ---------- Language toggle ---------- */
+    document.querySelectorAll("#langToggle button, #langToggleM button").forEach(function(b){ b.addEventListener("click", function(){ DB.lang=b.getAttribute("data-lang"); save(); renderAll(); toast(DB.lang==="en"?"Language: English":"زبان: اردو"); }); });
+    /* ---------- Bank / Budget / Trial / Export wiring ---------- */
+    if($("bankGo")) $("bankGo").addEventListener("click", renderBank);
+    if($("bankMonth")) $("bankMonth").value = curMonth();
+    if($("budMonth")) $("budMonth").value = curMonth();
+    if($("trialDate")) $("trialDate").value = todayStr();
+    if($("budGo")) $("budGo").addEventListener("click", renderBudget);
+    if($("trialGo")) $("trialGo").addEventListener("click", renderTrial);
+    if($("bankCsv")) $("bankCsv").addEventListener("click", function(){ exportCSV(txnExportRows(bankTxnsFiltered()), "bank-book-"+todayStr()+".csv"); });
+    if($("bankExcel")) $("bankExcel").addEventListener("click", function(){ exportExcel(txnExportRows(bankTxnsFiltered()), "bank-book-"+todayStr()+".xls", L("بینک بک","Bank Book")); });
+    if($("trialCsv")) $("trialCsv").addEventListener("click", function(){ var tr=trialRows(); var rows=[[L("کھاتہ","Account"),L("ڈیبٹ","Debit"),L("کریڈٹ","Credit")]]; tr.rows.forEach(function(r){rows.push([r.name,r.debit,r.credit]);}); rows.push([L("کل","Total"),tr.dTot,tr.cTot]); exportCSV(rows, "trial-balance-"+todayStr()+".csv"); });
+    if($("trialExcel")) $("trialExcel").addEventListener("click", function(){ var tr=trialRows(); var rows=[[L("کھاتہ","Account"),L("ڈیبٹ","Debit"),L("کریڈٹ","Credit")]]; tr.rows.forEach(function(r){rows.push([r.name,r.debit,r.credit]);}); rows.push([L("کل","Total"),tr.dTot,tr.cTot]); exportExcel(rows, "trial-balance-"+todayStr()+".xls", L("ٹرائل بیلنس","Trial Balance")); });
+    if($("expTxnCsv")) $("expTxnCsv").addEventListener("click", function(){ exportCSV(txnExportRows(allBookTxns()), "transactions-"+todayStr()+".csv"); if($("expMsg")) $("expMsg").textContent=L("CSV اتر گیا","CSV downloaded"); });
+    if($("expTxnExcel")) $("expTxnExcel").addEventListener("click", function(){ exportExcel(txnExportRows(allBookTxns()), "transactions-"+todayStr()+".xls", L("لین دین","Transactions")); if($("expMsg")) $("expMsg").textContent=L("Excel فائل اتر گئی","Excel file downloaded"); });
+    if($("expStockCsv")) $("expStockCsv").addEventListener("click", function(){ var rows=[[L("چیز","Item"),L("تعداد","Qty"),L("خرید","Buy"),L("فروخت","Sell"),L("میعاد","Expiry")]]; bookItems().forEach(function(i){rows.push([i.name,i.qty,i.buy,i.sell,i.expiry||""]);}); exportCSV(rows, "stock-"+todayStr()+".csv"); });
+    if($("expStockExcel")) $("expStockExcel").addEventListener("click", function(){ var rows=[[L("چیز","Item"),L("تعداد","Qty"),L("خرید","Buy"),L("فروخت","Sell"),L("میعاد","Expiry")]]; bookItems().forEach(function(i){rows.push([i.name,i.qty,i.buy,i.sell,i.expiry||""]);}); exportExcel(rows, "stock-"+todayStr()+".xls", L("اسٹاک","Stock")); });
+    if($("expPartyExcel")) $("expPartyExcel").addEventListener("click", function(){ var rows=[[L("فریق","Party"),L("ملنا ہے","Receivable"),L("دینا ہے","Payable")]]; partyBalances(allBookTxns()).forEach(function(p){rows.push([p.name,p.recv,p.pay]);}); exportExcel(rows, "khata-summary-"+todayStr()+".xls", L("کھاتہ خلاصہ","Khata Summary")); });
+    if($("emptyTrashBtn")) $("emptyTrashBtn").addEventListener("click", function(){ confirmDo(L("ری سائیکل بن خالی کر دیں؟ یہ واپس نہیں آئے گا۔","Empty recycle bin permanently?"), function(){ DB.trash=[]; save(); renderAll(); }); });
+    if($("addBudgetBtn")) $("addBudgetBtn").addEventListener("click", function(){
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      openSimpleForm(L("ماہانہ بجٹ لگائیں","Set Monthly Budget"),
+        field(L("مہینہ","Month"), '<input type="month" id="bMonth" value="'+curMonth()+'" />') +
+        field(L("کیٹیگری","Category"), '<select id="bCat">'+CATS.map(function(c){return '<option value="'+c+'">'+catLabel(c)+'</option>';}).join("")+'</select>') +
+        field(L("بجٹ رقم (روپے)","Budget Amount"), '<input type="number" id="bAmt" min="0" step="any" placeholder="0" />'),
+        function(){ var amt=Number($("bAmt").value); if(!(amt>0)){ toast(L("درست رقم لکھیں","Enter a valid amount")); return; } var mo=$("bMonth").value||curMonth(); var cat=$("bCat").value; if(!DB.budgets) DB.budgets=[]; var ex=DB.budgets.find(function(x){return x.bookId===curBook().id && x.month===mo && x.category===cat;}); if(ex) ex.amount=amt; else DB.budgets.push({id:uid(), bookId:curBook().id, month:mo, category:cat, amount:amt}); if($("budMonth")) $("budMonth").value=mo; save(); closeSheet(); renderAll(); toast(L("بجٹ لگ گیا","Budget saved")); });
+    });
+    if($("addQuoteBtn")) $("addQuoteBtn").addEventListener("click", function(){
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      openSheet(L("نئی کوٹیشن","New Quotation"),
+        '<div class="fgrid">'+
+        field(L("گاہک کا نام","Customer Name"), '<input type="text" id="qCust" placeholder="'+L("نام","Name")+'" />')+
+        field(L("فون (اختیاری)","Phone (optional)"), '<input type="text" id="qPhone" />')+
+        field(L("تاریخ","Date"), '<input type="date" id="qDate" value="'+todayStr()+'" />')+
+        field(L("درست تا","Valid Till"), '<input type="date" id="qValid" />')+
+        '</div><h3 style="margin:.7rem 0 .3rem">'+L("آئٹم","Items")+'</h3><div id="qLines"></div><button class="btn ghost small" id="qAddLine">'+L("+ لائن شامل کریں","+ Add Line")+'</button>'+
+        '<div class="fgrid" style="margin-top:.6rem">'+field(L("نوٹ (اختیاری)","Notes (optional)"), '<input type="text" id="qNotes" />', true)+'</div>'+
+        '<p class="kpi-note" id="qTotalLine"></p><button class="btn" id="qSave" style="width:100%">'+L("کوٹیشن محفوظ کریں","Save Quotation")+'</button>');
+      function addLine(name,qty,price){ var div=document.createElement("div"); div.className="quote-line"; div.innerHTML='<input type="text" class="ql-name" placeholder="'+L("چیز / خدمت","Item / Service")+'" value="'+esc(name||"")+'" /><input type="number" class="ql-qty" min="0" step="any" placeholder="'+L("تعداد","Qty")+'" value="'+(qty||1)+'" /><input type="number" class="ql-price" min="0" step="any" placeholder="'+L("قیمت","Price")+'" value="'+(price||"")+'" /><button class="btn ghost small ql-del">×</button>'; div.querySelector(".ql-del").addEventListener("click", function(){ div.remove(); calcQ(); }); div.querySelectorAll("input").forEach(function(inp){ inp.addEventListener("input", calcQ); }); $("qLines").appendChild(div); }
+      function calcQ(){ var tot=0; document.querySelectorAll("#qLines .quote-line").forEach(function(l){ tot+=(Number(l.querySelector(".ql-qty").value)||0)*(Number(l.querySelector(".ql-price").value)||0); }); $("qTotalLine").textContent=L("کل: ","Total: ")+fmt(tot); }
+      addLine("",1,""); var stock=bookItems(); stock.slice(0,0).forEach(function(){}); 
+      $("qAddLine").addEventListener("click", function(){ addLine("",1,""); });
+      $("qSave").addEventListener("click", function(){ var cust=$("qCust").value.trim(); if(!cust){ toast(L("گاہک کا نام لکھیں","Enter customer name")); return; } var lines=[]; document.querySelectorAll("#qLines .quote-line").forEach(function(l){ var nm=l.querySelector(".ql-name").value.trim(); var qt=Number(l.querySelector(".ql-qty").value)||0; var pr=Number(l.querySelector(".ql-price").value)||0; if(nm && qt>0) lines.push({name:nm, qty:qt, price:pr}); }); if(!lines.length){ toast(L("کم از کم ایک آئٹم لکھیں","Add at least one item")); return; } if(!DB.quotations) DB.quotations=[]; var num="QT-"+(DB.quoteSeq||1001); DB.quoteSeq=(DB.quoteSeq||1001)+1; DB.quotations.push({id:uid(), bookId:curBook().id, number:num, customer:cust, phone:$("qPhone").value.trim(), date:$("qDate").value||todayStr(), validTill:$("qValid").value||"", notes:$("qNotes").value.trim(), lines:lines}); save(); closeSheet(); renderAll(); toast(L("کوٹیشن بن گئی: ","Quotation created: ")+num); });
     });
 
     /* ---------- CSV import ---------- */
-    $("csvDemo").addEventListener("click", function(){ $("csvMsg").textContent = "نمونہ: 2026-11-01, تنخواہ, 150000 ⏎ اگلی لائن: 2026-11-03, بجلی بل, -8500"; });
+    $("csvDemo").addEventListener("click", function(){ $("csvMsg").textContent = L("نمونہ: 2026-11-01, تنخواہ, 150000 ⏎ اگلی لائن: 2026-11-03, بجلی بل, -8500","Sample: 2026-11-01, Salary, 150000 ⏎ next line: 2026-11-03, Electricity bill, -8500"); });
     $("csvFile").addEventListener("change", function(){
       var f = this.files && this.files[0]; if(!f) return;
-      if(!curBook()){ toast("پہلے کھاتہ بنائیں"); return; }
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); return; }
       var reader = new FileReader();
       reader.onload = function(){
         var lines = String(reader.result||"").split(/\r?\n/); var added = 0;
@@ -1021,11 +1327,11 @@
           var amt = Number(parts[parts.length-1].replace(/[^0-9.\-]/g,""));
           var date = parts[0]; if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) { if(idx===0) return; date = todayStr(); }
           if(!amt || isNaN(amt)) return;
-          var x = {id:uid(), bookId:curBook().id, date:date, method:"بینک", note:parts.slice(1,-1).join(" ")||"بینک درآمد", author:(curMember()||{}).name||"مالک"};
-          if(amt > 0){ x.kind = "income"; x.amount = amt; x.party = "بینک"; } else { x.kind = "expense"; x.amount = Math.abs(amt); x.category = "دیگر"; }
+          var x = {id:uid(), bookId:curBook().id, date:date, method:"بینک", note:parts.slice(1,-1).join(" ")||L("بینک درآمد","Bank import"), author:(curMember()||{}).name||L("مالک","Owner")};
+          if(amt > 0){ x.kind = "income"; x.amount = amt; x.party = L("بینک","Bank"); } else { x.kind = "expense"; x.amount = Math.abs(amt); x.category = "دیگر"; }
           DB.txns.push(x); added++;
         });
-        save(); renderAll(); $("csvMsg").textContent = added ? (added + " اندراج درآمد ہو گئے") : "کوئی درست لائن نہیں ملی۔ شکل یہ ہو: تاریخ، تفصیل، رقم";
+        save(); renderAll(); $("csvMsg").textContent = added ? (L("", "") + added + L(" اندراج درآمد ہو گئے"," entries imported")) : L("کوئی درست لائن نہیں ملی۔ شکل یہ ہو: تاریخ، تفصیل، رقم","No valid lines found. Format: Date, Description, Amount");
       };
       reader.readAsText(f); this.value = "";
     });
@@ -1035,22 +1341,23 @@
       var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type:type||"application/json"})); a.download = name;
       document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
     }
-    $("backupBtn").addEventListener("click", function(){ download("ai-khata-backup-" + todayStr() + ".json", JSON.stringify(DB, null, 2)); $("backupMsg").textContent = "بیک اپ اتر گیا۔ اسے محفوظ جگہ رکھیں۔"; });
+    $("backupBtn").addEventListener("click", function(){ download("ai-khata-backup-" + todayStr() + ".json", JSON.stringify(DB, null, 2)); $("backupMsg").textContent = L("بیک اپ اتر گیا۔ اسے محفوظ جگہ رکھیں۔","Backup downloaded. Keep it in a safe place."); });
     $("restoreFile").addEventListener("change", function(){
       var f = this.files && this.files[0]; if(!f) return;
       var reader = new FileReader();
       reader.onload = function(){ try{ var d = JSON.parse(String(reader.result)); if(!d || !Array.isArray(d.books)) throw new Error("bad");
-          DB = Object.assign(blankDB(), d); save(); renderAll(); $("backupMsg").textContent = "بیک اپ درآمد ہو گیا۔"; toast("بیک اپ بحال ہو گیا");
-        }catch(e){ $("backupMsg").textContent = "یہ فائل درست بیک اپ نہیں لگی۔"; } };
+          DB = Object.assign(blankDB(), d); save(); renderAll(); $("backupMsg").textContent = L("بیک اپ درآمد ہو گیا۔","Backup imported."); toast(L("بیک اپ بحال ہو گیا","Backup restored"));
+        }catch(e){ $("backupMsg").textContent = L("یہ فائل درست بیک اپ نہیں لگی۔","This file does not look like a valid backup."); } };
       reader.readAsText(f); this.value = "";
     });
     var wipeArm = false;
     $("wipeBtn").addEventListener("click", function(){
-      if(!wipeArm){ wipeArm = true; $("wipeMsg").textContent = "یقین ہے؟ تمام کھاتے، لین دین اور ہدف ختم ہو جائیں گے۔ دوبارہ دبائیں تو سب ختم۔"; this.textContent = "جی ہاں، سب ختم کریں"; return; }
-      DB = blankDB(); save(); ledgerParty = null; renderAll(); toast("تمام ڈیٹا ختم ہو گیا"); $("wipeMsg").textContent = ""; this.textContent = "تمام ڈیٹا ختم کریں"; wipeArm = false;
+      if(!wipeArm){ wipeArm = true; $("wipeMsg").textContent = L("یقین ہے؟ تمام کھاتے، لین دین اور ہدف ختم ہو جائیں گے۔ دوبارہ دبائیں تو سب ختم۔","Are you sure? All books, transactions and goals will be deleted. Press again to erase everything."); this.textContent = L("جی ہاں، سب ختم کریں","Yes, Delete Everything"); return; }
+      DB = blankDB(); save(); ledgerParty = null; renderAll(); toast(L("تمام ڈیٹا ختم ہو گیا","All data deleted")); $("wipeMsg").textContent = ""; this.textContent = L("تمام ڈیٹا ختم کریں","Delete All Data"); wipeArm = false;
     });
 
     /* ---------- init ---------- */
+    if(!DB.budgets) DB.budgets=[]; if(!DB.quotations) DB.quotations=[]; if(!DB.trash) DB.trash=[]; if(!DB.quoteSeq) DB.quoteSeq=1001; if(!DB.lang) DB.lang="ur"; purgeTrash();
     if(!DB.session.bookId && DB.books.length) DB.session.bookId = DB.books[0].id;
     if(!DB.session.memberId && DB.members.length){ var ow = DB.members.find(function(m){return m.role==="owner";}); if(ow) DB.session.memberId = ow.id; }
     save();
