@@ -318,6 +318,56 @@
       .feature-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
       .expiry-expired{color:var(--bad);font-weight:700}
       .expiry-soon{color:var(--warn);font-weight:700}
+      /* ===== LIVE DASHBOARD: gauges, dials, pulse ===== */
+      .live-dot{width:10px;height:10px;border-radius:50%;background:#10b981;display:inline-block;box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulseDot 1.6s infinite}
+      @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+      .gauge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+      @media(max-width:700px){.gauge-grid{grid-template-columns:1fr}}
+      .gauge-card{text-align:center;padding:1rem .6rem .7rem}
+      .gauge-svg{width:170px;height:105px;overflow:visible}
+      .gauge-needle{transform-origin:85px 88px;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+      .gauge-val{font-size:1.55rem;line-height:1.3;font-weight:800}
+      .ticker{font-variant-numeric:tabular-nums}
+      .spark-bar{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--teal2),#10b981,#f59e0b);background-size:200% 100%;animation:shimmerMove 2.8s linear infinite}
+      @keyframes shimmerMove{0%{background-position:0% 0}100%{background-position:200% 0}}
+      .float-num{animation:floatY 3.2s ease-in-out infinite}
+      @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+      /* ===== CARDS (corporate) ===== */
+      .ccard-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+      .ccard{border-radius:22px;padding:1.1rem 1.2rem;color:#fff;position:relative;overflow:hidden;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 16px 34px rgba(11,30,63,.28),inset 0 1.5px 1px rgba(255,255,255,.55);transition:transform .25s ease}
+      .ccard:hover{transform:translateY(-5px) rotate(-.4deg)}
+      .ccard::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 15% 0%,rgba(255,255,255,.38),transparent 60%)}
+      .ccard>*{position:relative;z-index:1}
+      .ccard.frozen{filter:grayscale(.7) brightness(.82)}
+      .ccard .cc-num{font-family:Inter,sans-serif;letter-spacing:2px;font-size:1.05rem;direction:ltr;text-align:left}
+      html[dir="rtl"] .ccard .cc-num{text-align:right}
+      .cc-progress{height:10px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+      .cc-progress>i{display:block;height:100%;background:#fff;border-radius:99px;transition:width 1s cubic-bezier(.22,1,.36,1)}
+      /* ===== CALENDAR ===== */
+      .cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem;margin-bottom:.35rem}
+      .cal-head span{text-align:center;font-size:.82rem;color:var(--ink2);font-weight:700;padding:.3rem 0}
+      .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem}
+      .cal-day{min-height:62px;border-radius:14px;border:1px solid var(--line-soft);background:var(--surface2);padding:.35rem .4rem;cursor:pointer;text-align:right;position:relative;transition:transform .15s ease,box-shadow .15s ease}
+      .cal-day:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+      .cal-day.today{border:2px solid var(--teal2);background:var(--mint)}
+      .cal-day.selected{outline:2.5px solid var(--teal2);outline-offset:1px}
+      .cal-day.muted{opacity:.38}
+      .cal-day .dnum{font-weight:800;font-size:.95rem;line-height:1.2}
+      .cal-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-inline-end:3px}
+      .cal-ev{font-size:.68rem;line-height:1.35;background:rgba(255,255,255,.75);border-radius:6px;padding:1px 5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0f1e33}
+      @media(max-width:600px){.cal-day{min-height:48px;padding:.25rem}.cal-ev{display:none}.cal-day .dnum{font-size:.85rem}}
+      /* ===== DIRECTORY ===== */
+      .dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.9rem}
+      .dir-card{border-radius:20px;padding:1rem;border:1px solid var(--glass-edge);background:linear-gradient(145deg,rgba(255,255,255,.62),var(--surface2));backdrop-filter:blur(18px);box-shadow:var(--clay)}
+      .avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.15rem;flex:0 0 auto;box-shadow:inset 0 2px 3px rgba(255,255,255,.5),0 6px 14px rgba(0,0,0,.18)}
+      .pay-table td,.pay-table th{white-space:nowrap}
+      .switch{position:relative;width:52px;height:28px;flex:0 0 auto}
+      .switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+      .switch i{position:absolute;inset:0;background:#cbd5e1;border-radius:99px;transition:.25s}
+      .switch i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.25s}
+      .switch input:checked + i{background:var(--good)}
+      .switch input:checked + i::after{transform:translateX(-24px)}
+      html[dir="ltr"] .switch input:checked + i::after{transform:translateX(24px)}
 </style>
   </head>
   <body>
@@ -367,6 +417,13 @@
         <!-- DASHBOARD -->
         <section class="view" id="view-dashboard">
           <div id="onboardBox"></div>
+          <div class="card" style="padding:.9rem 1.1rem .6rem">
+            <div class="row between"><h2 style="display:flex;align-items:center;gap:.55rem"><span class="live-dot" aria-hidden="true"></span><span data-live-title>لائیو ڈیش بورڈ — چمکتا، جاگتا، بولتا</span></h2><span class="chip good"><span class="ticker num" id="liveClock">--:--:--</span> · <span id="liveDateLbl"></span></span></div>
+            <p class="kpi-note" style="margin:.1rem 0 .5rem">نیچے تینوں گیج آپ کے اپنے کھاتے سے خود بنتے ہیں۔ سوئی جتنی آگے، حالت اتنی بہتر۔ کوئی نمونہ نمبر نہیں — سب آپ کے اندراج سے۔</p>
+            <div id="liveGauges"></div>
+            <div class="spark-bar" style="margin:.7rem 0 .3rem" aria-hidden="true"></div>
+            <div class="row between"><span class="kpi-note">آج کے اندراج: <b class="num" id="todayCount">0</b></span><span class="kpi-note">آج آمدن: <b class="num amt-in" id="todayIn">Rs 0</b></span><span class="kpi-note">آج خرچ: <b class="num amt-out" id="todayOut">Rs 0</b></span></div>
+          </div>
           <div class="hero-grid" id="heroGrid"></div>
           <div class="quick" id="quickBar"></div>
           <div class="grid2">
@@ -514,6 +571,47 @@
           </div>
         </section>
 
+        <!-- PAYROLL -->
+        <section class="view" id="view-payroll">
+          <div class="grid3" id="payStats"></div>
+          <div class="card">
+            <div class="row between"><h2>پے رول — تنخواہیں</h2><div class="row"><input type="month" id="payMonth" /><button class="btn" id="addStaffBtn">نیا ملازم شامل کریں</button><button class="btn ghost" id="payAllBtn">سب کی تنخواہ ادا کریں</button></div></div>
+            <p class="kpi-note">ہر ملازم کی ماہانہ تنخواہ یہاں لکھیں۔ "ادا کریں" دبانے سے تنخواہ خرچ میں خود لکھ جائے گی (کیٹیگری: تنخواہ) اور اس مہینے کے لیے "ادا شدہ" لگ جائے گا۔ ڈبل ادائیگی نہیں ہوگی۔</p>
+            <div class="table-wrap"><div id="payrollBox"></div></div>
+          </div>
+        </section>
+
+        <!-- CARDS -->
+        <section class="view" id="view-cards">
+          <div class="grid3" id="cardStats"></div>
+          <div class="card">
+            <div class="row between"><h2>کارڈز — خرچ کی حد کے ساتھ</h2><button class="btn" id="addCardBtn">نیا کارڈ جاری کریں</button></div>
+            <p class="kpi-note">ہر شعبے کا الگ کارڈ بنائیں، ماہانہ حد لگائیں۔ کارڈ پر خرچ لکھتے ہی بار آگے بڑھے گا۔ کارڈ گم ہو جائے تو ایک ٹیپ سے فریز کر دیں — فریز کارڈ پر خرچ نہیں لکھا جا سکے گا۔</p>
+            <div id="cardsBox"></div>
+          </div>
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="view" id="view-calendar">
+          <div class="card">
+            <div class="row between"><h2>کیلنڈر</h2><div class="row"><button class="btn ghost small" id="calPrev">‹ پچھلا مہینہ</button><b id="calTitle" style="font-size:1.05rem"></b><button class="btn ghost small" id="calNext">اگلا مہینہ ›</button><button class="btn" id="addEventBtn">نیا ایونٹ</button></div></div>
+            <p class="kpi-note">کسی دن پر ٹیپ کریں — اس دن کے ایونٹ، واجب الادا قسطیں اور ٹو ڈو نیچے کھل جائیں گے۔ رنگین نقطے: سبز = ایونٹ، سرخ = قسط / واجب، پیلا = ٹو ڈو۔</p>
+            <div class="cal-head" id="calHead"></div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div id="calDayBox" style="margin-top:.9rem"></div>
+          </div>
+        </section>
+
+        <!-- DIRECTORY -->
+        <section class="view" id="view-directory">
+          <div class="card">
+            <div class="row between"><h2>ڈائریکٹری — ٹیم اور رابطے</h2><button class="btn" id="addContactBtn">نیا رابطہ شامل کریں</button></div>
+            <div class="row" style="margin:.5rem 0 .8rem"><input type="search" id="dirSearch" placeholder="نام، شعبہ یا فون تلاش کریں…" style="flex:2;min-width:160px" /><select id="dirFilter" style="flex:1;min-width:140px"><option value="">تمام شعبے</option><option>سیلز</option><option>آپریشنز</option><option>مارکیٹنگ</option><option>اکاؤنٹس</option><option>انتظامیہ</option><option>دیگر</option></select><select id="dirStatus" style="flex:1;min-width:130px"><option value="">تمام حالتیں</option><option value="active">فعال</option><option value="onboarding">آن بورڈنگ</option><option value="leave">رخصت پر</option></select></div>
+            <p class="kpi-note">یہ فہرست پے رول والے ملازمین سے خود بنتی ہے۔ نیا ملازم پے رول میں شامل کریں تو یہاں بھی آ جائے گا۔ اضافی رابطے (سپلائر، گاہک) یہیں سے شامل کریں۔</p>
+            <div id="dirBox"></div>
+          </div>
+        </section>
+
         <!-- TRASH -->
         <section class="view" id="view-trash">
           <div class="card">
@@ -602,7 +700,7 @@
     function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
     function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
 
-    function blankDB(){ return {books:[],members:[],txns:[],items:[],plots:[],todos:[],goals:[],budgets:[],quotations:[],trash:[],invoiceSeq:1001,quoteSeq:1001,lang:"ur",session:{memberId:null,bookId:null}}; }
+    function blankDB(){ return {books:[],members:[],txns:[],items:[],plots:[],todos:[],goals:[],budgets:[],quotations:[],trash:[],staff:[],cards:[],events:[],contacts:[],payroll:[],invoiceSeq:1001,quoteSeq:1001,cardSeq:1001,lang:"ur",session:{memberId:null,bookId:null}}; }
     function loadDB(){
       try{ var raw = localStorage.getItem(DB_KEY); if(!raw) return blankDB(); var d = JSON.parse(raw); if(!d || !Array.isArray(d.books)) return blankDB(); return Object.assign(blankDB(), d); }
       catch(e){ return blankDB(); }
@@ -624,6 +722,13 @@
     function bookGoals(){ var b = curBook(); return b ? DB.goals.filter(function(g){return g.bookId===b.id;}) : []; }
     function bookBudgets(){ var b = curBook(); return b ? (DB.budgets||[]).filter(function(x){return x.bookId===b.id;}) : []; }
     function bookQuotes(){ var b = curBook(); return b ? (DB.quotations||[]).filter(function(x){return x.bookId===b.id;}) : []; }
+    function bookStaff(){ var b = curBook(); return b ? (DB.staff||[]).filter(function(x){return x.bookId===b.id;}) : []; }
+    function bookCards(){ var b = curBook(); return b ? (DB.cards||[]).filter(function(x){return x.bookId===b.id;}) : []; }
+    function bookEvents(){ var b = curBook(); return b ? (DB.events||[]).filter(function(x){return x.bookId===b.id;}) : []; }
+    function bookContacts(){ var b = curBook(); return b ? (DB.contacts||[]).filter(function(x){return x.bookId===b.id;}) : []; }
+    function bookPayroll(){ var b = curBook(); return b ? (DB.payroll||[]).filter(function(x){return x.bookId===b.id;}) : []; }
+    function cardSpent(card, month){ var m = month||curMonth(); return allBookTxns().filter(function(x){return x.cardId===card.id && monthOf(x.date)===m;}).reduce(function(s,x){return s+(Number(x.amount)||0);},0); }
+    function staffPaid(staffId, month){ return bookPayroll().some(function(p){return p.staffId===staffId && p.month===month;}); }
     function purgeTrash(){ if(!DB.trash) DB.trash=[]; var today=todayStr(); DB.trash = DB.trash.filter(function(tr){ return daysBetween(tr.deletedAt, today) <= 14; }); }
     function L(ur,en){ return (DB.lang==="en" ? en : ur); }
     function catLabel(c){ if(DB.lang!=="en") return c; var m={"کھانا پینا":"Food & Drink","کرایہ":"Rent","بجلی گیس":"Utilities","سفر":"Travel","تعلیم":"Education","صحت":"Health","دکان کا خرچ":"Shop Expense","تنخواہ":"Salary","دیگر":"Other"}; return m[c]||c; }
@@ -717,6 +822,10 @@
         else if(pct >= 50) out.push({lvl:"good", text:L("بچت ہدف ","Savings goal ") + g.name + L(" آدھے سے آگے ہے: "," is past halfway: ") + pct + L("% مکمل۔","% complete.")}); });
       bookItems().forEach(function(it){ if(it.expiry){ var dd2=daysBetween(today,it.expiry); if(dd2<0) out.push({lvl:"bad", text:L("اسٹاک کی میعاد ختم ہو گئی: ","Stock expired: ")+it.name+" ("+it.expiry+")"}); else if(dd2<=30) out.push({lvl:"warn", text:L("اسٹاک کی میعاد قریب ہے: ","Stock expiring soon: ")+it.name+" · "+dd2+L(" دن باقی · "," days left · ")+it.expiry}); } });
       (DB.budgets||[]).filter(function(bd){return bd.bookId===(curBook()||{}).id && bd.month===curMonth();}).forEach(function(bd){ var act=allBookTxns().filter(function(x){return x.kind==="expense" && monthOf(x.date)===bd.month && (x.category||"دیگر")===bd.category;}).reduce(function(s,x){return s+(Number(x.amount)||0);},0); if(act>Number(bd.amount)) out.push({lvl:"bad", text:L("بجٹ سے تجاوز: ","Over budget: ")+catLabel(bd.category)+" · "+L("بجٹ ","Budget ")+fmt(bd.amount)+" · "+L("اصل ","Actual ")+fmt(act)}); });
+      bookStaff().forEach(function(s){ if(!staffPaid(s.id, curMonth()) && Number(s.salary)>0){ /* aggregated below */ } });
+      (function(){ var st=bookStaff(); var due=st.filter(function(s){return !staffPaid(s.id, curMonth());}); if(due.length){ var tot=due.reduce(function(s,x){return s+(Number(x.salary)||0);},0); out.push({lvl:"warn", text:L("پے رول باقی ہے: ","Payroll due: ")+due.length+L(" ملازمین کی تنخواہ "," staff salaries ")+fmt(tot)+L(" اس مہینے ادا کرنا باقی ہے۔ پے رول حصے سے ادا کریں۔"," still due this month. Pay from the Payroll section.")}); } })();
+      bookCards().forEach(function(c){ if(c.limit>0){ var sp=cardSpent(c, curMonth()); var pct=Math.round(sp/Math.max(1,c.limit)*100); if(pct>=85) out.push({lvl: pct>=100?"bad":"warn", text:L("کارڈ حد کے قریب: ","Card near limit: ")+c.name+" · "+pct+L("% استعمال ہو چکا (","% used (")+fmt(sp)+" / "+fmt(c.limit)+")"}); if(c.frozen) out.push({lvl:"info", text:L("کارڈ فریز ہے: ","Card is frozen: ")+c.name}); } });
+      bookEvents().forEach(function(ev){ var dd=daysBetween(today, ev.date); if(dd===0) out.push({lvl:"warn", text:L("آج کا ایونٹ: ","Today's event: ")+ev.title}); else if(dd>0 && dd<=3) out.push({lvl:"info", text:L("قریب ایونٹ: ","Upcoming event: ")+ev.title+" · "+ev.date}); });
       if(t.balance < 0) out.push({lvl:"bad", text:L("کل بیلنس منفی ہے: ","Total balance is negative: ") + fmt(t.balance) + L("۔ نئی خریداری روک کر پہلے وصولیاں کریں۔",". Pause new purchases and collect receivables first.")});
       if(!out.length) out.push({lvl:"good", text:L("حساب متوازن ہے۔ کوئی زائد المیعاد وصولی، قسط یا کم اسٹاک نہیں ملا۔ اسی رفتار سے چلیں۔","Your accounts are balanced. No overdue receivable, installment or low stock found. Keep going at this pace.")});
       return out;
@@ -775,6 +884,145 @@
       return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="'+L("کیش فلو","Cash flow")+'"><polyline class="flow-line" points="'+coords+'" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+dots+labels+'</svg><p class="kpi-note">'+L("آخری بیلنس: ","Last balance: ")+'<span class="num">'+fmt(vals[vals.length-1])+'</span> · '+L("بلند ترین: ","Highest: ")+'<span class="num">'+fmt(max)+'</span> · '+L("کم ترین: ","Lowest: ")+'<span class="num">'+fmt(min)+'</span></p>';
     }
 
+    /* ---------- LIVE GAUGES ---------- */
+    function gaugeSVG(pct, color, label, valueText, subText){
+      pct = Math.max(0, Math.min(100, Number(pct)||0));
+      var angle = -90 + pct*1.8; // -90 to +90
+      var arcLen = 138; var filled = arcLen * pct/100;
+      return '<div class="gauge-card"><svg class="gauge-svg" viewBox="0 0 170 105" role="img" aria-label="'+esc(label)+' '+esc(valueText)+'">'
+        +'<path d="M 15 88 A 70 70 0 0 1 155 88" fill="none" stroke="rgba(120,140,165,.25)" stroke-width="15" stroke-linecap="round"/>'
+        +'<path d="M 15 88 A 70 70 0 0 1 155 88" fill="none" stroke="'+color+'" stroke-width="15" stroke-linecap="round" stroke-dasharray="'+filled.toFixed(1)+' 200" style="transition:stroke-dasharray 1.1s cubic-bezier(.22,1,.36,1)"/>'
+        +'<g class="gauge-needle" style="transform:rotate('+angle+'deg)"><line x1="85" y1="88" x2="85" y2="34" stroke="#0f1e33" stroke-width="3.5" stroke-linecap="round"/></g>'
+        +'<circle cx="85" cy="88" r="8" fill="#0f1e33"/><circle cx="85" cy="88" r="3.5" fill="#fff"/>'
+        +'</svg><div class="gauge-val num ticker">'+esc(valueText)+'</div><div style="font-weight:700">'+esc(label)+'</div><div class="kpi-note">'+esc(subText)+'</div></div>';
+    }
+    function renderGauges(){
+      var box = document.getElementById("liveGauges"); if(!box) return;
+      var txns = allBookTxns(); var t = totals(txns);
+      // Cash health: balance vs this month income (capped)
+      var health = t.monthIn>0 ? Math.round(Math.max(0, Math.min(100, (t.balance/Math.max(1,t.monthIn))*100))) : (t.balance>0?72: t.balance<0?12:0);
+      if(!txns.length) health = 0;
+      // Collection: received vs given this overall
+      var given = txns.filter(function(x){return x.kind==="udhaar_out";}).reduce(function(s,x){return s+(Number(x.amount)||0);},0);
+      var got = txns.filter(function(x){return x.kind==="udhaar_in";}).reduce(function(s,x){return s+(Number(x.amount)||0);},0);
+      var collect = given>0 ? Math.round(got/Math.max(1,given)*100) : 100;
+      if(!given) collect = 0;
+      // Budget / spending control: 100 - overspend ratio
+      var spendPct = t.monthIn>0 ? Math.round(t.monthOut/Math.max(1,t.monthIn)*100) : 0;
+      var control = Math.max(0, Math.min(100, 100 - Math.max(0, spendPct-60)));
+      if(!txns.length) control = 0;
+      var staff = bookStaff(); var pm = curMonth(); var paidCount = staff.filter(function(s){return staffPaid(s.id, pm);}).length;
+      var payPct = staff.length ? Math.round(paidCount/staff.length*100) : 0;
+      box.innerHTML = '<div class="gauge-grid">'
+        + gaugeSVG(health, health>=50?"#059669":health>=25?"#f59e0b":"#e11d48", L("کیش کی صحت","Cash Health"), health+"%", L("بیلنس بمقابلہ اس ماہ آمدن","Balance vs this month income"))
+        + gaugeSVG(collect, collect>=60?"#0f766e":collect>=30?"#f59e0b":"#e11d48", L("وصولی کی رفتار","Collection Speed"), collect+"%", given? (L("ادھار دیا ","Given ") + fmt(given) + L(" · وصول "," · Collected ") + fmt(got)) : L("ابھی ادھار نہیں دیا گیا","No credit given yet"))
+        + gaugeSVG(staff.length?payPct:control, (staff.length?payPct:control)>=50?"#2563eb":"#f59e0b", staff.length?L("پے رول مکمل","Payroll Done"):L("خرچ کنٹرول","Spending Control"), (staff.length?payPct:control)+"%", staff.length ? (paidCount+"/"+staff.length+L(" ملازمین کی تنخواہ ادا"," staff paid this month")) : L("خرچ آمدن کے اندر رکھیں","Keep spending within income"))
+        + '</div>';
+      var today = todayStr(); var tt = txns.filter(function(x){return x.date===today;});
+      var ti = tt.filter(function(x){return IN_KINDS[x.kind];}).reduce(function(s,x){return s+(Number(x.amount)||0);},0);
+      var to = tt.filter(function(x){return OUT_KINDS[x.kind];}).reduce(function(s,x){return s+(Number(x.amount)||0);},0);
+      var ec=document.getElementById("todayCount"); if(ec) ec.textContent = tt.length;
+      var ei=document.getElementById("todayIn"); if(ei) ei.textContent = fmt(ti);
+      var eo=document.getElementById("todayOut"); if(eo) eo.textContent = fmt(to);
+      var dl=document.getElementById("liveDateLbl"); if(dl) dl.textContent = new Date().toLocaleDateString(DB.lang==="en"?"en-GB":"ur-PK",{weekday:"long", day:"numeric", month:"long"});
+    }
+    /* ---------- PAYROLL / CARDS / CALENDAR / DIRECTORY ---------- */
+    var DEPTS = ["سیلز","آپریشنز","مارکیٹنگ","اکاؤنٹس","انتظامیہ","دیگر"];
+    var CARD_COLORS = ["linear-gradient(135deg,#0c3f3c,#0f766e 55%,#134e4a)","linear-gradient(135deg,#7c2d12,#ea580c 55%,#9a3412)","linear-gradient(135deg,#1e3a5f,#2563eb 55%,#1d4ed8)","linear-gradient(135deg,#581c87,#9333ea 55%,#6d28d9)","linear-gradient(135deg,#831843,#db2777 55%,#9d174d)","linear-gradient(135deg,#111827,#374151 55%,#111827)"];
+    function statusLabel(s){ return s==="onboarding"?L("آن بورڈنگ","Onboarding"):s==="leave"?L("رخصت پر","On Leave"):L("فعال","Active"); }
+    function statusChip(s){ return s==="onboarding"?'<span class="chip warn">'+statusLabel(s)+'</span>':s==="leave"?'<span class="chip bad">'+statusLabel(s)+'</span>':'<span class="chip good">'+statusLabel(s)+'</span>'; }
+    function renderPayroll(){
+      var pm = (document.getElementById("payMonth") && document.getElementById("payMonth").value) || curMonth();
+      var staff = bookStaff();
+      var totalSal = staff.reduce(function(s,x){return s+(Number(x.salary)||0);},0);
+      var paidSal = staff.filter(function(s){return staffPaid(s.id, pm);}).reduce(function(s,x){return s+(Number(x.salary)||0);},0);
+      var dueSal = totalSal - paidSal;
+      var ps=document.getElementById("payStats"); if(ps) ps.innerHTML =
+        '<div class="clay c-sky"><div class="lbl">'+L("کل ملازمین","Total Staff")+'</div><div class="val num float-num">'+staff.length+'</div><div class="sub">'+L("فعال: ","Active: ")+staff.filter(function(s){return s.status==="active";}).length+'</div></div>'
+        +'<div class="clay c-peach"><div class="lbl">'+L("اس مہینے کل تنخواہ","Total Salary This Month")+'</div><div class="val num">'+fmt(totalSal)+'</div><div class="sub">'+esc(pm)+'</div></div>'
+        +'<div class="clay '+(dueSal>0?"c-rose":"c-mint")+'"><div class="lbl">'+L("باقی ادا کرنا ہے","Still Due")+'</div><div class="val num">'+fmt(dueSal)+'</div><div class="sub">'+L("ادا شدہ: ","Paid: ")+fmt(paidSal)+'</div></div>';
+      var box=document.getElementById("payrollBox"); if(!box) return;
+      if(!staff.length){ box.innerHTML='<p class="empty">'+L("ابھی کوئی ملازم نہیں۔ اوپر سے پہلا ملازم شامل کریں — نام، شعبہ اور ماہانہ تنخواہ لکھیں۔","No staff yet. Add your first employee above — name, department and monthly salary.")+'</p>'; return; }
+      box.innerHTML='<table class="pay-table"><thead><tr><th>'+L("ملازم","Employee")+'</th><th>'+L("شعبہ","Dept")+'</th><th>'+L("ماہانہ تنخواہ","Monthly Salary")+'</th><th>'+L("حالت","Status")+'</th><th>'+esc(pm)+'</th><th></th></tr></thead><tbody>'
+        + staff.map(function(s){ var paid=staffPaid(s.id, pm); return '<tr><td><b>'+esc(s.name)+'</b><div class="kpi-note">'+esc(s.phone||"")+'</div></td><td>'+esc(s.dept||"دیگر")+'</td><td class="num">'+fmt(s.salary)+'</td><td>'+statusChip(s.status||"active")+'</td><td>'+(paid?'<span class="chip good">'+L("ادا شدہ ✓","Paid ✓")+'</span>':'<span class="chip warn">'+L("باقی ہے","Due")+'</span>')+'</td><td><span class="row">'+(paid?"":'<button class="btn small" data-pay-staff="'+s.id+'">'+L("ادا کریں","Pay")+'</button>')+'<button class="btn ghost small" data-del-staff="'+s.id+'">'+L("حذف","Delete")+'</button></span></td></tr>'; }).join("")
+        +'</tbody></table><p class="kpi-note">'+L("کل باقی: ","Total due: ")+'<b class="num">'+fmt(dueSal)+'</b></p>';
+    }
+    function payStaff(staffId, month){
+      var s = bookStaff().find(function(x){return x.id===staffId;}); if(!s) return;
+      var pm = month || ((document.getElementById("payMonth") && document.getElementById("payMonth").value) || curMonth());
+      if(staffPaid(staffId, pm)){ toast(L("اس مہینے کی تنخواہ پہلے ہی ادا ہے","Salary for this month is already paid")); return; }
+      var b=curBook(); if(!b) return;
+      if(!DB.payroll) DB.payroll=[];
+      DB.payroll.push({id:uid(), bookId:b.id, staffId:s.id, month:pm, amount:Number(s.salary)||0, date:todayStr()});
+      DB.txns.push({id:uid(), bookId:b.id, kind:"expense", amount:Number(s.salary)||0, category:"تنخواہ", party:s.name, date:todayStr(), method:"بینک", note:L("تنخواہ ","Salary ")+pm, author:(curMember()||{}).name||L("مالک","Owner")});
+      save(); renderAll(); toast(L("تنخواہ ادا ہو گئی: ","Salary paid: ")+s.name+" · "+fmt(s.salary));
+    }
+    function renderCards(){
+      var cards = bookCards(); var pm = curMonth();
+      var totalLimit = cards.reduce(function(s,c){return s+(Number(c.limit)||0);},0);
+      var totalSpent = cards.reduce(function(s,c){return s+cardSpent(c, pm);},0);
+      var cs=document.getElementById("cardStats"); if(cs) cs.innerHTML =
+        '<div class="clay c-lav"><div class="lbl">'+L("کل کارڈز","Total Cards")+'</div><div class="val num float-num">'+cards.length+'</div><div class="sub">'+L("فریز شدہ: ","Frozen: ")+cards.filter(function(c){return c.frozen;}).length+'</div></div>'
+        +'<div class="clay c-sky"><div class="lbl">'+L("کل ماہانہ حد","Total Monthly Limit")+'</div><div class="val num">'+fmt(totalLimit)+'</div></div>'
+        +'<div class="clay '+(totalLimit && totalSpent/totalLimit>0.85?"c-rose":"c-mint")+'"><div class="lbl">'+L("اس ماہ کارڈ خرچ","Card Spend This Month")+'</div><div class="val num">'+fmt(totalSpent)+'</div><div class="sub">'+(totalLimit?Math.round(totalSpent/Math.max(1,totalLimit)*100)+L("% حد استعمال","% of limit used"):L("کوئی حد نہیں لگی","No limit set"))+'</div></div>';
+      var box=document.getElementById("cardsBox"); if(!box) return;
+      if(!cards.length){ box.innerHTML='<p class="empty">'+L("ابھی کوئی کارڈ نہیں۔ نیا کارڈ جاری کریں — مثلاً سیلز، کیفے، آپریشنز، مارکیٹنگ — اور ہر ایک کی ماہانہ حد لگائیں۔","No cards yet. Issue a new card — e.g. Sales, Cafe, Operations, Marketing — and set a monthly limit for each.")+'</p>'; return; }
+      box.innerHTML='<div class="ccard-grid">'+cards.map(function(c,idx){ var spent=cardSpent(c, pm); var pct=c.limit?Math.min(100,Math.round(spent/Math.max(1,c.limit)*100)):0; var col=CARD_COLORS[idx%CARD_COLORS.length];
+        return '<div><div class="ccard'+(c.frozen?" frozen":"")+'" style="background:'+col+'"><div class="row between"><b style="font-size:1.05rem">'+esc(c.name)+'</b><span class="chip" style="background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.4)">'+(c.frozen?L("❄ فریز شدہ","❄ FROZEN"):L("فعال","ACTIVE"))+'</span></div><div><div class="cc-num">•••• •••• •••• '+esc(c.last4||"0000")+'</div><div style="font-size:.85rem;opacity:.9">'+L("حامل: ","Holder: ")+esc(c.holder||"—")+' · '+L("حد: ","Limit: ")+fmt(c.limit)+'</div></div><div><div class="row between" style="font-size:.85rem"><span>'+L("خرچ: ","Spent: ")+fmt(spent)+'</span><span>'+pct+'%</span></div><div class="cc-progress"><i style="width:'+pct+'%"></i></div></div></div>'
+        +'<div class="row" style="margin-top:.55rem"><button class="btn small" data-card-spend="'+c.id+'" '+(c.frozen?"disabled style=\"opacity:.45\"":"")+'>'+L("اس کارڈ پر خرچ لکھیں","Record Card Spend")+'</button><button class="btn ghost small" data-card-freeze="'+c.id+'">'+(c.frozen?L("ان فریز کریں","Unfreeze"):L("فریز کریں","Freeze"))+'</button><button class="btn ghost small" data-del-card="'+c.id+'">'+L("حذف","Delete")+'</button></div></div>'; }).join("")+'</div>';
+    }
+    var calCursor = null; var calSelected = null;
+    function renderCalendar(){
+      if(!calCursor){ var n=new Date(); calCursor={y:n.getFullYear(), m:n.getMonth()}; }
+      if(!calSelected) calSelected = todayStr();
+      var y=calCursor.y, m=calCursor.m;
+      var titleEl=document.getElementById("calTitle"); if(titleEl) titleEl.textContent = new Date(y,m,1).toLocaleDateString(DB.lang==="en"?"en-US":"ur-PK",{month:"long", year:"numeric"});
+      var head=document.getElementById("calHead"); if(head){ var days=DB.lang==="en"?["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]:["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"]; head.innerHTML=days.map(function(d){return "<span>"+d+"</span>";}).join(""); }
+      var firstDow = new Date(y,m,1).getDay(); var daysIn = new Date(y,m+1,0).getDate(); var daysPrev = new Date(y,m,0).getDate();
+      var events = bookEvents(); var todos = bookTodos(); var plots = bookPlots();
+      function dotsFor(ds){
+        var h="";
+        if(events.some(function(e){return e.date===ds;})) h+='<span class="cal-dot" style="background:#059669"></span>';
+        var hasDue=false; plots.forEach(function(p){ if(plotNextDue(p)===ds) hasDue=true; });
+        if(hasDue) h+='<span class="cal-dot" style="background:#e11d48"></span>';
+        if(todos.some(function(t){return !t.done && t.due===ds;})) h+='<span class="cal-dot" style="background:#f59e0b"></span>';
+        return h;
+      }
+      function evTitles(ds){ return events.filter(function(e){return e.date===ds;}).slice(0,2).map(function(e){return '<div class="cal-ev">'+esc(e.title)+'</div>';}).join(""); }
+      var cells="";
+      for(var i=firstDow-1;i>=0;i--){ var dPrev=daysPrev-i; var pm2=m===0?11:m-1; var py=m===0?y-1:y; var dsPrev=py+"-"+String(pm2+1).padStart(2,"0")+"-"+String(dPrev).padStart(2,"0"); cells+='<div class="cal-day muted" data-cal-day="'+dsPrev+'"><div class="dnum num">'+dPrev+'</div>'+dotsFor(dsPrev)+'</div>'; }
+      for(var d=1; d<=daysIn; d++){ var ds=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"); cells+='<div class="cal-day'+(ds===todayStr()?" today":"")+(ds===calSelected?" selected":"")+'" data-cal-day="'+ds+'"><div class="dnum num">'+d+'</div>'+dotsFor(ds)+evTitles(ds)+'</div>'; }
+      var grid=document.getElementById("calGrid"); if(grid) grid.innerHTML=cells;
+      var dayBox=document.getElementById("calDayBox"); if(!dayBox) return;
+      var ds2=calSelected;
+      var dayEvents=events.filter(function(e){return e.date===ds2;});
+      var dayTodos=todos.filter(function(t){return t.due===ds2;});
+      var dayDues=[]; plots.forEach(function(p){ if(plotNextDue(p)===ds2) dayDues.push(p); });
+      var dayTxns=allBookTxns().filter(function(x){return x.date===ds2;});
+      var html='<h3>'+L("منتخب دن: ","Selected day: ")+esc(ds2)+'</h3>';
+      if(dayEvents.length) html+=dayEvents.map(function(e){return '<div class="advice"><span class="ic" style="color:var(--good)">'+icon("cal")+'</span><div><b>'+esc(e.title)+'</b>'+(e.time?' · <span class="num">'+esc(e.time)+'</span>':"")+(e.note?'<div class="kpi-note">'+esc(e.note)+'</div>':"")+'</div><button class="btn ghost small" data-del-event="'+e.id+'" style="margin-inline-start:auto">'+L("حذف","Delete")+'</button></div>';}).join("");
+      if(dayDues.length) html+=dayDues.map(function(p){return '<div class="advice"><span class="ic" style="color:var(--bad)">'+icon("warn")+'</span><div>'+L("قسط واجب: ","Installment due: ")+'<b>'+esc(p.name)+'</b> · '+fmt(p.monthly)+'</div></div>';}).join("");
+      if(dayTodos.length) html+=dayTodos.map(function(t){return '<div class="advice"><span class="ic" style="color:var(--warn)">'+icon("todo")+'</span><div>'+L("ٹو ڈو: ","To-do: ")+esc(t.text)+(t.done?' ✓':"")+'</div></div>';}).join("");
+      if(dayTxns.length) html+='<div style="margin-top:.4rem">'+dayTxns.map(function(x){return txnRow(x,false);}).join("")+'</div>';
+      if(!dayEvents.length && !dayDues.length && !dayTodos.length && !dayTxns.length) html+='<p class="empty">'+L("اس دن کچھ نہیں ہے۔ نیا ایونٹ بٹن سے اس دن کا پروگرام شامل کریں۔","Nothing on this day. Use New Event to add a plan for this day.")+'</p>';
+      dayBox.innerHTML=html;
+    }
+    function renderDirectory(){
+      var q=((document.getElementById("dirSearch")||{}).value||"").trim().toLowerCase();
+      var df=(document.getElementById("dirFilter")||{}).value||"";
+      var sf=(document.getElementById("dirStatus")||{}).value||"";
+      var people=[];
+      bookStaff().forEach(function(s){ people.push({name:s.name, dept:s.dept||"دیگر", phone:s.phone||"", role:L("ملازم","Employee"), status:s.status||"active", salary:s.salary, src:"staff", id:s.id}); });
+      bookContacts().forEach(function(c){ people.push({name:c.name, dept:c.dept||"دیگر", phone:c.phone||"", role:c.kind||L("رابطہ","Contact"), status:c.status||"active", note:c.note||"", src:"contact", id:c.id}); });
+      var filtered=people.filter(function(p){ if(df && p.dept!==df) return false; if(sf && p.status!==sf) return false; if(q && (p.name+" "+p.dept+" "+p.phone).toLowerCase().indexOf(q)<0) return false; return true; });
+      var box=document.getElementById("dirBox"); if(!box) return;
+      if(!people.length){ box.innerHTML='<p class="empty">'+L("ڈائریکٹری خالی ہے۔ پے رول میں ملازم شامل کریں یا اوپر سے نیا رابطہ شامل کریں۔","Directory is empty. Add staff in Payroll or add a new contact above.")+'</p>'; return; }
+      if(!filtered.length){ box.innerHTML='<p class="empty">'+L("تلاش سے کوئی نہیں ملا۔ فلٹر بدلیں۔","No one matches your search. Change the filter.")+'</p>'; return; }
+      var cols=["#0f766e","#2563eb","#db2777","#ea580c","#9333ea","#0891b2"];
+      box.innerHTML='<div class="dir-grid">'+filtered.map(function(p,idx){ var ini=(p.name||"?").trim().slice(0,1); var col=cols[idx%cols.length];
+        return '<div class="dir-card"><div class="row" style="flex-wrap:nowrap"><span class="avatar" style="background:'+col+'">'+esc(ini)+'</span><div style="min-width:0"><b style="font-size:1.02rem">'+esc(p.name)+'</b><div class="kpi-note">'+esc(p.role)+' · '+esc(p.dept)+'</div></div></div><div style="margin-top:.45rem">'+statusChip(p.status)+(p.salary?' <span class="chip">'+L("تنخواہ ","Salary ")+fmt(p.salary)+'</span>':"")+'</div>'+(p.phone?'<div class="kpi-note" style="margin-top:.3rem">📞 <span class="num">'+esc(p.phone)+'</span></div>':"")+(p.note?'<div class="kpi-note">'+esc(p.note)+'</div>':"")+'<div class="row" style="margin-top:.5rem">'+(p.phone?'<a class="btn ghost small" href="https://wa.me/'+esc(p.phone.replace(/[^0-9]/g,""))+'" target="_blank" rel="noopener">'+icon("wa")+' WhatsApp</a>':"")+(p.src==="contact"?'<button class="btn ghost small" data-del-contact="'+p.id+'">'+L("حذف","Delete")+'</button>':'<button class="btn ghost small" data-goto-payroll="1">'+L("پے رول میں دیکھیں","View in Payroll")+'</button>')+'</div></div>'; }).join("")+'</div><p class="kpi-note" style="margin-top:.6rem">'+L("کل: ","Total: ")+filtered.length+L(" افراد"," people")+'</p>';
+    }
+
     /* ---------- UI helpers ---------- */
     var $ = function(id){ return document.getElementById(id); };
     var toastTimer = null;
@@ -796,6 +1044,11 @@
         warn:'<path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17.5v.5"/>',
         info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5V8"/>',
         wa:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 4 2.5 6.5 6.5 6.5l1-2-2.5-1-1 .8a7 7 0 0 1-2.2-2.2l.8-1L10.5 8z"/>',
+        payroll:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/>',
+        card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="17" cy="15" r="1.4"/>',
+        cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+        dir:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 5.8M18.5 15.3c1.5.8 2.5 2.3 2.5 4.7"/>',
+        gauge:'<path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4.5-4.5"/><circle cx="12" cy="14" r="1.4" fill="currentColor"/>',
         more:'<circle cx="5" cy="12" r="1.9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.9" fill="currentColor" stroke="none"/>',
         share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/>'
       };
@@ -804,11 +1057,13 @@
     function getNAV(){
       if(DB.lang==="en") return [
         {id:"dashboard", label:"Dashboard", ic:"dash"},{id:"khata", label:"Khata", ic:"khata"},{id:"business", label:"Business", ic:"biz"},{id:"property", label:"Property", ic:"prop"},
+        {id:"payroll", label:"Payroll", ic:"payroll"},{id:"cards", label:"Cards", ic:"card"},{id:"calendar", label:"Calendar", ic:"cal"},{id:"directory", label:"Directory", ic:"dir"},
         {id:"bankbook", label:"Bank Book", ic:"report"},{id:"budget", label:"Budget", ic:"goal"},{id:"quotations", label:"Quotations", ic:"report"},
         {id:"decide", label:"Advisor", ic:"decide"},{id:"todo", label:"To-Do", ic:"todo"},{id:"goals", label:"Savings", ic:"goal"},{id:"report", label:"Reports", ic:"report"},{id:"trash", label:"Recycle Bin", ic:"warn"},{id:"settings", label:"Settings", ic:"gear"}
       ];
       return [
         {id:"dashboard", label:"ڈیش بورڈ", ic:"dash"},{id:"khata", label:"کھاتہ", ic:"khata"},{id:"business", label:"کاروبار", ic:"biz"},{id:"property", label:"جائیداد", ic:"prop"},
+        {id:"payroll", label:"پے رول", ic:"payroll"},{id:"cards", label:"کارڈز", ic:"card"},{id:"calendar", label:"کیلنڈر", ic:"cal"},{id:"directory", label:"ڈائریکٹری", ic:"dir"},
         {id:"bankbook", label:"بینک بک", ic:"report"},{id:"budget", label:"بجٹ", ic:"goal"},{id:"quotations", label:"کوٹیشن", ic:"report"},
         {id:"decide", label:"فیصلہ سازی", ic:"decide"},{id:"todo", label:"ٹو ڈو", ic:"todo"},{id:"goals", label:"بچت ہدف", ic:"goal"},{id:"report", label:"رپورٹ", ic:"report"},{id:"trash", label:"ری سائیکل بن", ic:"warn"},{id:"settings", label:"ترتیبات", ic:"gear"}
       ];
@@ -876,6 +1131,7 @@
         {k:"purchase", label:L("خریداری","Purchase"), cls:"c-peach"}, {k:"installment", label:L("قسط جمع","Installment"), cls:"c-lav"}
       ];
       $("quickBar").innerHTML = q.map(function(x){ return '<button class="qbtn" data-quick="'+x.k+'"><span class="dot '+x.cls+'">'+icon("plus")+'</span><span class="cap">'+x.label+'</span></button>'; }).join("");
+      renderGauges();
       $("donutBox").innerHTML = donutSVG(expenseByCat(txns));
       $("barsBox").innerHTML = barsSVG(monthSeries(txns));
       $("flowBox").innerHTML = flowSVG(txns);
@@ -992,7 +1248,7 @@
         (txns.length ? '<h3 style="margin-top:.6rem">'+L("تمام اندراج","All Entries")+'</h3>' + txns.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(x){return txnRow(x,false);}).join("") : "");
     }
     function renderSettings(){
-      var fb=$("featBox"); if(fb){ var feats = DB.lang==="en" ? ["Party Khata Ledger (You Gave / You Got)","Sales, Purchases & Invoices","Stock / Inventory with Low-Stock & Expiry Alerts","Trial Balance Report","Bank Book (Bank, JazzCash, Easypaisa, Raast)","Monthly Budget vs Actual","Quotations","Property Installments & Progress","Savings Goals & Kids Savings","To-Do, Alarms & Reminders","Free AI Advisor & What-If Calculator","WhatsApp Payment Reminders","Khata Statement PDF Sharing on WhatsApp","Bank CSV Import","Excel (.xls) & CSV Export","PDF-ready Monthly Report & Print","Backup & Restore","Recycle Bin — restore within 14 days","Owner / Staff Roles with PIN","Receipt Photo with Entry","Urdu / English — RTL / LTR"] : ["فریق وار کھاتہ لیجر (دیا / لیا)","فروخت، خریداری اور انوائس","اسٹاک، کم اسٹاک اور میعاد ختم الرٹ","ٹرائل بیلنس رپورٹ","بینک بک (بینک، JazzCash، Easypaisa، Raast)","ماہانہ بجٹ بمقابلہ اصل خرچ","کوٹیشن بنانا","جائیداد اقساط اور پروگریس","بچت ہدف اور بچوں کی بچت","ٹو ڈو، الارم اور یاددہانی","مفت AI مشیر اور واٹ اِف کیلکولیٹر","واٹس ایپ ادائیگی یاددہانی","کھاتہ اسٹیٹمنٹ PDF واٹس ایپ پر شئیر","بینک CSV درآمد","Excel (.xls) اور CSV ایکسپورٹ","ماہانہ رپورٹ اور پرنٹ","بیک اپ اور بحالی","ری سائیکل بن — 14 دن میں واپسی","مالک / ملازم کردار PIN کے ساتھ","اندراج کے ساتھ رسید کی تصویر","اردو / انگریزی — RTL / LTR"];
+      var fb=$("featBox"); if(fb){ var feats = DB.lang==="en" ? ["Party Khata Ledger (You Gave / You Got)","Sales, Purchases & Invoices","Stock / Inventory with Low-Stock & Expiry Alerts","Trial Balance Report","Bank Book (Bank, JazzCash, Easypaisa, Raast)","Monthly Budget vs Actual","Quotations","Property Installments & Progress","Savings Goals & Kids Savings","To-Do, Alarms & Reminders","Free AI Advisor & What-If Calculator","WhatsApp Payment Reminders","Khata Statement PDF Sharing on WhatsApp","Bank CSV Import","Excel (.xls) & CSV Export","PDF-ready Monthly Report & Print","Backup & Restore","Recycle Bin — restore within 14 days","Owner / Staff Roles with PIN","Receipt Photo with Entry","Urdu / English — RTL / LTR","Payroll — Salaries with One-Tap Pay","Corporate Cards with Limits & Freeze","Calendar — Events, Dues & To-Dos","Directory — Team & Contacts with Search","Live Gauges — Cash Health, Collection, Payroll"] : ["فریق وار کھاتہ لیجر (دیا / لیا)","فروخت، خریداری اور انوائس","اسٹاک، کم اسٹاک اور میعاد ختم الرٹ","ٹرائل بیلنس رپورٹ","بینک بک (بینک، JazzCash، Easypaisa، Raast)","ماہانہ بجٹ بمقابلہ اصل خرچ","کوٹیشن بنانا","جائیداد اقساط اور پروگریس","بچت ہدف اور بچوں کی بچت","ٹو ڈو، الارم اور یاددہانی","مفت AI مشیر اور واٹ اِف کیلکولیٹر","واٹس ایپ ادائیگی یاددہانی","کھاتہ اسٹیٹمنٹ PDF واٹس ایپ پر شئیر","بینک CSV درآمد","Excel (.xls) اور CSV ایکسپورٹ","ماہانہ رپورٹ اور پرنٹ","بیک اپ اور بحالی","ری سائیکل بن — 14 دن میں واپسی","مالک / ملازم کردار PIN کے ساتھ","اندراج کے ساتھ رسید کی تصویر","اردو / انگریزی — RTL / LTR","پے رول — ایک ٹیپ سے تنخواہ ادائیگی","کارپوریٹ کارڈز — حد اور فریز کے ساتھ","کیلنڈر — ایونٹ، قسط اور ٹو ڈو ایک جگہ","ڈائریکٹری — ٹیم اور رابطے تلاش کے ساتھ","لائیو گیجز — کیش صحت، وصولی، پے رول"];
         fb.innerHTML='<div class="feature-grid">'+feats.map(function(f){return '<div class="advice" style="margin:0"><span class="ic" style="color:var(--good)">'+icon("check")+'</span><div style="font-size:.9rem;line-height:1.7">'+esc(f)+'</div></div>';}).join("")+'</div>'; }
 
       $("bookList").innerHTML = DB.books.length ? DB.books.map(function(b){ return '<div class="txn"><div class="t-main"><div class="t-title">'+esc(b.name)+'</div><div class="t-meta">'+esc(bookTypeLabel(b.type))+'</div></div><button class="btn ghost small" data-del-book="'+b.id+'">'+L("حذف","Delete")+'</button></div>'; }).join("") : '<p class="empty">'+L("ابھی کوئی کھاتہ نہیں۔ نیچے سے پہلا کھاتہ بنائیں۔","No books yet. Create your first book below.")+'</p>';
@@ -1087,7 +1343,7 @@
         : '<p class="empty">'+L("ری سائیکل بن خالی ہے۔","Recycle bin is empty.")+'</p>';
     }
     function moveToTrash(type, obj, label){ if(!DB.trash) DB.trash=[]; DB.trash.push({id:uid(), type:type, label:label||type, data:obj, deletedAt:todayStr(), bookId:obj.bookId|| (curBook()?curBook().id:null)}); }
-    function restoreTrash(id){ var tr=(DB.trash||[]).find(function(x){return x.id===id;}); if(!tr) return; var d=tr.data; var map={txn:"txns",item:"items",plot:"plots",goal:"goals",todo:"todos",budget:"budgets",quotation:"quotations",book:"books",member:"members"}; var coll=map[tr.type]; if(coll && d){ DB[coll].push(d); } DB.trash=DB.trash.filter(function(x){return x.id!==id;}); save(); renderAll(); toast(L("واپس آ گیا","Restored")); }
+    function restoreTrash(id){ var tr=(DB.trash||[]).find(function(x){return x.id===id;}); if(!tr) return; var d=tr.data; var map={txn:"txns",item:"items",plot:"plots",goal:"goals",todo:"todos",budget:"budgets",quotation:"quotations",book:"books",member:"members",staff:"staff",card:"cards",event:"events",contact:"contacts"}; var coll=map[tr.type]; if(coll && d){ if(!DB[coll]) DB[coll]=[]; DB[coll].push(d); } DB.trash=DB.trash.filter(function(x){return x.id!==id;}); save(); renderAll(); toast(L("واپس آ گیا","Restored")); }
 
     /* ---------- WhatsApp sharing: khata statement as PDF ---------- */
     function statementData(scope, partyName, monthVal){
@@ -1278,7 +1534,8 @@
       ["ٹو ڈو اور یاددہانی","To-Do & Reminders"],["شامل کریں","Add"],["بچت کے ہدف","Savings Goals"],["نیا ہدف بنائیں","New Goal"],["ماہانہ رپورٹ","Monthly Report"],["رپورٹ بنائیں","Generate Report"],["بینک اسٹیٹمنٹ درآمد (CSV)","Import Bank Statement (CSV)"],["نمونہ شکل دیکھیں","See Sample Format"],
       ["کھاتے (بکس)","Books"],["افراد اور کردار","People & Roles"],["بیک اپ","Backup"],["بیک اپ ڈاؤن لوڈ کریں","Download Backup"],["بیک اپ درآمد کریں","Import Backup"],["خطرے کا حصہ","Danger Zone"],["تمام ڈیٹا ختم کریں","Delete All Data"],["کھاتہ بنائیں","Create Book"],["فرد شامل کریں","Add Person"],["صارف بدلیں","Switch User"],["کھاتہ (بک)","Book"],["بند کریں","Close"],["لیجر","Ledger"],
       ["بنائیں","Create"],["دیکھیں","View"],["اندراج","Entry"],["نئی کوٹیشن بنائیں","Create New Quotation"],["بجٹ لگائیں","Set Budget"],["بن خالی کریں","Empty Bin"],["لین دین Excel","Transactions Excel"],["لین دین CSV","Transactions CSV"],["اسٹاک Excel","Stock Excel"],["اسٹاک CSV","Stock CSV"],["کھاتہ خلاصہ Excel","Khata Summary Excel"],["CSV ایکسپورٹ","CSV Export"],["Excel ایکسپورٹ","Excel Export"],["ماہانہ خرچ میں کمی:","Monthly expense cut:"],["اضافی ماہانہ آمدن:","Extra monthly income:"],
-      ["کھاتہ PDF واٹس ایپ پر بھیجیں","Share Khata PDF on WhatsApp"],["اس فریق کا کھاتہ واٹس ایپ (PDF)","Share This Party's Khata (PDF)"],["رپورٹ PDF واٹس ایپ پر بھیجیں","Share Report PDF on WhatsApp"]
+      ["کھاتہ PDF واٹس ایپ پر بھیجیں","Share Khata PDF on WhatsApp"],["اس فریق کا کھاتہ واٹس ایپ (PDF)","Share This Party's Khata (PDF)"],["رپورٹ PDF واٹس ایپ پر بھیجیں","Share Report PDF on WhatsApp"],
+      ["پے رول — تنخواہیں","Payroll — Salaries"],["کارڈز — خرچ کی حد کے ساتھ","Cards — With Spending Limits"],["کیلنڈر","Calendar"],["ڈائریکٹری — ٹیم اور رابطے","Directory — Team & Contacts"],["نیا ملازم شامل کریں","Add New Employee"],["سب کی تنخواہ ادا کریں","Pay All Salaries"],["نیا کارڈ جاری کریں","Issue New Card"],["نیا ایونٹ","New Event"],["نیا رابطہ شامل کریں","Add New Contact"],["لائیو ڈیش بورڈ — چمکتا، جاگتا، بولتا","Live Dashboard — Glowing, Awake, Speaking"]
     ];
     function applyLanguage(){
       var lang = DB.lang||"ur"; var isEn = lang==="en";
@@ -1316,6 +1573,10 @@
       if(curView==="decide") renderDecide();
       if(curView==="todo") renderTodos();
       if(curView==="goals") renderGoals();
+      if(curView==="payroll") renderPayroll();
+      if(curView==="cards") renderCards();
+      if(curView==="calendar") renderCalendar();
+      if(curView==="directory") renderDirectory();
       if(curView==="report"){ renderReport(); renderTrial(); }
       if(curView==="bankbook") renderBank();
       if(curView==="budget") renderBudget();
@@ -1455,6 +1716,15 @@
       var vq = e.target.closest("[data-view-quote]"); if(vq){ openQuoteView(vq.getAttribute("data-view-quote")); return; }
       var rt = e.target.closest("[data-restore-trash]"); if(rt){ restoreTrash(rt.getAttribute("data-restore-trash")); return; }
       var pt = e.target.closest("[data-purge-trash]"); if(pt){ var pid=pt.getAttribute("data-purge-trash"); DB.trash=DB.trash.filter(function(x){return x.id!==pid;}); save(); renderAll(); return; }
+      var psb = e.target.closest("[data-pay-staff]"); if(psb){ payStaff(psb.getAttribute("data-pay-staff")); return; }
+      var dsf = e.target.closest("[data-del-staff]"); if(dsf){ var sid=dsf.getAttribute("data-del-staff"); confirmDo(L("یہ ملازم حذف کر دیں؟","Delete this employee?"), function(){ var o=bookStaff().find(function(x){return x.id===sid;}); if(o) moveToTrash("staff", o, o.name); DB.staff=DB.staff.filter(function(x){return x.id!==sid;}); save(); renderAll(); }); return; }
+      var cfz = e.target.closest("[data-card-freeze]"); if(cfz){ var cid=cfz.getAttribute("data-card-freeze"); var cd=DB.cards.find(function(x){return x.id===cid;}); if(cd){ cd.frozen=!cd.frozen; save(); renderAll(); toast(cd.frozen?L("کارڈ فریز ہو گیا","Card frozen"):L("کارڈ فعال ہو گیا","Card unfrozen")); } return; }
+      var csp = e.target.closest("[data-card-spend]"); if(csp){ var csid=csp.getAttribute("data-card-spend"); var card=DB.cards.find(function(x){return x.id===csid;}); if(card && !card.frozen){ openSimpleForm(L("کارڈ خرچ: ","Card Spend: ")+card.name, field(L("رقم (روپے)","Amount (Rs)"), '<input type="number" id="csAmt" min="0" step="any" placeholder="0" />')+field(L("تفصیل","Detail"), '<input type="text" id="csNote" placeholder="'+L("کس چیز پر خرچ ہوا","What was it spent on")+'" />')+field(L("تاریخ","Date"), '<input type="date" id="csDate" value="'+todayStr()+'" />'), function(){ var amt=Number(document.getElementById("csAmt").value); if(!(amt>0)){ toast(L("درست رقم لکھیں","Enter a valid amount")); return; } var spentNow=cardSpent(card, curMonth()); if(Number(card.limit)>0 && spentNow+amt>Number(card.limit)){ toast(L("حد سے زیادہ ہو جائے گا! باقی حد: ","Would exceed the limit! Remaining: ")+fmt(Number(card.limit)-spentNow)); return; } DB.txns.push({id:uid(), bookId:curBook().id, kind:"expense", amount:amt, category:"دکان کا خرچ", cardId:card.id, party:card.name, date:document.getElementById("csDate").value||todayStr(), method:"بینک", note:(document.getElementById("csNote").value.trim()||L("کارڈ خرچ","Card spend")), author:(curMember()||{}).name||L("مالک","Owner")}); save(); closeSheet(); renderAll(); toast(L("کارڈ خرچ لکھ دیا گیا","Card spend recorded")); }); } return; }
+      var dcd = e.target.closest("[data-del-card]"); if(dcd){ var dcid=dcd.getAttribute("data-del-card"); confirmDo(L("یہ کارڈ حذف کر دیں؟","Delete this card?"), function(){ var o=DB.cards.find(function(x){return x.id===dcid;}); if(o) moveToTrash("card", o, o.name); DB.cards=DB.cards.filter(function(x){return x.id!==dcid;}); save(); renderAll(); }); return; }
+      var cday = e.target.closest("[data-cal-day]"); if(cday){ calSelected=cday.getAttribute("data-cal-day"); var dd=new Date(calSelected); if(dd.getMonth()!==calCursor.m || dd.getFullYear()!==calCursor.y){ calCursor={y:dd.getFullYear(), m:dd.getMonth()}; } renderCalendar(); return; }
+      var dev = e.target.closest("[data-del-event]"); if(dev){ var eid=dev.getAttribute("data-del-event"); DB.events=DB.events.filter(function(x){return x.id!==eid;}); save(); renderAll(); return; }
+      var dct = e.target.closest("[data-del-contact]"); if(dct){ var ctid=dct.getAttribute("data-del-contact"); DB.contacts=DB.contacts.filter(function(x){return x.id!==ctid;}); save(); renderAll(); return; }
+      var gtp = e.target.closest("[data-goto-payroll]"); if(gtp){ switchView("payroll"); return; }
       var ga = e.target.closest("[data-goal-add]"); if(ga){ var gid = ga.getAttribute("data-goal-add");
         openSimpleForm(L("بچت میں رقم جمع کریں","Add to Savings"),
           field(L("رقم (روپے)","Amount (Rs)"), '<input type="number" id="gAmt" min="0" step="any" placeholder="0" />') + field(L("تاریخ","Date"), '<input type="date" id="gDate" value="'+todayStr()+'" />'),
@@ -1648,8 +1918,61 @@
       DB = blankDB(); save(); ledgerParty = null; renderAll(); toast(L("تمام ڈیٹا ختم ہو گیا","All data deleted")); $("wipeMsg").textContent = ""; this.textContent = L("تمام ڈیٹا ختم کریں","Delete All Data"); wipeArm = false;
     });
 
+    /* ---------- Payroll / Cards / Calendar / Directory wiring ---------- */
+    if($("payMonth")){ $("payMonth").value = curMonth(); $("payMonth").addEventListener("change", renderPayroll); }
+    if($("addStaffBtn")) $("addStaffBtn").addEventListener("click", function(){
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      openSimpleForm(L("نیا ملازم شامل کریں","Add New Employee"),
+        field(L("نام","Name"), '<input type="text" id="sName" placeholder="'+L("ملازم کا نام","Employee name")+'" />') +
+        field(L("شعبہ","Department"), '<select id="sDept">'+DEPTS.map(function(d){return '<option>'+d+'</option>';}).join("")+'</select>') +
+        field(L("فون (اختیاری)","Phone (optional)"), '<input type="text" id="sPhone" placeholder="03xx-xxxxxxx" />') +
+        field(L("ماہانہ تنخواہ (روپے)","Monthly Salary (Rs)"), '<input type="number" id="sSalary" min="0" step="any" placeholder="0" />') +
+        field(L("حالت","Status"), '<select id="sStatus"><option value="active">'+L("فعال","Active")+'</option><option value="onboarding">'+L("آن بورڈنگ","Onboarding")+'</option><option value="leave">'+L("رخصت پر","On Leave")+'</option></select>') +
+        field(L("شمولیت کی تاریخ","Joining Date"), '<input type="date" id="sJoin" value="'+todayStr()+'" />'),
+        function(){ var nm=$("sName").value.trim(); if(!nm){ toast(L("نام لکھیں","Enter a name")); return; } var sal=Number($("sSalary").value)||0; if(!DB.staff) DB.staff=[]; DB.staff.push({id:uid(), bookId:curBook().id, name:nm, dept:$("sDept").value, phone:$("sPhone").value.trim(), salary:sal, status:$("sStatus").value, joinDate:$("sJoin").value||todayStr()}); save(); closeSheet(); renderAll(); toast(L("ملازم شامل ہو گیا","Employee added")); });
+    });
+    if($("payAllBtn")) $("payAllBtn").addEventListener("click", function(){
+      var pm=($("payMonth")&&$("payMonth").value)||curMonth(); var unpaid=bookStaff().filter(function(s){return !staffPaid(s.id, pm);});
+      if(!unpaid.length){ toast(L("اس مہینے سب کی تنخواہ ادا ہے یا کوئی ملازم نہیں","Everyone is paid for this month, or there is no staff")); return; }
+      confirmDo(L("سب ملازمین کی تنخواہ ادا کر دیں؟ کل: ","Pay all staff? Total: ")+fmt(unpaid.reduce(function(s,x){return s+(Number(x.salary)||0);},0)), function(){ unpaid.forEach(function(s){ var b=curBook(); if(!DB.payroll) DB.payroll=[]; DB.payroll.push({id:uid(), bookId:b.id, staffId:s.id, month:pm, amount:Number(s.salary)||0, date:todayStr()}); DB.txns.push({id:uid(), bookId:b.id, kind:"expense", amount:Number(s.salary)||0, category:"تنخواہ", party:s.name, date:todayStr(), method:"بینک", note:L("تنخواہ ","Salary ")+pm, author:(curMember()||{}).name||L("مالک","Owner")}); }); save(); renderAll(); toast(L("تمام تنخواہیں ادا ہو گئیں","All salaries paid")); });
+    });
+    if($("addCardBtn")) $("addCardBtn").addEventListener("click", function(){
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      openSimpleForm(L("نیا کارڈ جاری کریں","Issue New Card"),
+        field(L("کارڈ کا نام / شعبہ","Card Name / Department"), '<input type="text" id="cName" placeholder="'+L("مثلاً: سیلز، کیفے، آپریشنز، مارکیٹنگ","e.g. Sales, Cafe, Operations, Marketing")+'" />') +
+        field(L("کارڈ حامل","Card Holder"), '<input type="text" id="cHolder" placeholder="'+L("جس کے پاس کارڈ رہے گا","Who holds the card")+'" />') +
+        field(L("ماہانہ حد (روپے)","Monthly Limit (Rs)"), '<input type="number" id="cLimit" min="0" step="any" placeholder="50000" />') +
+        field(L("آخری 4 ہندسے","Last 4 Digits"), '<input type="text" id="cLast4" maxlength="4" placeholder="1234" />'),
+        function(){ var nm=$("cName").value.trim(); if(!nm){ toast(L("کارڈ کا نام لکھیں","Enter card name")); return; } if(!DB.cards) DB.cards=[]; var l4=($("cLast4").value.trim()||String(1000+((DB.cardSeq||1001)%9000))); DB.cardSeq=(DB.cardSeq||1001)+1; DB.cards.push({id:uid(), bookId:curBook().id, name:nm, holder:$("cHolder").value.trim(), limit:Number($("cLimit").value)||0, last4:l4, frozen:false}); save(); closeSheet(); renderAll(); toast(L("کارڈ جاری ہو گیا","Card issued")); });
+    });
+    if($("calPrev")) $("calPrev").addEventListener("click", function(){ calCursor.m--; if(calCursor.m<0){calCursor.m=11; calCursor.y--;} renderCalendar(); });
+    if($("calNext")) $("calNext").addEventListener("click", function(){ calCursor.m++; if(calCursor.m>11){calCursor.m=0; calCursor.y++;} renderCalendar(); });
+    if($("addEventBtn")) $("addEventBtn").addEventListener("click", function(){
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      openSimpleForm(L("نیا ایونٹ","New Event"),
+        field(L("عنوان","Title"), '<input type="text" id="eTitle" placeholder="'+L("مثلاً: تنخواہ کی ادائیگی، میٹنگ، سپلائر وزٹ","e.g. Payroll day, meeting, supplier visit")+'" />') +
+        field(L("تاریخ","Date"), '<input type="date" id="eDate" value="'+(calSelected||todayStr())+'" />') +
+        field(L("وقت (اختیاری)","Time (optional)"), '<input type="time" id="eTime" />') +
+        field(L("نوٹ (اختیاری)","Note (optional)"), '<input type="text" id="eNote" />'),
+        function(){ var tt=$("eTitle").value.trim(); if(!tt){ toast(L("عنوان لکھیں","Enter a title")); return; } if(!DB.events) DB.events=[]; var dt=$("eDate").value||todayStr(); DB.events.push({id:uid(), bookId:curBook().id, title:tt, date:dt, time:$("eTime").value||"", note:$("eNote").value.trim()}); calSelected=dt; var dd=new Date(dt); calCursor={y:dd.getFullYear(), m:dd.getMonth()}; save(); closeSheet(); renderAll(); toast(L("ایونٹ شامل ہو گیا","Event added")); });
+    });
+    if($("addContactBtn")) $("addContactBtn").addEventListener("click", function(){
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      openSimpleForm(L("نیا رابطہ","New Contact"),
+        field(L("نام","Name"), '<input type="text" id="ctName" placeholder="'+L("نام لکھیں","Enter name")+'" />') +
+        field(L("قسم","Type"), '<select id="ctKind"><option>'+L("سپلائر","Supplier")+'</option><option>'+L("گاہک","Customer")+'</option><option>'+L("رابطہ","Contact")+'</option><option>'+L("ملازم","Employee")+'</option></select>') +
+        field(L("شعبہ","Department"), '<select id="ctDept">'+DEPTS.map(function(d){return '<option>'+d+'</option>';}).join("")+'</select>') +
+        field(L("فون","Phone"), '<input type="text" id="ctPhone" placeholder="03xx-xxxxxxx" />') +
+        field(L("نوٹ (اختیاری)","Note (optional)"), '<input type="text" id="ctNote" />'),
+        function(){ var nm=$("ctName").value.trim(); if(!nm){ toast(L("نام لکھیں","Enter a name")); return; } if(!DB.contacts) DB.contacts=[]; DB.contacts.push({id:uid(), bookId:curBook().id, name:nm, kind:$("ctKind").value, dept:$("ctDept").value, phone:$("ctPhone").value.trim(), note:$("ctNote").value.trim(), status:"active"}); save(); closeSheet(); renderAll(); toast(L("رابطہ شامل ہو گیا","Contact added")); });
+    });
+    ["dirSearch","dirFilter","dirStatus"].forEach(function(id){ var el=document.getElementById(id); if(el){ el.addEventListener("input", renderDirectory); el.addEventListener("change", renderDirectory); } });
+    /* live clock — dashboard feels alive */
+    function tickClock(){ var el=document.getElementById("liveClock"); if(el){ el.textContent = new Date().toLocaleTimeString(DB.lang==="en"?"en-GB":"ur-PK",{hour:"2-digit",minute:"2-digit",second:"2-digit"}); } }
+    tickClock(); setInterval(tickClock, 1000);
+
     /* ---------- init ---------- */
-    if(!DB.budgets) DB.budgets=[]; if(!DB.quotations) DB.quotations=[]; if(!DB.trash) DB.trash=[]; if(!DB.quoteSeq) DB.quoteSeq=1001; if(!DB.lang) DB.lang="ur"; purgeTrash();
+    if(!DB.budgets) DB.budgets=[]; if(!DB.quotations) DB.quotations=[]; if(!DB.trash) DB.trash=[]; if(!DB.staff) DB.staff=[]; if(!DB.cards) DB.cards=[]; if(!DB.events) DB.events=[]; if(!DB.contacts) DB.contacts=[]; if(!DB.payroll) DB.payroll=[]; if(!DB.quoteSeq) DB.quoteSeq=1001; if(!DB.cardSeq) DB.cardSeq=1001; if(!DB.lang) DB.lang="ur"; purgeTrash();
     if(!DB.session.bookId && DB.books.length) DB.session.bookId = DB.books[0].id;
     if(!DB.session.memberId && DB.members.length){ var ow = DB.members.find(function(m){return m.role==="owner";}); if(ow) DB.session.memberId = ow.id; }
     save();
