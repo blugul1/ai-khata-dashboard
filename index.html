@@ -248,18 +248,31 @@
       .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:.35rem;vertical-align:middle}
       .receipt-thumb{width:44px;height:44px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
       .kpi-note{font-size:.85rem;color:var(--ink2)}
+      /* ---------- WhatsApp share + more menu + PDF stage ---------- */
+      .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+      .btn svg{width:19px;height:19px;flex:0 0 auto}
+      .btn.wa{background:linear-gradient(135deg,rgba(6,84,47,.97) 0%,rgba(15,125,66,.93) 45%,rgba(28,165,90,.92) 100%);color:#fff;border-color:rgba(255,255,255,.55)}
+      .btn.wa:hover{filter:brightness(1.08) saturate(1.05)}
+      .more-btn{display:none}
+      .more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:.4rem}
+      .more-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:82px;padding:.6rem .3rem;border-radius:20px;border:1px solid var(--glass-edge);background:var(--btn-glass);color:var(--ink);font-size:1rem;font-weight:600;line-height:1.7;box-shadow:0 7px 18px rgba(11,30,63,.10),inset 0 1.5px 1px rgba(255,255,255,.85);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);transition:transform .18s ease,box-shadow .18s ease}
+      .more-tile svg{width:26px;height:26px}
+      .more-tile:active{transform:scale(.96)}
+      .more-tile.active{background:var(--btn-primary);color:#fff;border-color:rgba(255,255,255,.5);box-shadow:var(--btn-shadow)}
+      #pdfStage{position:fixed;left:-10000px;top:0;width:780px;background:#ffffff;color:#14202e;z-index:-1;pointer-events:none}
       /* ---------- responsive ---------- */
       @media(max-width:900px){.hero-grid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
       @media(max-width:760px){
         .app{flex-direction:column}
-        .sidebar{position:fixed;bottom:0;top:auto;left:0;right:0;width:100%;height:auto;flex-direction:row;align-items:center;padding:.45rem .5rem;z-index:50;overflow-x:auto;overflow-y:hidden;gap:.2rem;scrollbar-width:none}
-        .sidebar::-webkit-scrollbar{display:none}
+        .sidebar{position:fixed;bottom:0;top:auto;left:0;right:0;width:100%;height:auto;flex-direction:row;align-items:stretch;padding:.55rem .6rem calc(.55rem + env(safe-area-inset-bottom,0px));z-index:50;overflow:visible;gap:0;border-radius:26px 26px 0 0;box-shadow:0 -12px 34px rgba(8,48,46,.35), inset 0 1.5px 0 rgba(255,255,255,.35)}
         .sidebar .brandname,.sidebar .brandsub,.sidebar .spacer,.sidebar .bookbox,.sidebar .lang-toggle{display:none}
-        .sidebar nav{display:flex;flex-direction:row;gap:.15rem;flex:1;min-width:0;justify-content:space-between}
-        .navbtn{flex-direction:column;gap:0;font-size:.6rem;padding:.28rem .1rem;line-height:1.55;white-space:nowrap;width:auto;flex:1}
-        .navbtn svg{width:16px;height:16px}
-        .sidebar nav{gap:.05rem}
-        .main{padding-bottom:7rem}
+        .sidebar nav{display:flex;flex-direction:row;gap:.45rem;flex:1;min-width:0;align-items:stretch}
+        .sidebar nav .navbtn.nav-secondary{display:none}
+        .navbtn{flex-direction:column;align-items:center;justify-content:center;gap:.1rem;font-size:.84rem;font-weight:600;padding:.5rem .1rem .35rem;line-height:1.5;white-space:nowrap;width:auto;flex:1;min-height:66px;border-radius:18px}
+        .navbtn svg{width:25px;height:25px}
+        .navbtn.more-btn{display:flex}
+        .main{padding-bottom:9rem}
+        .toast{bottom:7.6rem}
         .mobile-book{display:block!important}
       }
       .mobile-book{display:none;margin-bottom:1rem}
@@ -368,12 +381,12 @@
         <!-- KHATA -->
         <section class="view" id="view-khata">
           <div class="card">
-            <div class="row between"><h2>کھاتہ: فریق وار حساب</h2><button class="btn" data-quick="udhaar">نیا ادھار لکھیں</button></div>
+            <div class="row between"><h2>کھاتہ: فریق وار حساب</h2><div class="row"><button class="btn wa" id="shareKhataBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 4 2.5 6.5 6.5 6.5l1-2-2.5-1-1 .8a7 7 0 0 1-2.2-2.2l.8-1L10.5 8z"/></svg><span>کھاتہ PDF واٹس ایپ پر بھیجیں</span></button><button class="btn" data-quick="udhaar">نیا ادھار لکھیں</button></div></div>
             <p class="kpi-note" data-i18n="khataNote">سبز کا مطلب ہے: اس فریق سے آپ کو رقم ملنی ہے۔ سرخ کا مطلب ہے: آپ نے اسے دینی ہے۔ کسی فریق پر ٹیپ کریں تو اس کا پورا لیجر کھل جائے گا۔ وکیل موڈ میں یہی کھاتہ کلائنٹ لیجر بن جاتا ہے، رقم صرف ریکارڈ کے طور پر رہتی ہے۔</p>
             <div id="partyBox"></div>
           </div>
           <div class="card" id="ledgerCard" style="display:none">
-            <div class="row between"><h2 id="ledgerTitle">لیجر</h2><button class="btn ghost small" id="ledgerClose">بند کریں</button></div>
+            <div class="row between"><h2 id="ledgerTitle">لیجر</h2><div class="row"><button class="btn wa small" id="ledgerShareBtn"><span>اس فریق کا کھاتہ واٹس ایپ (PDF)</span></button><button class="btn ghost small" id="ledgerClose">بند کریں</button></div></div>
             <div id="ledgerBox"></div>
           </div>
         </section>
@@ -438,7 +451,7 @@
         <section class="view" id="view-report">
           <div class="card">
             <div class="row between"><h2>ماہانہ رپورٹ</h2>
-              <div class="row"><input type="month" id="repMonth" /><button class="btn" id="repGo">رپورٹ بنائیں</button></div>
+              <div class="row"><input type="month" id="repMonth" /><button class="btn" id="repGo">رپورٹ بنائیں</button><button class="btn wa" id="shareReportBtn"><span>رپورٹ PDF واٹس ایپ پر بھیجیں</span></button></div>
             </div>
             <div id="reportBox"></div>
           </div>
@@ -564,6 +577,9 @@
       </div>
     </div>
     <div class="toast" id="toast"></div>
+    <div id="pdfStage" aria-hidden="true"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
     "use strict";
     /* ============================================================
@@ -779,7 +795,9 @@
         check:'<path d="M20 6L9 17l-5-5"/>',
         warn:'<path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17.5v.5"/>',
         info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5V8"/>',
-        wa:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 4 2.5 6.5 6.5 6.5l1-2-2.5-1-1 .8a7 7 0 0 1-2.2-2.2l.8-1L10.5 8z"/>'
+        wa:'<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 4 2.5 6.5 6.5 6.5l1-2-2.5-1-1 .8a7 7 0 0 1-2.2-2.2l.8-1L10.5 8z"/>',
+        more:'<circle cx="5" cy="12" r="1.9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.9" fill="currentColor" stroke="none"/>',
+        share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/>'
       };
       return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[name]||p.info)+'</svg>';
     }
@@ -817,10 +835,16 @@
     }
 
     /* ---------- renders ---------- */
+    var NAV_PRIMARY = {dashboard:1, khata:1, business:1, report:1};
     function renderNav(){
       NAV = getNAV();
-      $("mainNav").innerHTML = NAV.map(function(n){ return '<button class="navbtn'+(curView===n.id?" active":"")+'" data-nav="'+n.id+'">'+icon(n.ic)+'<span>'+n.label+'</span></button>'; }).join("");
+      $("mainNav").innerHTML = NAV.map(function(n){ return '<button class="navbtn'+(curView===n.id?" active":"")+(NAV_PRIMARY[n.id]?" is-primary":" nav-secondary")+'" data-nav="'+n.id+'">'+icon(n.ic)+'<span>'+n.label+'</span></button>'; }).join("") +
+        '<button class="navbtn more-btn" id="moreNavBtn" type="button">'+icon("more")+'<span>'+L("مزید","More")+'</span></button>';
       document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-"+curView); });
+    }
+    function openMoreMenu(){
+      openSheet(L("تمام حصے","All Sections"),
+        '<div class="more-grid">' + NAV.map(function(n){ return '<button class="more-tile'+(curView===n.id?" active":"")+'" data-nav="'+n.id+'">'+icon(n.ic)+'<span>'+n.label+'</span></button>'; }).join("") + '</div>');
     }
     function renderBookSelectors(){
       var opts = DB.books.map(function(b){ return '<option value="'+b.id+'"'+(curBook()&&b.id===curBook().id?" selected":"")+'>'+esc(b.name)+'</option>'; }).join("");
@@ -968,7 +992,7 @@
         (txns.length ? '<h3 style="margin-top:.6rem">'+L("تمام اندراج","All Entries")+'</h3>' + txns.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(x){return txnRow(x,false);}).join("") : "");
     }
     function renderSettings(){
-      var fb=$("featBox"); if(fb){ var feats = DB.lang==="en" ? ["Party Khata Ledger (You Gave / You Got)","Sales, Purchases & Invoices","Stock / Inventory with Low-Stock & Expiry Alerts","Trial Balance Report","Bank Book (Bank, JazzCash, Easypaisa, Raast)","Monthly Budget vs Actual","Quotations","Property Installments & Progress","Savings Goals & Kids Savings","To-Do, Alarms & Reminders","Free AI Advisor & What-If Calculator","WhatsApp Payment Reminders","Bank CSV Import","Excel (.xls) & CSV Export","PDF-ready Monthly Report & Print","Backup & Restore","Recycle Bin — restore within 14 days","Owner / Staff Roles with PIN","Receipt Photo with Entry","Urdu / English — RTL / LTR"] : ["فریق وار کھاتہ لیجر (دیا / لیا)","فروخت، خریداری اور انوائس","اسٹاک، کم اسٹاک اور میعاد ختم الرٹ","ٹرائل بیلنس رپورٹ","بینک بک (بینک، JazzCash، Easypaisa، Raast)","ماہانہ بجٹ بمقابلہ اصل خرچ","کوٹیشن بنانا","جائیداد اقساط اور پروگریس","بچت ہدف اور بچوں کی بچت","ٹو ڈو، الارم اور یاددہانی","مفت AI مشیر اور واٹ اِف کیلکولیٹر","واٹس ایپ ادائیگی یاددہانی","بینک CSV درآمد","Excel (.xls) اور CSV ایکسپورٹ","ماہانہ رپورٹ اور پرنٹ","بیک اپ اور بحالی","ری سائیکل بن — 14 دن میں واپسی","مالک / ملازم کردار PIN کے ساتھ","اندراج کے ساتھ رسید کی تصویر","اردو / انگریزی — RTL / LTR"];
+      var fb=$("featBox"); if(fb){ var feats = DB.lang==="en" ? ["Party Khata Ledger (You Gave / You Got)","Sales, Purchases & Invoices","Stock / Inventory with Low-Stock & Expiry Alerts","Trial Balance Report","Bank Book (Bank, JazzCash, Easypaisa, Raast)","Monthly Budget vs Actual","Quotations","Property Installments & Progress","Savings Goals & Kids Savings","To-Do, Alarms & Reminders","Free AI Advisor & What-If Calculator","WhatsApp Payment Reminders","Khata Statement PDF Sharing on WhatsApp","Bank CSV Import","Excel (.xls) & CSV Export","PDF-ready Monthly Report & Print","Backup & Restore","Recycle Bin — restore within 14 days","Owner / Staff Roles with PIN","Receipt Photo with Entry","Urdu / English — RTL / LTR"] : ["فریق وار کھاتہ لیجر (دیا / لیا)","فروخت، خریداری اور انوائس","اسٹاک، کم اسٹاک اور میعاد ختم الرٹ","ٹرائل بیلنس رپورٹ","بینک بک (بینک، JazzCash، Easypaisa، Raast)","ماہانہ بجٹ بمقابلہ اصل خرچ","کوٹیشن بنانا","جائیداد اقساط اور پروگریس","بچت ہدف اور بچوں کی بچت","ٹو ڈو، الارم اور یاددہانی","مفت AI مشیر اور واٹ اِف کیلکولیٹر","واٹس ایپ ادائیگی یاددہانی","کھاتہ اسٹیٹمنٹ PDF واٹس ایپ پر شئیر","بینک CSV درآمد","Excel (.xls) اور CSV ایکسپورٹ","ماہانہ رپورٹ اور پرنٹ","بیک اپ اور بحالی","ری سائیکل بن — 14 دن میں واپسی","مالک / ملازم کردار PIN کے ساتھ","اندراج کے ساتھ رسید کی تصویر","اردو / انگریزی — RTL / LTR"];
         fb.innerHTML='<div class="feature-grid">'+feats.map(function(f){return '<div class="advice" style="margin:0"><span class="ic" style="color:var(--good)">'+icon("check")+'</span><div style="font-size:.9rem;line-height:1.7">'+esc(f)+'</div></div>';}).join("")+'</div>'; }
 
       $("bookList").innerHTML = DB.books.length ? DB.books.map(function(b){ return '<div class="txn"><div class="t-main"><div class="t-title">'+esc(b.name)+'</div><div class="t-meta">'+esc(bookTypeLabel(b.type))+'</div></div><button class="btn ghost small" data-del-book="'+b.id+'">'+L("حذف","Delete")+'</button></div>'; }).join("") : '<p class="empty">'+L("ابھی کوئی کھاتہ نہیں۔ نیچے سے پہلا کھاتہ بنائیں۔","No books yet. Create your first book below.")+'</p>';
@@ -1065,6 +1089,163 @@
     function moveToTrash(type, obj, label){ if(!DB.trash) DB.trash=[]; DB.trash.push({id:uid(), type:type, label:label||type, data:obj, deletedAt:todayStr(), bookId:obj.bookId|| (curBook()?curBook().id:null)}); }
     function restoreTrash(id){ var tr=(DB.trash||[]).find(function(x){return x.id===id;}); if(!tr) return; var d=tr.data; var map={txn:"txns",item:"items",plot:"plots",goal:"goals",todo:"todos",budget:"budgets",quotation:"quotations",book:"books",member:"members"}; var coll=map[tr.type]; if(coll && d){ DB[coll].push(d); } DB.trash=DB.trash.filter(function(x){return x.id!==id;}); save(); renderAll(); toast(L("واپس آ گیا","Restored")); }
 
+    /* ---------- WhatsApp sharing: khata statement as PDF ---------- */
+    function statementData(scope, partyName, monthVal){
+      var b = curBook(); var all = allBookTxns().slice().sort(function(a,c){return a.date<c.date?-1:1;});
+      var tAll = totals(allBookTxns());
+      var rows = all, title = "", sub = "";
+      if(scope==="party" && partyName){
+        rows = all.filter(function(x){return x.party===partyName;});
+        var pb = partyBalances(allBookTxns()).find(function(p){return p.name===partyName;});
+        var recv = pb?pb.recv:0, pay = pb?pb.pay:0, net = recv-pay;
+        title = L("کھاتہ اسٹیٹمنٹ — ","Khata Statement — ") + partyName;
+        sub = net>0 ? (L("کل ملنا ہے: ","Total to receive: ")+fmt(net)) : (net<0 ? (L("کل دینا ہے: ","Total to pay: ")+fmt(-net)) : L("حساب برابر ہے، کچھ باقی نہیں","Account is settled — nothing outstanding"));
+        return {book:(b?b.name:""), title:title, sub:sub, rows:rows,
+          summary:[[L("ادھار دیا (کل)","Credit Given (total)"), fmt(rows.filter(function(x){return x.kind==="udhaar_out";}).reduce(function(s,x){return s+(Number(x.amount)||0);},0))],
+                   [L("وصولی (کل)","Received (total)"), fmt(rows.filter(function(x){return x.kind==="udhaar_in";}).reduce(function(s,x){return s+(Number(x.amount)||0);},0))],
+                   [L("ادھار لیا (کل)","Credit Taken (total)"), fmt(rows.filter(function(x){return x.kind==="loan_in";}).reduce(function(s,x){return s+(Number(x.amount)||0);},0))],
+                   [L("واپسی (کل)","Repaid (total)"), fmt(rows.filter(function(x){return x.kind==="loan_out";}).reduce(function(s,x){return s+(Number(x.amount)||0);},0))],
+                   [L("باقی","Balance"), fmt(Math.abs(net)) + (net>0?L(" (ملنا ہے)"," (to receive)"):net<0?L(" (دینا ہے)"," (to pay)"):"")]]};
+      }
+      if(scope==="month"){
+        var mv = monthVal || curMonth();
+        rows = all.filter(function(x){return monthOf(x.date)===mv;});
+        var mIn=0,mOut=0,mProfit=0;
+        rows.forEach(function(x){ var a=Number(x.amount)||0; if(x.kind==="income"||x.kind==="sale") mIn+=a; if(x.kind==="expense"||x.kind==="purchase") mOut+=a; if(x.kind==="sale") mProfit+=Number(x.profit)||0; if(x.kind==="income") mProfit+=a; if(x.kind==="expense") mProfit-=a; });
+        title = L("ماہانہ رپورٹ — ","Monthly Report — ") + mv;
+        sub = L("آمدن ","Income ") + fmt(mIn) + L(" · خرچ "," · Expense ") + fmt(mOut) + L(" · منافع "," · Profit ") + fmt(mProfit);
+        return {book:(b?b.name:""), title:title, sub:sub, rows:rows,
+          summary:[[L("آمدن","Income"), fmt(mIn)],[L("خرچ","Expense"), fmt(mOut)],[L("منافع","Profit"), fmt(mProfit)],[L("کل بیلنس (اب تک)","Total Balance (to date)"), fmt(tAll.balance)],[L("وصول کرنا ہے","To Receive"), fmt(tAll.recv)],[L("دینا ہے","To Pay"), fmt(tAll.pay)]]};
+      }
+      title = L("پورا کھاتہ — حساب کتاب","Full Khata — Statement of Account");
+      sub = L("کل بیلنس ","Total Balance ") + fmt(tAll.balance) + L(" · وصول کرنا ہے "," · To Receive ") + fmt(tAll.recv) + L(" · دینا ہے "," · To Pay ") + fmt(tAll.pay);
+      var parties = partyBalances(allBookTxns());
+      return {book:(b?b.name:""), title:title, sub:sub, rows:rows, parties:parties,
+        summary:[[L("کل بیلنس","Total Balance"), fmt(tAll.balance)],[L("وصول کرنا ہے","To Receive"), fmt(tAll.recv)],[L("دینا ہے","To Pay"), fmt(tAll.pay)],[L("اس ماہ آمدن","This Month Income"), fmt(tAll.monthIn)],[L("اس ماہ خرچ","This Month Expense"), fmt(tAll.monthOut)],[L("اس ماہ منافع","This Month Profit"), fmt(tAll.monthProfit)]]};
+    }
+    function statementText(d){
+      var lines = [];
+      lines.push("📒 " + (d.book||"AI Khata") + " — " + d.title);
+      lines.push(d.sub);
+      lines.push(L("تاریخ: ","Date: ") + todayStr());
+      lines.push("— — —");
+      d.summary.forEach(function(s){ lines.push(s[0] + ": " + s[1]); });
+      if(d.parties && d.parties.length){
+        lines.push("— — —");
+        d.parties.forEach(function(p){ var net=p.recv-p.pay; lines.push("• " + p.name + ": " + (net>0 ? L("ملنا ہے ","To receive ") + fmt(net) : net<0 ? L("دینا ہے ","To pay ") + fmt(-net) : L("برابر","Settled"))); });
+      }
+      if(d.rows.length){
+        lines.push("— — —");
+        lines.push(L("اندراج:","Entries:"));
+        d.rows.slice(-40).forEach(function(x){ var inAmt = !!IN_KINDS[x.kind]; lines.push(x.date + " · " + kindLabel(x.kind) + (x.party?" · "+x.party:"") + (x.itemName?" · "+x.itemName:"") + " · " + (inAmt?"+":"−") + fmt(x.amount).replace("-","")); });
+        if(d.rows.length>40) lines.push(L("… مکمل تفصیل PDF میں ہے","… full detail is in the PDF"));
+      }
+      lines.push("— — —");
+      lines.push(L("یہ خلاصہ AI کھاتہ ڈیش بورڈ سے بھیجا گیا ہے۔ مکمل حساب PDF فائل میں منسلک ہے۔","Sent from AI Khata Dashboard. The full statement is attached as a PDF file."));
+      return lines.join("\n");
+    }
+    function statementHTML(d){
+      var dirAttr = DB.lang==="en" ? 'dir="ltr"' : 'dir="rtl"';
+      var thS = 'style="padding:8px 10px;border:1px solid #cfd8e3;background:#0c3f3c;color:#fff;font-size:14px;text-align:'+(DB.lang==="en"?"left":"right")+'"';
+      var tdS = 'style="padding:7px 10px;border:1px solid #dbe3ec;font-size:14px"';
+      var tdN = 'style="padding:7px 10px;border:1px solid #dbe3ec;font-size:14px;font-family:sans-serif;font-weight:700;direction:ltr;unicode-bidi:embed"';
+      var sumRows = d.summary.map(function(s){ return '<tr><td '+tdS+'>'+esc(s[0])+'</td><td '+tdN+'>'+esc(s[1])+'</td></tr>'; }).join("");
+      var partyRows = "";
+      if(d.parties && d.parties.length){
+        partyRows = '<h3 style="margin:18px 0 8px;font-size:17px">'+L("فریق وار خلاصہ","Party-wise Summary")+'</h3><table style="width:100%;border-collapse:collapse"><thead><tr><th '+thS+'>'+L("فریق","Party")+'</th><th '+thS+'>'+L("ملنا ہے","To Receive")+'</th><th '+thS+'>'+L("دینا ہے","To Pay")+'</th><th '+thS+'>'+L("خالص","Net")+'</th></tr></thead><tbody>' +
+          d.parties.map(function(p){ var net=p.recv-p.pay; return '<tr><td '+tdS+'><b>'+esc(p.name)+'</b></td><td '+tdN+'>'+fmt(p.recv)+'</td><td '+tdN+'>'+fmt(p.pay)+'</td><td '+tdN+'>'+(net>0?fmt(net):net<0?"−"+fmt(-net):fmt(0))+'</td></tr>'; }).join("") + '</tbody></table>';
+      }
+      var txnRows = d.rows.length ? '<h3 style="margin:18px 0 8px;font-size:17px">'+L("تمام اندراج","All Entries")+' ('+d.rows.length+')</h3><table style="width:100%;border-collapse:collapse"><thead><tr><th '+thS+'>'+L("تاریخ","Date")+'</th><th '+thS+'>'+L("قسم","Type")+'</th><th '+thS+'>'+L("فریق / تفصیل","Party / Detail")+'</th><th '+thS+'>'+L("رقم","Amount")+'</th></tr></thead><tbody>' +
+        d.rows.map(function(x){ var inAmt=!!IN_KINDS[x.kind]; var det=[x.party||"", x.itemName||"", x.plotName||"", x.note||""].filter(Boolean).join(" · "); return '<tr><td '+tdS+'>'+esc(x.date)+'</td><td '+tdS+'>'+esc(kindLabel(x.kind))+'</td><td '+tdS+'>'+esc(det)+'</td><td '+tdN+'>'+(inAmt?"+":"−")+" "+fmt(x.amount).replace("-","")+'</td></tr>'; }).join("") + '</tbody></table>'
+        : '<p style="font-size:15px;color:#52637a;margin-top:14px">'+L("اس حصے میں کوئی اندراج نہیں۔","No entries in this section.")+'</p>';
+      return '<div '+dirAttr+' style="font-family:\'Noto Nastaliq Urdu\',\'Noto Naskh Arabic\',serif;line-height:2;padding:36px 40px;background:#fff">' +
+        '<div style="border-bottom:3px solid #0c3f3c;padding-bottom:10px;margin-bottom:14px"><div style="font-size:24px;font-weight:700;color:#0c3f3c">'+esc(d.book||"AI Khata")+'</div>' +
+        '<div style="font-size:19px;font-weight:700">'+esc(d.title)+'</div>' +
+        '<div style="font-size:14px;color:#52637a">'+L("تیار کردہ: ","Generated: ")+todayStr()+' · AI Khata Dashboard</div></div>' +
+        '<div style="font-size:16px;background:#eef6f4;border:1px solid #cfe6df;border-radius:10px;padding:8px 14px;margin-bottom:6px">'+esc(d.sub)+'</div>' +
+        '<table style="width:100%;border-collapse:collapse;margin-top:10px"><tbody>'+sumRows+'</tbody></table>' +
+        partyRows + txnRows +
+        '<p style="margin-top:20px;font-size:13px;color:#52637a;border-top:1px solid #dbe3ec;padding-top:8px">'+L("یہ اسٹیٹمنٹ AI کھاتہ ڈیش بورڈ میں محفوظ اندراج سے خودکار طور پر تیار کی گئی ہے۔","This statement was generated automatically from the entries saved in AI Khata Dashboard.")+'</p></div>';
+    }
+    function makeKhataPDF(d){
+      return new Promise(function(resolve, reject){
+        if(typeof html2canvas==="undefined" || typeof window.jspdf==="undefined"){ reject(new Error("libs")); return; }
+        var stage = $("pdfStage");
+        stage.innerHTML = statementHTML(d);
+        var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+        fontsReady.then(function(){ return new Promise(function(r){ setTimeout(r, 60); }); }).then(function(){
+          return html2canvas(stage.firstElementChild || stage, {scale:2, backgroundColor:"#ffffff", logging:false});
+        }).then(function(canvas){
+          var jsPDF = window.jspdf.jsPDF;
+          var pdf = new jsPDF("p","mm","a4");
+          var pageW = 210, pageH = 297;
+          var imgH = canvas.height * pageW / canvas.width;
+          var img = canvas.toDataURL("image/jpeg", 0.92);
+          var left = imgH, pos = 0;
+          pdf.addImage(img, "JPEG", 0, pos, pageW, imgH);
+          left -= pageH;
+          while(left > 0){ pos = left - imgH; pdf.addPage(); pdf.addImage(img, "JPEG", 0, pos, pageW, imgH); left -= pageH; }
+          resolve(pdf.output("blob"));
+        }).catch(reject);
+      });
+    }
+    function pdfFileName(scope){
+      var b = curBook(); var base = (b && b.name ? b.name : "khata").replace(/[\\/:*?"<>|\s]+/g,"-");
+      return base + "-" + scope + "-" + todayStr() + ".pdf";
+    }
+    function shareKhataPDF(scope, partyName, monthVal){
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      var d = statementData(scope, partyName, monthVal);
+      var txt = statementText(d);
+      toast(L("PDF بن رہا ہے…","Building PDF…"));
+      makeKhataPDF(d).then(function(blob){
+        var fname = pdfFileName(scope==="party" ? "statement" : scope);
+        var file = null;
+        try{ file = new File([blob], fname, {type:"application/pdf"}); }catch(e){ file = null; }
+        if(file && navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+          navigator.share({files:[file], title:d.title, text:txt}).then(function(){ closeSheet(); toast(L("بھیج دیا گیا","Shared")); }).catch(function(){ /* user cancelled */ });
+        } else {
+          downloadBlob(fname, blob);
+          toast(L("PDF ڈاؤن لوڈ ہو گیا۔ اب واٹس ایپ کھول کر یہ PDF فائل منسلک کر کے بھیج دیں۔","PDF downloaded. Now open WhatsApp and attach this PDF file to send it."));
+        }
+      }).catch(function(){
+        toast(L("PDF نہیں بن سکا — تحریری خلاصہ واٹس ایپ پر بھیج رہے ہیں","Could not build the PDF — sending the text summary on WhatsApp instead"));
+        window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
+      });
+    }
+    function downloadKhataPDF(scope, partyName, monthVal){
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      var d = statementData(scope, partyName, monthVal);
+      toast(L("PDF بن رہا ہے…","Building PDF…"));
+      makeKhataPDF(d).then(function(blob){ downloadBlob(pdfFileName(scope==="party" ? "statement" : scope), blob); toast(L("PDF ڈاؤن لوڈ ہو گیا","PDF downloaded")); })
+      .catch(function(){ toast(L("PDF نہیں بن سکا، انٹرنیٹ چیک کر کے دوبارہ کوشش کریں","Could not build the PDF — check your connection and try again")); });
+    }
+    function openShareSheet(preset){
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      var parties = partyBalances(allBookTxns());
+      var opts = '<option value="__all__">'+L("پورا کھاتہ (تمام فریق)","Full Khata (all parties)")+'</option>' +
+        '<option value="__month__">'+L("اس ماہ کی رپورٹ","This Month's Report")+'</option>' +
+        parties.map(function(p){ return '<option value="'+esc(p.name)+'"'+(preset===p.name?" selected":"")+'>'+esc(p.name)+'</option>'; }).join("");
+      if(preset==="__month__") opts = opts.replace('value="__month__"', 'value="__month__" selected');
+      openSheet(L("کھاتہ واٹس ایپ پر بھیجیں (PDF)","Share Khata on WhatsApp (PDF)"),
+        '<div class="fgrid">' +
+        field(L("کیا بھیجنا ہے؟","What to share?"), '<select id="shScope">'+opts+'</select>', true) +
+        field(L("مہینہ (رپورٹ کے لیے)","Month (for report)"), '<input type="month" id="shMonth" value="'+curMonth()+'" />') +
+        '</div>' +
+        '<p class="kpi-note" id="shPreview"></p>' +
+        '<button class="btn wa" id="shWaBtn" style="width:100%;margin-top:.5rem;font-size:1.05rem;padding:.55rem 1rem">'+icon("wa")+'<span>'+L("PDF بنا کر واٹس ایپ پر بھیجیں","Build PDF & Share on WhatsApp")+'</span></button>' +
+        '<div class="row" style="margin-top:.6rem"><button class="btn ghost" id="shPdfBtn" style="flex:1">'+L("صرف PDF ڈاؤن لوڈ کریں","Download PDF Only")+'</button><button class="btn ghost" id="shTextBtn" style="flex:1">'+L("تحریری خلاصہ واٹس ایپ پر","Text Summary on WhatsApp")+'</button></div>' +
+        '<p class="kpi-note" style="margin-top:.6rem">'+L("فون پر PDF براہِ راست واٹس ایپ میں منسلک ہو کر کھلے گا۔ جہاں براہِ راست منسلک ممکن نہ ہو، PDF پہلے ڈاؤن لوڈ ہوگا، پھر واٹس ایپ میں وہی فائل منسلک کر کے بھیج دیں۔","On a phone, the PDF opens attached directly in WhatsApp. Where direct attach is not possible, the PDF downloads first — then attach that same file in WhatsApp.")+'</p>');
+      function scopeOf(){ var v = $("shScope").value; if(v==="__all__") return {scope:"all"}; if(v==="__month__") return {scope:"month", month:$("shMonth").value||curMonth()}; return {scope:"party", party:v}; }
+      function updPreview(){ var s = scopeOf(); var d = statementData(s.scope, s.party, s.month); $("shPreview").textContent = d.title + " · " + d.rows.length + L(" اندراج · "," entries · ") + d.sub; }
+      $("shScope").addEventListener("change", updPreview);
+      $("shMonth").addEventListener("change", updPreview);
+      updPreview();
+      $("shWaBtn").addEventListener("click", function(){ var s = scopeOf(); shareKhataPDF(s.scope, s.party, s.month); });
+      $("shPdfBtn").addEventListener("click", function(){ var s = scopeOf(); downloadKhataPDF(s.scope, s.party, s.month); });
+      $("shTextBtn").addEventListener("click", function(){ var s = scopeOf(); var d = statementData(s.scope, s.party, s.month); window.open("https://wa.me/?text=" + encodeURIComponent(statementText(d)), "_blank"); });
+    }
+
     /* ---------- Language / i18n ---------- */
     var I18N = {
       brandsub:{ur:"مکمل اکاؤنٹنٹ کا متبادل · ذاتی، کاروبار، جائیداد", en:"Full accountant alternative · Personal, Business, Property"},
@@ -1096,7 +1277,8 @@
       ["جائیداد اور اقساط","Property & Installments"],["نیا پلاٹ شامل کریں","Add Plot"],["AI مشیر","AI Advisor"],["واٹ اِف کیلکولیٹر","What-If Calculator"],["الارم اور یاددہانی","Alarms & Reminders"],
       ["ٹو ڈو اور یاددہانی","To-Do & Reminders"],["شامل کریں","Add"],["بچت کے ہدف","Savings Goals"],["نیا ہدف بنائیں","New Goal"],["ماہانہ رپورٹ","Monthly Report"],["رپورٹ بنائیں","Generate Report"],["بینک اسٹیٹمنٹ درآمد (CSV)","Import Bank Statement (CSV)"],["نمونہ شکل دیکھیں","See Sample Format"],
       ["کھاتے (بکس)","Books"],["افراد اور کردار","People & Roles"],["بیک اپ","Backup"],["بیک اپ ڈاؤن لوڈ کریں","Download Backup"],["بیک اپ درآمد کریں","Import Backup"],["خطرے کا حصہ","Danger Zone"],["تمام ڈیٹا ختم کریں","Delete All Data"],["کھاتہ بنائیں","Create Book"],["فرد شامل کریں","Add Person"],["صارف بدلیں","Switch User"],["کھاتہ (بک)","Book"],["بند کریں","Close"],["لیجر","Ledger"],
-      ["بنائیں","Create"],["دیکھیں","View"],["اندراج","Entry"],["نئی کوٹیشن بنائیں","Create New Quotation"],["بجٹ لگائیں","Set Budget"],["بن خالی کریں","Empty Bin"],["لین دین Excel","Transactions Excel"],["لین دین CSV","Transactions CSV"],["اسٹاک Excel","Stock Excel"],["اسٹاک CSV","Stock CSV"],["کھاتہ خلاصہ Excel","Khata Summary Excel"],["CSV ایکسپورٹ","CSV Export"],["Excel ایکسپورٹ","Excel Export"],["ماہانہ خرچ میں کمی:","Monthly expense cut:"],["اضافی ماہانہ آمدن:","Extra monthly income:"]
+      ["بنائیں","Create"],["دیکھیں","View"],["اندراج","Entry"],["نئی کوٹیشن بنائیں","Create New Quotation"],["بجٹ لگائیں","Set Budget"],["بن خالی کریں","Empty Bin"],["لین دین Excel","Transactions Excel"],["لین دین CSV","Transactions CSV"],["اسٹاک Excel","Stock Excel"],["اسٹاک CSV","Stock CSV"],["کھاتہ خلاصہ Excel","Khata Summary Excel"],["CSV ایکسپورٹ","CSV Export"],["Excel ایکسپورٹ","Excel Export"],["ماہانہ خرچ میں کمی:","Monthly expense cut:"],["اضافی ماہانہ آمدن:","Extra monthly income:"],
+      ["کھاتہ PDF واٹس ایپ پر بھیجیں","Share Khata PDF on WhatsApp"],["اس فریق کا کھاتہ واٹس ایپ (PDF)","Share This Party's Khata (PDF)"],["رپورٹ PDF واٹس ایپ پر بھیجیں","Share Report PDF on WhatsApp"]
     ];
     function applyLanguage(){
       var lang = DB.lang||"ur"; var isEn = lang==="en";
@@ -1254,7 +1436,8 @@
 
     /* ---------- global events ---------- */
     document.addEventListener("click", function(e){
-      var nav = e.target.closest("[data-nav]"); if(nav){ switchView(nav.getAttribute("data-nav")); return; }
+      var mb = e.target.closest("#moreNavBtn"); if(mb){ openMoreMenu(); return; }
+      var nav = e.target.closest("[data-nav]"); if(nav){ closeSheet(); switchView(nav.getAttribute("data-nav")); return; }
       var q = e.target.closest("[data-quick]"); if(q){ openQuick(q.getAttribute("data-quick")); return; }
       var pc = e.target.closest("[data-party]"); if(pc && !e.target.closest("a")){ ledgerParty = pc.getAttribute("data-party"); renderKhata(); return; }
       var pp = e.target.closest("[data-plot-pay]"); if(pp){ openPlotPay(pp.getAttribute("data-plot-pay")); return; }
@@ -1375,6 +1558,10 @@
 
     /* ---------- Language toggle ---------- */
     document.querySelectorAll("#langToggle button, #langToggleM button").forEach(function(b){ b.addEventListener("click", function(){ DB.lang=b.getAttribute("data-lang"); save(); renderAll(); toast(DB.lang==="en"?"Language: English":"زبان: اردو"); }); });
+    /* ---------- WhatsApp PDF share wiring ---------- */
+    if($("shareKhataBtn")) $("shareKhataBtn").addEventListener("click", function(){ openShareSheet(null); });
+    if($("shareReportBtn")) $("shareReportBtn").addEventListener("click", function(){ openShareSheet("__month__"); });
+    if($("ledgerShareBtn")) $("ledgerShareBtn").addEventListener("click", function(){ if(ledgerParty) openShareSheet(ledgerParty); else openShareSheet(null); });
     /* ---------- Bank / Budget / Trial / Export wiring ---------- */
     if($("bankGo")) $("bankGo").addEventListener("click", renderBank);
     if($("bankMonth")) $("bankMonth").value = curMonth();
