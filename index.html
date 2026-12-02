@@ -388,6 +388,9 @@
       .alert-row .a-main{flex:1;min-width:0}
       .alert-row .a-when{font-size:.78rem;color:var(--ink2);white-space:nowrap}
       .sev-bad{border-inline-start:5px solid #e11d48}.sev-warn{border-inline-start:5px solid #f59e0b}.sev-good{border-inline-start:5px solid var(--good)}.sev-info{border-inline-start:5px solid var(--teal2)}
+      /* ===== AGING STACK BAR ===== */
+      .stack-bar{display:flex;height:16px;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1.5px 3px rgba(11,30,63,.12)}
+      .stack-bar>i{display:block;height:100%;transition:width .8s cubic-bezier(.22,1,.36,1)}
 </style>
   </head>
   <body>
@@ -488,6 +491,11 @@
             <div class="row between"><h2 id="ledgerTitle">لیجر</h2><div class="row"><button class="btn wa small" id="ledgerShareBtn"><span>اس فریق کا کھاتہ واٹس ایپ (PDF)</span></button><button class="btn ghost small" id="ledgerClose">بند کریں</button></div></div>
             <div id="ledgerBox"></div>
           </div>
+          <div class="card">
+            <h2 data-i18n="agingTitle">ادھار کی عمر رپورٹ</h2>
+            <p class="kpi-note" data-i18n="agingNote">کون سا ادھار کتنے دن سے باقی ہے، ایک نظر میں۔ حساب اس طرح لگتا ہے: جو وصولی پہلے آئی، وہ پہلے پرانے ادھار میں کٹ گئی۔ 90 دن سے پرانا ادھار سب سے زیادہ توجہ مانگتا ہے — پہلے اسی کی وصولی کریں۔</p>
+            <div id="agingBox"></div>
+          </div>
         </section>
 
         <!-- BUSINESS -->
@@ -548,6 +556,16 @@
 
         <!-- REPORT -->
         <section class="view" id="view-report">
+          <div class="card">
+            <div class="row between"><h2 data-i18n="dayEndTitle">دن کا اختتام — آج کا خلاصہ</h2><div class="row"><button class="btn ghost" id="daySpeakBtn" data-i18n="daySpeakL">آواز میں سنیں</button><button class="btn wa" id="dayShareBtn"><span data-i18n="dayShareL">واٹس ایپ پر بھیجیں</span></button></div></div>
+            <p class="kpi-note" data-i18n="dayEndNote">دن ختم کرنے سے پہلے ایک نظر: آج کتنا آیا، کتنا گیا، ادھار کتنا دیا اور وصول ہوا، اور بیلنس کہاں کھڑا ہے۔ چاہیں تو آواز میں سن لیں یا واٹس ایپ پر بھیج دیں۔</p>
+            <div id="dayEndBox"></div>
+          </div>
+          <div class="card">
+            <div class="row between"><h2 data-i18n="yearTitle">سالانہ خلاصہ رپورٹ</h2><div class="row"><input type="number" id="yrInput" min="2000" max="2100" style="width:110px" aria-label="سال" /><button class="btn" id="yrGo" data-i18n="yrGoL">رپورٹ بنائیں</button><button class="btn ghost" id="yrExcel">Excel</button><button class="btn ghost" id="yrCsv">CSV</button></div></div>
+            <p class="kpi-note" data-i18n="yearNote">پورے سال کی آمدن، خرچ اور منافع ایک جگہ: مہینہ وار جدول، سال کے شروع اور آخر کا بیلنس، اور سال کا سب سے اچھا اور سب سے کمزور مہینہ۔ سال لکھ کر رپورٹ بنائیں۔</p>
+            <div id="yearBox"></div>
+          </div>
           <div class="card">
             <div class="row between"><h2>ماہانہ رپورٹ</h2>
               <div class="row"><input type="month" id="repMonth" /><button class="btn" id="repGo">رپورٹ بنائیں</button><button class="btn wa" id="shareReportBtn"><span>رپورٹ PDF واٹس ایپ پر بھیجیں</span></button></div>
@@ -674,6 +692,31 @@
             <div class="row between"><h2>الرٹ مرکز</h2><span class="chip warn" id="alertCountChip"></span></div>
             <p class="kpi-note">جو کچھ توجہ مانگتا ہے، سب ایک جگہ: واجب بل، بجٹ سے زیادہ خرچ، حد کے قریب کارڈ، کم اسٹاک، میعاد ختم، باقی تنخواہیں اور پرانی وصولیاں۔ ہر الرٹ کے بٹن سے سیدھا اسی حصے میں پہنچ جائیں گے۔</p>
             <div id="alertBox"></div>
+          </div>
+        </section>
+
+        <!-- ZAKAT -->
+        <section class="view" id="view-zakat">
+          <div class="card">
+            <div class="row between"><h2 data-i18n="zakatTitle">زکوٰۃ کیلکولیٹر</h2><button class="btn ghost" id="zakatFillBtn" data-i18n="zFillBtn">میرے کھاتے سے اعداد بھریں</button></div>
+            <p class="kpi-note" data-i18n="zakatNote">اپنے اثاثے لکھیں: نقد رقم، سونا، چاندی، تجارت کا مال اور وصول طلب رقم۔ قرض منہا ہو کر خالص مال نکلے گا۔ خالص مال نصاب کو پہنچے تو اس کا ڈھائی فیصد (2.5%) زکوٰۃ بنے گی۔ ہر خانہ بدلتے ہی حساب خود تازہ ہو جاتا ہے۔</p>
+            <div class="fgrid">
+              <div><label data-i18n="zCashL">نقد رقم اور بینک بیلنس (روپے)</label><input type="number" id="zCash" min="0" step="any" placeholder="0" /></div>
+              <div><label data-i18n="zDebtL">منہا کریں: قرض جو آپ نے دینا ہے (روپے)</label><input type="number" id="zDebt" min="0" step="any" placeholder="0" /></div>
+              <div><label data-i18n="zGoldL">سونے کی مالیت (روپے)</label><input type="number" id="zGold" min="0" step="any" placeholder="0" /></div>
+              <div><label data-i18n="zGoldTolaL">سونا کتنے تولے ہے؟ (ہو تو — مالیت خود بھر جائے گی)</label><div class="row" style="flex-wrap:nowrap"><input type="number" id="zGoldTola" min="0" step="any" placeholder="تولے" style="flex:1;min-width:0" /><input type="number" id="zGoldRate" min="0" step="any" placeholder="قیمت فی تولہ" style="flex:1;min-width:0" /></div></div>
+              <div><label data-i18n="zSilverL">چاندی کی مالیت (روپے)</label><input type="number" id="zSilver" min="0" step="any" placeholder="0" /></div>
+              <div><label data-i18n="zSilverTolaL">چاندی کتنے تولے ہے؟ (ہو تو — مالیت خود بھر جائے گی)</label><input type="number" id="zSilverTola" min="0" step="any" placeholder="تولے" /></div>
+              <div><label data-i18n="zSilverRateL">چاندی کی آج کی قیمت فی تولہ (روپے) — نصاب اسی سے بنے گا</label><input type="number" id="zSilverRate" min="0" step="any" placeholder="0" /></div>
+              <div><label data-i18n="zStockL">تجارت کا مال / اسٹاک کی مالیت (روپے)</label><input type="number" id="zStock" min="0" step="any" placeholder="0" /></div>
+              <div><label data-i18n="zRecvL">وصول طلب رقم — ادھار دیا ہوا، جس کے ملنے کی امید ہو (روپے)</label><input type="number" id="zRecv" min="0" step="any" placeholder="0" /></div>
+              <div><label data-i18n="zOtherL">دیگر اثاثے — حصص، فنڈ وغیرہ (روپے)</label><input type="number" id="zOther" min="0" step="any" placeholder="0" /></div>
+            </div>
+            <div id="zakatBox" style="margin-top:.9rem"></div>
+          </div>
+          <div class="card">
+            <h2 data-i18n="zakatHowTitle">نصاب اور طریقہ — سادہ الفاظ میں</h2>
+            <p data-i18n="zakatHow">نصاب وہ کم از کم مال ہے جس پر زکوٰۃ فرض ہوتی ہے۔ چاندی کا نصاب ساڑھے باون (52.5) تولہ چاندی ہے، یعنی تقریباً 612 گرام — اسی لیے اوپر چاندی کی آج کی قیمت فی تولہ مانگی گئی ہے۔ اگر کسی کے پاس صرف سونا ہو تو سونے کا نصاب ساڑھے سات (7.5) تولہ سونا ہے۔ زکوٰۃ کی شرح ڈھائی فیصد ہے: ہر 100 روپے پر ڈھائی روپے، یعنی کل مال کا چالیسواں حصہ۔ رہائشی گھر، گاڑی، پہننے کے کپڑے اور روزمرہ استعمال کی چیزوں پر زکوٰۃ نہیں ہوتی۔ یہ کیلکولیٹر عام اصول پر اندازہ دیتا ہے؛ آپ کی ذاتی صورتحال پر حتمی رائے کے لیے اپنے مقامی مستند عالمِ دین سے رجوع کریں۔</p>
           </div>
         </section>
 
@@ -1120,7 +1163,8 @@
         repeat:'<path d="M17 2.5l3.5 3.5L17 9.5"/><path d="M20.5 6H9a5 5 0 0 0-5 5"/><path d="M7 21.5L3.5 18 7 14.5"/><path d="M3.5 18H15a5 5 0 0 0 5-5"/>',
         mic:'<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21M8.5 21h7"/>',
         more:'<circle cx="5" cy="12" r="1.9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.9" fill="currentColor" stroke="none"/>',
-        share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/>'
+        share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/>',
+        moon:'<path d="M20.5 13.8A8.5 8.5 0 1 1 10.2 3.5a7.2 7.2 0 0 0 10.3 10.3z"/>'
       };
       return '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[name]||p.info)+'</svg>';
     }
@@ -1130,14 +1174,14 @@
         {id:"payroll", label:"Payroll", ic:"payroll"},{id:"cards", label:"Cards", ic:"card"},{id:"calendar", label:"Calendar", ic:"cal"},{id:"directory", label:"Directory", ic:"dir"},
         {id:"bankbook", label:"Bank Book", ic:"report"},{id:"budget", label:"Budget", ic:"goal"},{id:"quotations", label:"Quotations", ic:"report"},
         {id:"bills", label:"Bills & Rules", ic:"repeat"},{id:"alerts", label:"Alert Center", ic:"bell"},
-        {id:"decide", label:"Advisor", ic:"decide"},{id:"todo", label:"To-Do", ic:"todo"},{id:"goals", label:"Savings", ic:"goal"},{id:"report", label:"Reports", ic:"report"},{id:"trash", label:"Recycle Bin", ic:"warn"},{id:"settings", label:"Settings", ic:"gear"}
+        {id:"decide", label:"Advisor", ic:"decide"},{id:"todo", label:"To-Do", ic:"todo"},{id:"goals", label:"Savings", ic:"goal"},{id:"zakat", label:"Zakat", ic:"moon"},{id:"report", label:"Reports", ic:"report"},{id:"trash", label:"Recycle Bin", ic:"warn"},{id:"settings", label:"Settings", ic:"gear"}
       ];
       return [
         {id:"dashboard", label:"ڈیش بورڈ", ic:"dash"},{id:"khata", label:"کھاتہ", ic:"khata"},{id:"business", label:"کاروبار", ic:"biz"},{id:"property", label:"جائیداد", ic:"prop"},
         {id:"payroll", label:"پے رول", ic:"payroll"},{id:"cards", label:"کارڈز", ic:"card"},{id:"calendar", label:"کیلنڈر", ic:"cal"},{id:"directory", label:"ڈائریکٹری", ic:"dir"},
         {id:"bankbook", label:"بینک بک", ic:"report"},{id:"budget", label:"بجٹ", ic:"goal"},{id:"quotations", label:"کوٹیشن", ic:"report"},
         {id:"bills", label:"بل و اصول", ic:"repeat"},{id:"alerts", label:"الرٹ مرکز", ic:"bell"},
-        {id:"decide", label:"فیصلہ سازی", ic:"decide"},{id:"todo", label:"ٹو ڈو", ic:"todo"},{id:"goals", label:"بچت ہدف", ic:"goal"},{id:"report", label:"رپورٹ", ic:"report"},{id:"trash", label:"ری سائیکل بن", ic:"warn"},{id:"settings", label:"ترتیبات", ic:"gear"}
+        {id:"decide", label:"فیصلہ سازی", ic:"decide"},{id:"todo", label:"ٹو ڈو", ic:"todo"},{id:"goals", label:"بچت ہدف", ic:"goal"},{id:"zakat", label:"زکوٰۃ", ic:"moon"},{id:"report", label:"رپورٹ", ic:"report"},{id:"trash", label:"ری سائیکل بن", ic:"warn"},{id:"settings", label:"ترتیبات", ic:"gear"}
       ];
     }
     var NAV = getNAV();
@@ -1243,6 +1287,7 @@
         $("ledgerCard").style.display = "block"; $("ledgerTitle").textContent = L("لیجر: ","Ledger: ") + ledgerParty;
         $("ledgerBox").innerHTML = rows.length ? rows.map(function(x){return txnRow(x, isOwner());}).join("") : '<p class="empty">'+L("اس فریق کا کوئی اندراج نہیں","No entries for this party")+'</p>';
       } else $("ledgerCard").style.display = "none";
+      renderAging();
     }
     function renderBusiness(){
       var items = bookItems(); var txns = bookTxns(); var t = totals(txns);
@@ -1331,7 +1376,7 @@
         (txns.length ? '<h3 style="margin-top:.6rem">'+L("تمام اندراج","All Entries")+'</h3>' + txns.slice().sort(function(a,b){return a.date<b.date?-1:1;}).map(function(x){return txnRow(x,false);}).join("") : "");
     }
     function renderSettings(){
-      var fb=$("featBox"); if(fb){ var feats = DB.lang==="en" ? ["Party Khata Ledger (You Gave / You Got)","Sales, Purchases & Invoices","Stock / Inventory with Low-Stock & Expiry Alerts","Trial Balance Report","Bank Book (Bank, JazzCash, Easypaisa, Raast)","Monthly Budget vs Actual","Quotations","Property Installments & Progress","Savings Goals & Kids Savings","To-Do, Alarms & Reminders","Free AI Advisor & What-If Calculator","WhatsApp Payment Reminders","Khata Statement PDF Sharing on WhatsApp","Bank CSV Import","Excel (.xls) & CSV Export","PDF-ready Monthly Report & Print","Backup & Restore","Recycle Bin — restore within 14 days","Owner / Staff Roles with PIN","Receipt Photo with Entry","Urdu / English — RTL / LTR","Payroll — Salaries with One-Tap Pay","Corporate Cards with Limits & Freeze","Calendar — Events, Dues & To-Dos","Directory — Team & Contacts with Search","Live Gauges — Cash Health, Collection, Payroll","Voice Entry in Urdu — Speak, Confirm, Saved","Recurring Bills — Auto-Post or Reminder","Rules & Auto-Category from Keywords","Alert Center — Bills, Budgets, Cards, Stock","Live Balance Chart (7d / 30d / 6m) & Sparklines","Speaking Dashboard — Hear Your Summary"] : ["فریق وار کھاتہ لیجر (دیا / لیا)","فروخت، خریداری اور انوائس","اسٹاک، کم اسٹاک اور میعاد ختم الرٹ","ٹرائل بیلنس رپورٹ","بینک بک (بینک، JazzCash، Easypaisa، Raast)","ماہانہ بجٹ بمقابلہ اصل خرچ","کوٹیشن بنانا","جائیداد اقساط اور پروگریس","بچت ہدف اور بچوں کی بچت","ٹو ڈو، الارم اور یاددہانی","مفت AI مشیر اور واٹ اِف کیلکولیٹر","واٹس ایپ ادائیگی یاددہانی","کھاتہ اسٹیٹمنٹ PDF واٹس ایپ پر شئیر","بینک CSV درآمد","Excel (.xls) اور CSV ایکسپورٹ","ماہانہ رپورٹ اور پرنٹ","بیک اپ اور بحالی","ری سائیکل بن — 14 دن میں واپسی","مالک / ملازم کردار PIN کے ساتھ","اندراج کے ساتھ رسید کی تصویر","اردو / انگریزی — RTL / LTR","پے رول — ایک ٹیپ سے تنخواہ ادائیگی","کارپوریٹ کارڈز — حد اور فریز کے ساتھ","کیلنڈر — ایونٹ، قسط اور ٹو ڈو ایک جگہ","ڈائریکٹری — ٹیم اور رابطے تلاش کے ساتھ","لائیو گیجز — کیش صحت، وصولی، پے رول","بول کر لکھنا — اردو آواز، تصدیق کے بعد اندراج","دہرائے جانے والے بل — خودکار یا یاددہانی","اصول اور خودکار زمرہ — لفظ سے زمرہ","الرٹ مرکز — بل، بجٹ، کارڈ، اسٹاک سب ایک جگہ","لائیو بیلنس چارٹ (7 دن / 30 دن / 6 ماہ) اور اسپارک لائن","بولتا ڈیش بورڈ — خلاصہ آواز میں سنیں"];
+      var fb=$("featBox"); if(fb){ var feats = DB.lang==="en" ? ["Party Khata Ledger (You Gave / You Got)","Sales, Purchases & Invoices","Stock / Inventory with Low-Stock & Expiry Alerts","Trial Balance Report","Bank Book (Bank, JazzCash, Easypaisa, Raast)","Monthly Budget vs Actual","Quotations","Property Installments & Progress","Savings Goals & Kids Savings","To-Do, Alarms & Reminders","Free AI Advisor & What-If Calculator","WhatsApp Payment Reminders","Khata Statement PDF Sharing on WhatsApp","Bank CSV Import","Excel (.xls) & CSV Export","PDF-ready Monthly Report & Print","Backup & Restore","Recycle Bin — restore within 14 days","Owner / Staff Roles with PIN","Receipt Photo with Entry","Urdu / English — RTL / LTR","Payroll — Salaries with One-Tap Pay","Corporate Cards with Limits & Freeze","Calendar — Events, Dues & To-Dos","Directory — Team & Contacts with Search","Live Gauges — Cash Health, Collection, Payroll","Voice Entry in Urdu — Speak, Confirm, Saved","Recurring Bills — Auto-Post or Reminder","Rules & Auto-Category from Keywords","Alert Center — Bills, Budgets, Cards, Stock","Live Balance Chart (7d / 30d / 6m) & Sparklines","Speaking Dashboard — Hear Your Summary","Zakat Calculator — Nisab Check & 2.5% Due","Day-End Summary — Listen or Share on WhatsApp","Annual Summary Report — 12-Month Table & Export","Credit Aging Report — 30 / 60 / 90 Day Buckets"] : ["فریق وار کھاتہ لیجر (دیا / لیا)","فروخت، خریداری اور انوائس","اسٹاک، کم اسٹاک اور میعاد ختم الرٹ","ٹرائل بیلنس رپورٹ","بینک بک (بینک، JazzCash، Easypaisa، Raast)","ماہانہ بجٹ بمقابلہ اصل خرچ","کوٹیشن بنانا","جائیداد اقساط اور پروگریس","بچت ہدف اور بچوں کی بچت","ٹو ڈو، الارم اور یاددہانی","مفت AI مشیر اور واٹ اِف کیلکولیٹر","واٹس ایپ ادائیگی یاددہانی","کھاتہ اسٹیٹمنٹ PDF واٹس ایپ پر شئیر","بینک CSV درآمد","Excel (.xls) اور CSV ایکسپورٹ","ماہانہ رپورٹ اور پرنٹ","بیک اپ اور بحالی","ری سائیکل بن — 14 دن میں واپسی","مالک / ملازم کردار PIN کے ساتھ","اندراج کے ساتھ رسید کی تصویر","اردو / انگریزی — RTL / LTR","پے رول — ایک ٹیپ سے تنخواہ ادائیگی","کارپوریٹ کارڈز — حد اور فریز کے ساتھ","کیلنڈر — ایونٹ، قسط اور ٹو ڈو ایک جگہ","ڈائریکٹری — ٹیم اور رابطے تلاش کے ساتھ","لائیو گیجز — کیش صحت، وصولی، پے رول","بول کر لکھنا — اردو آواز، تصدیق کے بعد اندراج","دہرائے جانے والے بل — خودکار یا یاددہانی","اصول اور خودکار زمرہ — لفظ سے زمرہ","الرٹ مرکز — بل، بجٹ، کارڈ، اسٹاک سب ایک جگہ","لائیو بیلنس چارٹ (7 دن / 30 دن / 6 ماہ) اور اسپارک لائن","بولتا ڈیش بورڈ — خلاصہ آواز میں سنیں","زکوٰۃ کیلکولیٹر — نصاب جانچ اور ڈھائی فیصد حساب","دن کا اختتام خلاصہ — سنیں یا واٹس ایپ پر بھیجیں","سالانہ خلاصہ رپورٹ — 12 مہینوں کا جدول اور ایکسپورٹ","ادھار کی عمر رپورٹ — 30 / 60 / 90 دن کے خانے"];
         fb.innerHTML='<div class="feature-grid">'+feats.map(function(f){return '<div class="advice" style="margin:0"><span class="ic" style="color:var(--good)">'+icon("check")+'</span><div style="font-size:.9rem;line-height:1.7">'+esc(f)+'</div></div>';}).join("")+'</div>'; }
 
       $("bookList").innerHTML = DB.books.length ? DB.books.map(function(b){ return '<div class="txn"><div class="t-main"><div class="t-title">'+esc(b.name)+'</div><div class="t-meta">'+esc(bookTypeLabel(b.type))+'</div></div><button class="btn ghost small" data-del-book="'+b.id+'">'+L("حذف","Delete")+'</button></div>'; }).join("") : '<p class="empty">'+L("ابھی کوئی کھاتہ نہیں۔ نیچے سے پہلا کھاتہ بنائیں۔","No books yet. Create your first book below.")+'</p>';
@@ -1427,6 +1472,208 @@
     }
     function moveToTrash(type, obj, label){ if(!DB.trash) DB.trash=[]; DB.trash.push({id:uid(), type:type, label:label||type, data:obj, deletedAt:todayStr(), bookId:obj.bookId|| (curBook()?curBook().id:null)}); }
     function restoreTrash(id){ var tr=(DB.trash||[]).find(function(x){return x.id===id;}); if(!tr) return; var d=tr.data; var map={txn:"txns",item:"items",plot:"plots",goal:"goals",todo:"todos",budget:"budgets",quotation:"quotations",book:"books",member:"members",staff:"staff",card:"cards",event:"events",contact:"contacts"}; var coll=map[tr.type]; if(coll && d){ if(!DB[coll]) DB[coll]=[]; DB[coll].push(d); } DB.trash=DB.trash.filter(function(x){return x.id!==id;}); save(); renderAll(); toast(L("واپس آ گیا","Restored")); }
+
+    /* ---------- ادھار کی عمر رپورٹ (Credit Aging, FIFO) ---------- */
+    function agingCompute(outKind, inKind){
+      var txns = allBookTxns(); var byP = {};
+      txns.forEach(function(x){ if(!x.party) return; if(x.kind!==outKind && x.kind!==inKind) return;
+        if(!byP[x.party]) byP[x.party] = []; byP[x.party].push(x); });
+      var today = todayStr(); var rows = [];
+      Object.keys(byP).forEach(function(name){
+        var list = byP[name].slice().sort(function(a,b){ return a.date<b.date ? -1 : 1; });
+        var open = [];
+        list.forEach(function(x){ var a = Number(x.amount)||0;
+          if(x.kind===outKind) open.push({date:x.date, amt:a});
+          else { var rem = a; while(rem>0 && open.length){ var o = open[0]; if(o.amt<=rem){ rem -= o.amt; open.shift(); } else { o.amt -= rem; rem = 0; } } } });
+        var b = [0,0,0,0]; var total = 0; var oldest = null;
+        open.forEach(function(o){ var dd = daysBetween(o.date, today); var idx = dd<=30 ? 0 : dd<=60 ? 1 : dd<=90 ? 2 : 3; b[idx] += o.amt; total += o.amt; if(!oldest || o.date<oldest) oldest = o.date; });
+        if(total > 0.5) rows.push({name:name, b:b, total:total, oldest:oldest, oldestDays: oldest ? daysBetween(oldest, today) : 0});
+      });
+      rows.sort(function(a,b){ return b.total - a.total; });
+      return rows;
+    }
+    function agingTableHTML(rows, title){
+      if(!rows.length) return "";
+      var tot = [0,0,0,0]; var gt = 0;
+      rows.forEach(function(r){ for(var i=0;i<4;i++) tot[i] += r.b[i]; gt += r.total; });
+      var body = rows.map(function(r){
+        return '<tr><td><b>'+esc(r.name)+'</b></td>' + r.b.map(function(v,i){ return '<td class="num"'+(i===3 && v>0 ? ' style="color:var(--bad);font-weight:700"' : '')+'>'+(v ? fmt(v) : "—")+'</td>'; }).join("") +
+          '<td class="num"><b>'+fmt(r.total)+'</b></td><td>'+esc(r.oldest||"")+' <span class="chip '+(r.oldestDays>90 ? "bad" : r.oldestDays>30 ? "warn" : "good")+'">'+r.oldestDays+' '+L("دن","days")+'</span></td></tr>';
+      }).join("");
+      return '<h3 style="margin:.6rem 0 .3rem">'+title+'</h3><div class="table-wrap"><table><thead><tr><th>'+L("فریق","Party")+'</th><th>0–30 '+L("دن","days")+'</th><th>31–60 '+L("دن","days")+'</th><th>61–90 '+L("دن","days")+'</th><th>90+ '+L("دن","days")+'</th><th>'+L("کل باقی","Total Due")+'</th><th>'+L("سب سے پرانا ادھار","Oldest Credit")+'</th></tr></thead><tbody>' + body +
+        '<tr style="font-weight:800;background:var(--surface2)"><td>'+L("کل","Total")+'</td>' + tot.map(function(v){ return '<td class="num">'+fmt(v)+'</td>'; }).join("") + '<td class="num">'+fmt(gt)+'</td><td></td></tr></tbody></table></div>';
+    }
+    function renderAging(){
+      var box = $("agingBox"); if(!box) return;
+      var recv = agingCompute("udhaar_out","udhaar_in");
+      var pay = agingCompute("loan_in","loan_out");
+      if(!recv.length && !pay.length){ box.innerHTML = '<p class="empty">'+L("ابھی کوئی ادھار باقی نہیں — نہ کسی سے لینا ہے، نہ کسی کو دینا۔ ادھار لکھیں گے تو اس کی عمر یہاں نظر آئے گی۔","No outstanding credit right now — nothing to receive, nothing to pay. Record credit and its age will appear here.")+'</p>'; return; }
+      var tot = [0,0,0,0]; var gt = 0;
+      recv.forEach(function(r){ for(var i=0;i<4;i++) tot[i] += r.b[i]; gt += r.total; });
+      var seg = "";
+      if(gt > 0){
+        var cols = ["#0f766e","#f59e0b","#ea580c","#e11d48"]; var labels = ["0–30","31–60","61–90","90+"];
+        seg = '<div class="stack-bar" role="img" aria-label="'+L("وصولی کی عمر کی تقسیم","Receivables aging split")+'">' + tot.map(function(v,i){ return v>0 ? '<i style="width:'+(v/gt*100).toFixed(1)+'%;background:'+cols[i]+'"></i>' : ""; }).join("") + '</div>' +
+          '<div class="legend" style="margin:.35rem 0 .4rem">' + tot.map(function(v,i){ return '<span style="margin-inline-end:.9rem"><i style="background:'+cols[i]+'"></i>'+labels[i]+' '+L("دن","days")+' · <span class="num">'+fmt(v)+'</span></span>'; }).join("") + '</div>';
+      }
+      box.innerHTML = seg +
+        agingTableHTML(recv, L("وصول کرنا ہے — کس سے، کتنے دن سے باقی","To Receive — from whom, outstanding since when")) +
+        agingTableHTML(pay, L("دینا ہے — کس کو، کتنے دن سے باقی","To Pay — to whom, outstanding since when"));
+    }
+
+    /* ---------- دن کا اختتام خلاصہ (Day-End Summary) ---------- */
+    function dayTxns(){ var t = todayStr(); return allBookTxns().filter(function(x){ return x.date===t; }); }
+    function renderDayEnd(){
+      var box = $("dayEndBox"); if(!box) return;
+      var list = dayTxns(); var t = totals(allBookTxns());
+      var inSum = 0, outSum = 0, udhGiven = 0, udhGot = 0, inCount = 0, outCount = 0;
+      var cats = {}; var parties = {};
+      list.forEach(function(x){ var a = Number(x.amount)||0;
+        if(IN_KINDS[x.kind]){ inSum += a; inCount++; } if(OUT_KINDS[x.kind]){ outSum += a; outCount++; }
+        if(x.kind==="udhaar_out") udhGiven += a; if(x.kind==="udhaar_in") udhGot += a;
+        if(x.kind==="expense") cats[x.category||"دیگر"] = (cats[x.category||"دیگر"]||0) + a;
+        if(x.party) parties[x.party] = 1; });
+      var startBal = t.balance - (inSum - outSum);
+      var topCat = Object.keys(cats).sort(function(a,b){ return cats[b]-cats[a]; })[0];
+      var dueTodos = bookTodos().filter(function(x){ return !x.done && x.due===todayStr(); }).length;
+      var sorted = list.slice().sort(function(a,b){ return a.id<b.id ? -1 : 1; });
+      box.innerHTML =
+        '<div class="grid3">' +
+        '<div class="clay c-mint"><div class="lbl">'+L("آج کی جمع","Came In Today")+'</div><div class="val num">'+fmt(inSum)+'</div><div class="sub">'+inCount+' '+L("اندراج","entries")+'</div></div>' +
+        '<div class="clay c-rose"><div class="lbl">'+L("آج کا خرچ و نکلنا","Went Out Today")+'</div><div class="val num">'+fmt(outSum)+'</div><div class="sub">'+outCount+' '+L("اندراج","entries")+'</div></div>' +
+        '<div class="clay c-sky"><div class="lbl">'+L("دن کے اختتام پر بیلنس","Balance at Day End")+'</div><div class="val num">'+fmt(t.balance)+'</div><div class="sub">'+L("دن شروع ہوا تھا: ","Day started at: ")+'<span class="num">'+fmt(startBal)+'</span></div></div></div>' +
+        '<p class="kpi-note">'+L("آج کل اندراج: ","Total entries today: ")+list.length+' · '+L("ادھار دیا: ","Credit given: ")+'<span class="num">'+fmt(udhGiven)+'</span> · '+L("وصولی ہوئی: ","Collected: ")+'<span class="num">'+fmt(udhGot)+'</span>' +
+        (topCat ? ' · '+L("سب سے بڑا خرچ: ","Biggest expense: ")+esc(catLabel(topCat))+' <span class="num">'+fmt(cats[topCat])+'</span>' : "") +
+        (Object.keys(parties).length ? ' · '+L("آج کے فریق: ","Parties today: ")+esc(Object.keys(parties).join("، ")) : "") +
+        (dueTodos ? ' · '+L("آج کے باقی کام: ","Tasks still due today: ")+dueTodos : "") + '</p>' +
+        (sorted.length ? sorted.map(function(x){ return txnRow(x,false); }).join("") : '<p class="empty">'+L("آج ابھی کوئی اندراج نہیں ہوا۔ دن ختم کرنے سے پہلے آج کے سارے اندراج لکھ لیں۔","No entries yet today. Write all of today's entries before closing the day.")+'</p>');
+    }
+    function daySummaryText(){
+      var list = dayTxns(); var t = totals(allBookTxns());
+      var inSum = 0, outSum = 0, udhGiven = 0, udhGot = 0;
+      list.forEach(function(x){ var a = Number(x.amount)||0; if(IN_KINDS[x.kind]) inSum += a; if(OUT_KINDS[x.kind]) outSum += a; if(x.kind==="udhaar_out") udhGiven += a; if(x.kind==="udhaar_in") udhGot += a; });
+      return [
+        L("دن کا اختتام خلاصہ — ","Day-End Summary — ") + todayStr(),
+        L("کھاتہ: ","Book: ") + ((curBook()||{}).name || ""),
+        L("آج کی جمع: ","In today: ") + fmt(inSum),
+        L("آج کا خرچ: ","Out today: ") + fmt(outSum),
+        L("آج کی خالص تبدیلی: ","Net change today: ") + fmt(inSum - outSum),
+        L("ادھار دیا: ","Credit given: ") + fmt(udhGiven) + L(" · وصولی ہوئی: "," · Collected: ") + fmt(udhGot),
+        L("دن کے اختتام پر کل بیلنس: ","Total balance at day end: ") + fmt(t.balance),
+        L("وصول کرنا ہے: ","To receive: ") + fmt(t.recv) + L(" · دینا ہے: "," · To pay: ") + fmt(t.pay),
+        L("آج کے کل اندراج: ","Total entries today: ") + list.length
+      ].join("\n");
+    }
+
+    /* ---------- سالانہ خلاصہ رپورٹ (Annual Summary) ---------- */
+    var lastYear = null;
+    function yearBarsSVG(months){
+      var max = 0; months.forEach(function(s){ max = Math.max(max, s.inc, s.exp); });
+      if(!max) return "";
+      var H = 180, bw = 15, gap = 6, base = 152; var x = 24; var parts = "";
+      months.forEach(function(s, idx){ var hi = s.inc/max*(base-18), he = s.exp/max*(base-18);
+        parts += '<rect class="chart-bar" style="animation-delay:'+(idx*60)+'ms" x="'+x+'" y="'+(base-hi)+'" width="'+bw+'" height="'+hi+'" rx="5" fill="#059669"><title>'+L("آمدن ","Income ")+fmt(s.inc)+'</title></rect>';
+        parts += '<rect class="chart-bar" style="animation-delay:'+(idx*60+40)+'ms" x="'+(x+bw+3)+'" y="'+(base-he)+'" width="'+bw+'" height="'+he+'" rx="5" fill="#e11d48"><title>'+L("خرچ ","Expense ")+fmt(s.exp)+'</title></rect>';
+        parts += '<text x="'+(x+bw)+'" y="'+(base+18)+'" text-anchor="middle" font-size="10.5" fill="currentColor">'+esc(s.label)+'</text>';
+        x += bw*2 + gap + 8; });
+      return '<svg viewBox="0 0 '+Math.max(640, x+8)+' '+H+'" style="width:100%;height:auto" role="img" aria-label="'+L("سال کے مہینے: آمدن اور خرچ","Year months: income and expense")+'"><line x1="14" y1="'+base+'" x2="'+(x+4)+'" y2="'+base+'" stroke="currentColor" opacity=".25"/>'+parts+'</svg><div class="legend"><i style="background:#059669"></i>'+L("آمدن","Income")+' <i style="background:#e11d48;margin-inline-start:1rem"></i>'+L("خرچ","Expense")+'</div>';
+    }
+    function renderYear(){
+      var box = $("yearBox"); if(!box) return;
+      var yi = $("yrInput");
+      var Y = yi && yi.value ? String(yi.value) : String(new Date().getFullYear());
+      if(yi && !yi.value) yi.value = Y;
+      var txns = allBookTxns(); var months = [];
+      for(var m=1; m<=12; m++){ var key = Y+"-"+String(m).padStart(2,"0"); months.push({key:key, label:new Date(Number(Y), m-1, 1).toLocaleDateString(DB.lang==="en"?"en-US":"ur-PK",{month:"short"}), inc:0, exp:0, profit:0, count:0}); }
+      var openBal = 0, closeBal = 0;
+      txns.forEach(function(x){ var a = Number(x.amount)||0; var signed = IN_KINDS[x.kind] ? a : (OUT_KINDS[x.kind] ? -a : 0);
+        if(x.date < Y+"-01-01") openBal += signed;
+        if(x.date <= Y+"-12-31") closeBal += signed;
+        var mo = null; for(var i=0;i<months.length;i++){ if(months[i].key===monthOf(x.date)){ mo = months[i]; break; } }
+        if(!mo) return; mo.count++;
+        if(x.kind==="income"||x.kind==="sale") mo.inc += a;
+        if(x.kind==="expense"||x.kind==="purchase") mo.exp += a;
+        if(x.kind==="sale") mo.profit += Number(x.profit)||0; if(x.kind==="income") mo.profit += a; if(x.kind==="expense") mo.profit -= a; });
+      var tInc = 0, tExp = 0, tProfit = 0, tCount = 0;
+      months.forEach(function(mo){ tInc += mo.inc; tExp += mo.exp; tProfit += mo.profit; tCount += mo.count; });
+      var upto = totals(txns.filter(function(x){ return x.date <= Y+"-12-31"; }));
+      lastYear = {Y:Y, months:months, tInc:tInc, tExp:tExp, tProfit:tProfit, openBal:openBal, closeBal:closeBal};
+      if(!tCount){ box.innerHTML = '<p class="empty">'+L("اس سال کا کوئی اندراج نہیں۔ سال بدل کر دیکھیں، یا پہلے اس سال کے اندراج لکھیں۔","No entries in this year. Try another year, or record this year's entries first.")+'</p>'; return; }
+      var active = months.filter(function(mo){ return mo.count>0; });
+      var best = active.slice().sort(function(a,b){ return (b.inc-b.exp)-(a.inc-a.exp); })[0];
+      var worst = active.slice().sort(function(a,b){ return (a.inc-a.exp)-(b.inc-b.exp); })[0];
+      var yearTxns = txns.filter(function(x){ return x.date.slice(0,4)===Y; });
+      var cats = expenseByCat(yearTxns).slice(0,6);
+      var catRows = cats.map(function(c){ return '<tr><td>'+esc(catLabel(c.cat))+'</td><td class="num">'+fmt(c.amt)+'</td></tr>'; }).join("");
+      box.innerHTML =
+        '<div class="grid3">' +
+        '<div class="clay c-mint"><div class="lbl">'+esc(Y)+' '+L("کی کل آمدن","— Total Income")+'</div><div class="val num">'+fmt(tInc)+'</div><div class="sub">'+tCount+' '+L("اندراج","entries")+'</div></div>' +
+        '<div class="clay c-rose"><div class="lbl">'+L("کل خرچ","Total Expense")+'</div><div class="val num">'+fmt(tExp)+'</div></div>' +
+        '<div class="clay c-lav"><div class="lbl">'+L("سال کا منافع","Year Profit")+'</div><div class="val num">'+fmt(tProfit)+'</div><div class="sub">'+L("خالص (آمدن − خرچ): ","Net (income − expense): ")+'<span class="num">'+fmt(tInc-tExp)+'</span></div></div></div>' +
+        yearBarsSVG(months) +
+        '<p class="kpi-note" style="margin-top:.4rem">'+L("سال کے شروع کا بیلنس: ","Opening balance: ")+'<span class="num">'+fmt(openBal)+'</span> · '+L("سال کے آخر کا بیلنس: ","Closing balance: ")+'<span class="num">'+fmt(closeBal)+'</span> · '+L("سال کے آخر پر وصول کرنا ہے: ","Receivable at year end: ")+'<span class="num">'+fmt(upto.recv)+'</span> · '+L("دینا ہے: ","Payable: ")+'<span class="num">'+fmt(upto.pay)+'</span></p>' +
+        (best ? '<p class="kpi-note">'+L("سب سے اچھا مہینہ: ","Best month: ")+'<b>'+esc(best.label)+'</b> ('+L("خالص ","net ")+'<span class="num">'+fmt(best.inc-best.exp)+'</span>)'+(worst && worst!==best ? ' · '+L("سب سے کمزور مہینہ: ","Weakest month: ")+'<b>'+esc(worst.label)+'</b> ('+L("خالص ","net ")+'<span class="num">'+fmt(worst.inc-worst.exp)+'</span>)' : "")+'</p>' : "") +
+        '<div class="table-wrap"><table><thead><tr><th>'+L("مہینہ","Month")+'</th><th>'+L("آمدن","Income")+'</th><th>'+L("خرچ","Expense")+'</th><th>'+L("منافع","Profit")+'</th><th>'+L("اندراج","Entries")+'</th></tr></thead><tbody>' +
+        months.map(function(mo){ return '<tr><td><b>'+esc(mo.label)+'</b> <span class="kpi-note">'+mo.key+'</span></td><td class="num">'+(mo.inc ? fmt(mo.inc) : "—")+'</td><td class="num">'+(mo.exp ? fmt(mo.exp) : "—")+'</td><td class="num">'+(mo.count ? fmt(mo.profit) : "—")+'</td><td class="num">'+mo.count+'</td></tr>'; }).join("") +
+        '<tr style="font-weight:800;background:var(--surface2)"><td>'+L("پورا سال","Full Year")+'</td><td class="num">'+fmt(tInc)+'</td><td class="num">'+fmt(tExp)+'</td><td class="num">'+fmt(tProfit)+'</td><td class="num">'+tCount+'</td></tr></tbody></table></div>' +
+        (catRows ? '<h3 style="margin-top:.7rem">'+L("سال کے خرچ کی تقسیم","Year Expense Breakdown")+'</h3><table><tbody>'+catRows+'</tbody></table>' : "");
+    }
+    function yearExportRows(){
+      if(!lastYear) renderYear();
+      var d = lastYear; if(!d) return [[L("مہینہ","Month")]];
+      var rows = [[L("مہینہ","Month"), L("آمدن","Income"), L("خرچ","Expense"), L("منافع","Profit"), L("اندراج","Entries")]];
+      d.months.forEach(function(m){ rows.push([m.key+" ("+m.label+")", m.inc, m.exp, m.profit, m.count]); });
+      rows.push([L("پورا سال","Full Year"), d.tInc, d.tExp, d.tProfit, ""]);
+      rows.push([L("سال کے شروع کا بیلنس","Opening Balance"), d.openBal, "", "", ""]);
+      rows.push([L("سال کے آخر کا بیلنس","Closing Balance"), d.closeBal, "", "", ""]);
+      return rows;
+    }
+
+    /* ---------- زکوٰۃ کیلکولیٹر (Zakat Calculator) ---------- */
+    function zakatCalc(){
+      function v(id){ var el = $(id); return el ? (Number(el.value)||0) : 0; }
+      var cash = v("zCash"), gold = v("zGold"), silver = v("zSilver"), stock = v("zStock"), recv = v("zRecv"), other = v("zOther"), debt = v("zDebt"), sRate = v("zSilverRate");
+      var assets = cash + gold + silver + stock + recv + other;
+      var net = assets - debt;
+      var nisab = sRate > 0 ? sRate * 52.5 : 0;
+      var reached = nisab > 0 && net >= nisab;
+      return {cash:cash, gold:gold, silver:silver, stock:stock, recv:recv, other:other, debt:debt, assets:assets, net:net, nisab:nisab, sRate:sRate, reached:reached, due: reached ? net * 0.025 : 0};
+    }
+    function renderZakat(){
+      var box = $("zakatBox"); if(!box) return;
+      var z = zakatCalc();
+      var rows = [
+        [L("نقد + بینک بیلنس","Cash + Bank Balance"), z.cash],
+        [L("سونا","Gold"), z.gold],
+        [L("چاندی","Silver"), z.silver],
+        [L("تجارت کا مال / اسٹاک","Business Goods / Stock"), z.stock],
+        [L("وصول طلب رقم","Receivables"), z.recv],
+        [L("دیگر اثاثے","Other Assets"), z.other]
+      ];
+      var html = '<div class="table-wrap"><table><tbody>' +
+        rows.map(function(r){ return '<tr><td>'+esc(r[0])+'</td><td class="num">'+fmt(r[1])+'</td></tr>'; }).join("") +
+        '<tr><td><b>'+L("کل اثاثے","Total Assets")+'</b></td><td class="num"><b>'+fmt(z.assets)+'</b></td></tr>' +
+        '<tr><td>'+L("منہا: قرض","Minus: Debts")+'</td><td class="num">− '+fmt(z.debt)+'</td></tr>' +
+        '<tr style="font-weight:800;background:var(--surface2)"><td>'+L("خالص مال (جس پر زکوٰۃ بنتی ہے)","Net Wealth (zakatable)")+'</td><td class="num">'+fmt(z.net)+'</td></tr></tbody></table></div>';
+      if(!z.sRate){
+        html += '<p style="margin-top:.6rem"><span class="chip warn">'+L("نصاب سے موازنہ کرنے کے لیے اوپر چاندی کی آج کی قیمت فی تولہ لکھیں — نصاب = قیمت × 52.5 تولہ","To compare with the nisab, enter today's silver price per tola above — nisab = price × 52.5 tola")+'</span></p>';
+      } else if(z.reached){
+        html += '<div class="clay c-mint" style="margin-top:.7rem"><div class="lbl">'+L("آپ کی زکوٰۃ بنتی ہے (خالص مال کا 2.5%)","Your Zakat Due (2.5% of net wealth)")+'</div><div class="val num">'+fmt(Math.round(z.due))+'</div><div class="sub">'+L("نصاب: ","Nisab: ")+'<span class="num">'+fmt(z.nisab)+'</span> · '+L("خالص مال: ","Net wealth: ")+'<span class="num">'+fmt(z.net)+'</span></div></div>' +
+          '<div class="row" style="margin-top:.6rem"><button class="btn" id="zakatRecordBtn">'+L("زکوٰۃ کی ادائیگی خرچ میں لکھیں","Record Zakat Payment as Expense")+'</button></div>' +
+          '<p class="kpi-note">'+L("یہ بٹن آج کی تاریخ میں زکوٰۃ کی رقم خرچ کے طور پر لکھ دے گا، تاکہ آپ کے کھاتے میں ادائیگی کا ریکارڈ رہے۔","This button records the zakat amount as an expense dated today, so the payment stays on record in your khata.")+'</p>';
+      } else {
+        html += '<p style="margin-top:.6rem"><span class="chip good">'+L("اس حساب سے آپ کا خالص مال نصاب سے کم ہے، اس لیے زکوٰۃ واجب نہیں بنتی۔ نصاب: ","By this calculation your net wealth is below the nisab, so zakat is not due. Nisab: ")+fmt(z.nisab)+' · '+L("خالص مال: ","Net wealth: ")+fmt(z.net)+'</span></p>';
+      }
+      box.innerHTML = html;
+      var rb = $("zakatRecordBtn");
+      if(rb) rb.addEventListener("click", function(){
+        if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+        var zz = zakatCalc(); var amt = Math.round(zz.due);
+        if(!(amt > 0)){ toast(L("زکوٰۃ کی رقم صفر ہے","Zakat amount is zero")); return; }
+        DB.txns.push({id:uid(), bookId:curBook().id, kind:"expense", amount:amt, category:"دیگر", party:"", date:todayStr(), method:"نقد", note:L("زکوٰۃ ادائیگی","Zakat payment"), author:(curMember()||{}).name || L("مالک","Owner")});
+        save(); renderAll(); toast(L("زکوٰۃ کی ادائیگی لکھ دی گئی: ","Zakat payment recorded: ") + fmt(amt));
+      });
+    }
 
     /* ---------- WhatsApp sharing: khata statement as PDF ---------- */
     function statementData(scope, partyName, monthVal){
@@ -1608,7 +1855,31 @@
       optOwner:{ur:"مالک", en:"Owner"}, optStaff:{ur:"ملازم", en:"Staff"},
       optAllMethods:{ur:"تمام بینک طریقے", en:"All bank methods"}, optBank:{ur:"بینک", en:"Bank"},
       phBookName:{ur:"مثلاً: میری دکان", en:"e.g. My Shop"}, phName:{ur:"نام لکھیں", en:"Enter name"}, phPin:{ur:"4 ہندسے", en:"4 digits"},
-      todoPh:{ur:"کام لکھیں، مثلاً: احمد سے وصولی کرنی ہے", en:"Write a task, e.g. collect payment from Ahmed"}
+      todoPh:{ur:"کام لکھیں، مثلاً: احمد سے وصولی کرنی ہے", en:"Write a task, e.g. collect payment from Ahmed"},
+      zakatTitle:{ur:"زکوٰۃ کیلکولیٹر", en:"Zakat Calculator"},
+      zakatNote:{ur:"اپنے اثاثے لکھیں: نقد رقم، سونا، چاندی، تجارت کا مال اور وصول طلب رقم۔ قرض منہا ہو کر خالص مال نکلے گا۔ خالص مال نصاب کو پہنچے تو اس کا ڈھائی فیصد (2.5%) زکوٰۃ بنے گی۔ ہر خانہ بدلتے ہی حساب خود تازہ ہو جاتا ہے۔", en:"Enter your assets: cash, gold, silver, business goods and receivables. Debts are deducted to give net wealth. If net wealth reaches the nisab, zakat is 2.5% of it. The calculation updates as you type."},
+      zFillBtn:{ur:"میرے کھاتے سے اعداد بھریں", en:"Fill Numbers from My Book"},
+      zCashL:{ur:"نقد رقم اور بینک بیلنس (روپے)", en:"Cash & Bank Balance (Rs)"},
+      zDebtL:{ur:"منہا کریں: قرض جو آپ نے دینا ہے (روپے)", en:"Minus: Debts You Owe (Rs)"},
+      zGoldL:{ur:"سونے کی مالیت (روپے)", en:"Gold Value (Rs)"},
+      zGoldTolaL:{ur:"سونا کتنے تولے ہے؟ (ہو تو — مالیت خود بھر جائے گی)", en:"Gold in tola? (if any — value fills itself)"},
+      zSilverL:{ur:"چاندی کی مالیت (روپے)", en:"Silver Value (Rs)"},
+      zSilverTolaL:{ur:"چاندی کتنے تولے ہے؟ (ہو تو — مالیت خود بھر جائے گی)", en:"Silver in tola? (if any — value fills itself)"},
+      zSilverRateL:{ur:"چاندی کی آج کی قیمت فی تولہ (روپے) — نصاب اسی سے بنے گا", en:"Silver price per tola today (Rs) — the nisab is built from this"},
+      zStockL:{ur:"تجارت کا مال / اسٹاک کی مالیت (روپے)", en:"Business Goods / Stock Value (Rs)"},
+      zRecvL:{ur:"وصول طلب رقم — ادھار دیا ہوا، جس کے ملنے کی امید ہو (روپے)", en:"Receivables — credit given that you expect back (Rs)"},
+      zOtherL:{ur:"دیگر اثاثے — حصص، فنڈ وغیرہ (روپے)", en:"Other Assets — shares, funds etc. (Rs)"},
+      zakatHowTitle:{ur:"نصاب اور طریقہ — سادہ الفاظ میں", en:"Nisab & Method — In Simple Words"},
+      zakatHow:{ur:"نصاب وہ کم از کم مال ہے جس پر زکوٰۃ فرض ہوتی ہے۔ چاندی کا نصاب ساڑھے باون (52.5) تولہ چاندی ہے، یعنی تقریباً 612 گرام — اسی لیے اوپر چاندی کی آج کی قیمت فی تولہ مانگی گئی ہے۔ اگر کسی کے پاس صرف سونا ہو تو سونے کا نصاب ساڑھے سات (7.5) تولہ سونا ہے۔ زکوٰۃ کی شرح ڈھائی فیصد ہے: ہر 100 روپے پر ڈھائی روپے، یعنی کل مال کا چالیسواں حصہ۔ رہائشی گھر، گاڑی، پہننے کے کپڑے اور روزمرہ استعمال کی چیزوں پر زکوٰۃ نہیں ہوتی۔ یہ کیلکولیٹر عام اصول پر اندازہ دیتا ہے؛ آپ کی ذاتی صورتحال پر حتمی رائے کے لیے اپنے مقامی مستند عالمِ دین سے رجوع کریں۔", en:"Nisab is the minimum wealth on which zakat becomes obligatory. The silver nisab is 52.5 tola of silver (about 612 grams) — that is why today's silver price per tola is asked above. If someone holds only gold, the gold nisab is 7.5 tola of gold. The zakat rate is 2.5%: Rs 2.5 on every Rs 100, i.e. one-fortieth of your wealth. Your home, car, clothes and everyday-use items are not zakatable. This calculator gives an estimate on the general rule; for a ruling on your personal situation, please consult a trusted local scholar."},
+      dayEndTitle:{ur:"دن کا اختتام — آج کا خلاصہ", en:"Day-End — Today's Summary"},
+      dayEndNote:{ur:"دن ختم کرنے سے پہلے ایک نظر: آج کتنا آیا، کتنا گیا، ادھار کتنا دیا اور وصول ہوا، اور بیلنس کہاں کھڑا ہے۔ چاہیں تو آواز میں سن لیں یا واٹس ایپ پر بھیج دیں۔", en:"One look before you close the day: how much came in, how much went out, how much credit was given and collected, and where the balance stands. Listen to it aloud or send it on WhatsApp."},
+      daySpeakL:{ur:"آواز میں سنیں", en:"Listen Aloud"},
+      dayShareL:{ur:"واٹس ایپ پر بھیجیں", en:"Send on WhatsApp"},
+      yearTitle:{ur:"سالانہ خلاصہ رپورٹ", en:"Annual Summary Report"},
+      yearNote:{ur:"پورے سال کی آمدن، خرچ اور منافع ایک جگہ: مہینہ وار جدول، سال کے شروع اور آخر کا بیلنس، اور سال کا سب سے اچھا اور سب سے کمزور مہینہ۔ سال لکھ کر رپورٹ بنائیں۔", en:"The whole year's income, expense and profit in one place: a month-by-month table, opening and closing balance, and the year's best and weakest month. Enter a year and build the report."},
+      yrGoL:{ur:"رپورٹ بنائیں", en:"Build Report"},
+      agingTitle:{ur:"ادھار کی عمر رپورٹ", en:"Credit Aging Report"},
+      agingNote:{ur:"کون سا ادھار کتنے دن سے باقی ہے، ایک نظر میں۔ حساب اس طرح لگتا ہے: جو وصولی پہلے آئی، وہ پہلے پرانے ادھار میں کٹ گئی۔ 90 دن سے پرانا ادھار سب سے زیادہ توجہ مانگتا ہے — پہلے اسی کی وصولی کریں۔", en:"Which credit has been outstanding for how long, at a glance. Method: each payment received is set against the oldest credit first. Credit older than 90 days needs the most attention — collect that first."}
     };
     var STATIC_EN = [
       ["خرچ کی تقسیم","Expense Breakdown"],["چھ ماہ: آمدن اور خرچ","Last 6 Months: Income & Expense"],["کیش فلو (چھ ماہ کا مجموعی بیلنس)","Cash Flow (6-month cumulative)"],["مشیر کی رائے","Advisor Insights"],["تازہ لین دین","Recent Transactions"],
@@ -1662,7 +1933,8 @@
       if(curView==="cards") renderCards();
       if(curView==="calendar") renderCalendar();
       if(curView==="directory") renderDirectory();
-      if(curView==="report"){ renderReport(); renderTrial(); }
+      if(curView==="report"){ renderDayEnd(); renderReport(); renderYear(); renderTrial(); }
+      if(curView==="zakat") renderZakat();
       if(curView==="bankbook") renderBank();
       if(curView==="budget") renderBudget();
       if(curView==="quotations") renderQuotes();
@@ -2362,6 +2634,28 @@
           if(ex) ex.category = $("ruCat").value; else DB.rules.push({id:uid(), bookId:curBook().id, keyword:kw, category:$("ruCat").value});
           save(); closeSheet(); renderAll(); toast(L("اصول بن گیا: ","Rule created: ")+kw+" → "+catLabel($("ruCat") ? $("ruCat").value : "")); });
     });
+    /* ---------- Zakat / Day-End / Annual wiring ---------- */
+    ["zCash","zGold","zSilver","zStock","zRecv","zOther","zDebt"].forEach(function(id){ var el = $(id); if(el) el.addEventListener("input", renderZakat); });
+    ["zGoldTola","zGoldRate"].forEach(function(id){ var el = $(id); if(el) el.addEventListener("input", function(){ var t = Number(($("zGoldTola")||{}).value)||0, r = Number(($("zGoldRate")||{}).value)||0; if(t>0 && r>0 && $("zGold")) $("zGold").value = Math.round(t*r); renderZakat(); }); });
+    ["zSilverTola","zSilverRate"].forEach(function(id){ var el = $(id); if(el) el.addEventListener("input", function(){ var t = Number(($("zSilverTola")||{}).value)||0, r = Number(($("zSilverRate")||{}).value)||0; if(t>0 && r>0 && $("zSilver")) $("zSilver").value = Math.round(t*r); renderZakat(); }); });
+    if($("zakatFillBtn")) $("zakatFillBtn").addEventListener("click", function(){
+      if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); switchView("settings"); return; }
+      var tt = totals(allBookTxns());
+      var sv = bookItems().reduce(function(s,i){ return s + (Number(i.qty)||0)*(Number(i.buy)||0); }, 0);
+      if($("zCash")) $("zCash").value = Math.max(0, Math.round(tt.balance)) || "";
+      if($("zStock")) $("zStock").value = Math.round(sv) || "";
+      if($("zRecv")) $("zRecv").value = Math.max(0, Math.round(tt.recv)) || "";
+      if($("zDebt")) $("zDebt").value = Math.max(0, Math.round(tt.pay)) || "";
+      renderZakat();
+      toast(L("اعداد آپ کے کھاتے سے بھر دیے — جانچ کر درست کر لیں","Numbers filled from your book — please review and adjust"));
+    });
+    if($("daySpeakBtn")) $("daySpeakBtn").addEventListener("click", function(){ if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); return; } speakText(daySummaryText()); });
+    if($("dayShareBtn")) $("dayShareBtn").addEventListener("click", function(){ if(!curBook()){ toast(L("پہلے کھاتہ بنائیں","Create a book first")); return; } window.open("https://wa.me/?text=" + encodeURIComponent(daySummaryText()), "_blank"); });
+    if($("yrInput")) $("yrInput").value = new Date().getFullYear();
+    if($("yrGo")) $("yrGo").addEventListener("click", renderYear);
+    if($("yrExcel")) $("yrExcel").addEventListener("click", function(){ exportExcel(yearExportRows(), "annual-report-" + (($("yrInput")||{}).value || "") + ".xls", L("سالانہ خلاصہ رپورٹ","Annual Summary Report")); });
+    if($("yrCsv")) $("yrCsv").addEventListener("click", function(){ exportCSV(yearExportRows(), "annual-report-" + (($("yrInput")||{}).value || "") + ".csv"); });
+
     var _switchViewOrig = switchView;
     switchView = function(v){ _switchViewOrig(v); if(v==="dashboard" && DB.voiceAuto){ setTimeout(function(){ if(curView==="dashboard") speakSummary(); }, 500); } };
 
